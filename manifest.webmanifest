@@ -1,0 +1,17 @@
+{
+  "name": "SusaBookings — Susa Tours",
+  "short_name": "SusaBookings",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#05130d",
+  "theme_color": "#d4af37",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/854/854878.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

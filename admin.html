@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SusaBookings Master Admin Portal | Habarana, Sri Lanka</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    /* Clean Light Theme */
+    body[data-ui-theme="light"] {
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    /* Emerald & Gold Luxury Theme (#05130d / #092017 / #f5d77f) */
+    body[data-ui-theme="gold"] {
+      background-color: #05130d;
+      color: #f8f4ec;
+    }
+    body[data-ui-theme="gold"] .admin-surface {
+      background-color: #092017 !important;
+      border-color: rgba(245, 215, 127, 0.25) !important;
+      color: #f8f4ec;
+    }
+    body[data-ui-theme="gold"] .admin-border {
+      border-color: rgba(245, 215, 127, 0.18) !important;
+    }
+    body[data-ui-theme="gold"] .admin-muted {
+      color: rgba(248, 244, 236, 0.7) !important;
+    }
+    body[data-ui-theme="gold"] .admin-subtle-bg {
+      background-color: rgba(5, 19, 13, 0.7) !important;
+    }
+    body[data-ui-theme="gold"] input,
+    body[data-ui-theme="gold"] textarea,
+    body[data-ui-theme="gold"] select {
+      background-color: #05130d !important;
+      border-color: rgba(245, 215, 127, 0.35) !important;
+      color: #f8f4ec !important;
+    }
+    body[data-ui-theme="gold"] .sidebar-item:hover {
+      background-color: rgba(245, 215, 127, 0.08) !important;
+    }
+
+    /* Active Sidebar Item */
+    .sidebar-item.active {
+      background-color: #ecfdf5;
+      color: #047857;
+      font-weight: 600;
+    }
+    .sidebar-item.active i {
+      color: #059669;
+    }
+    body[data-ui-theme="gold"] .sidebar-item.active {
+      background-color: rgba(245, 215, 127, 0.16);
+      color: #f5d77f;
+    }
+    body[data-ui-theme="gold"] .sidebar-item.active i {
+      color: #f5d77f;
+    }
+
+    .subtab-btn.active {
+      background-color: #059669;
+      color: #ffffff;
+      border-color: #059669;
+    }
+    body[data-ui-theme="gold"] .subtab-btn.active {
+      background-color: #d4af37;
+      color: #05130d;
+      border-color: #f5d77f;
+    }
+
+    .card-shadow {
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px -1px rgba(15, 23, 42, 0.04);
+    }
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 9999px; }
+    body[data-ui-theme="gold"] .custom-scroll::-webkit-scrollbar-thumb { background: rgba(245, 215, 127, 0.35); }
+  </style>
+</head>
+<body data-ui-theme="light" class="antialiased min-h-screen flex flex-col">
+
+  <!-- Standalone Admin Preview Indicator Bar -->
+  <div class="sticky top-0 z-[60] bg-[#05130d] text-[#f5d77f] border-b border-[#f5d77f]/25 px-4 py-1.5 text-[11px] sm:text-xs flex flex-wrap items-center justify-between gap-2">
+    <div class="flex items-center gap-2 font-semibold">
+      <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
+      <span>Standalone Admin Panel (admin.html) — Syncs live via BroadcastChannel &amp; localStorage</span>
+    </div>
+    <button type="button" onclick="openLinkedWebsite()" class="underline hover:text-white font-semibold cursor-pointer">
+      Open Live Website →
+    </button>
+  </div>
+
+  <!-- =========================================================
+       PIN LOGIN GATE (Default PIN: susa2026)
+  ========================================================== -->
+  <div id="adminLoginGate" class="fixed inset-0 top-8 z-50 bg-slate-100 flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-white border border-slate-200 rounded-2xl p-8 shadow-xl text-center space-y-5">
+      <div class="w-16 h-16 rounded-2xl bg-[#05130d] text-[#f5d77f] font-extrabold text-xl flex items-center justify-center mx-auto tracking-wider border border-[#f5d77f]/40 shadow-md">
+        SB
+      </div>
+      <div>
+        <h1 class="text-xl font-extrabold text-slate-900">SusaBookings Master Admin</h1>
+        <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-emerald-600 mt-1">Habarana, Sri Lanka • Standalone</p>
+        <p class="text-sm text-slate-500 mt-3">
+          Enter your PIN to access the Admin Console.<br />
+          (Default PIN: <strong class="text-slate-800">susa2026</strong>)
+        </p>
+      </div>
+      <input type="password" id="adminPinInput" placeholder="Enter PIN..." value="susa2026" onkeydown="if(event.key==='Enter') unlockAdmin()"
+             class="w-full rounded-xl border border-slate-300 bg-slate-50 text-center text-slate-900 tracking-widest px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+      <button type="button" onclick="unlockAdmin()"
+              class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 rounded-xl text-sm transition-colors cursor-pointer shadow-sm">
+        <i class="fa-solid fa-lock-open mr-2"></i>Unlock Admin Console
+      </button>
+      <a id="loginWebLink" href="index.html" target="_blank" rel="noopener noreferrer"
+         class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-emerald-600 transition-colors">
+        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        <span>Open Live Website</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MAIN STANDALONE ADMIN APP
+  ========================================================== -->
+  <div id="adminApp" class="hidden flex-1 flex min-h-screen">
+    <div id="sidebarBackdrop" onclick="toggleMobileSidebar(false)" class="hidden fixed inset-0 bg-slate-900/50 z-30 lg:hidden"></div>
+
+    <!-- SIDEBAR -->
+    <aside id="adminSidebar" class="admin-surface fixed lg:sticky top-8 left-0 z-40 h-[calc(100vh-2rem)] w-64 bg-white border-r border-slate-200 flex flex-col justify-between transition-transform duration-200 -translate-x-full lg:translate-x-0 shrink-0">
+      <div class="flex flex-col flex-1 overflow-hidden">
+        <div class="admin-border px-5 py-4 flex items-center justify-between gap-2 border-b border-slate-100">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-[#05130d] text-[#f5d77f] font-extrabold text-sm flex items-center justify-center shrink-0 border border-[#f5d77f]/35">SB</div>
+            <div class="min-w-0">
+              <h2 class="text-sm font-bold leading-tight truncate">SusaBookings</h2>
+              <p class="admin-muted text-[10px] font-semibold uppercase tracking-widest text-slate-400">Master Admin</p>
+            </div>
+          </div>
+          <button type="button" onclick="cycleAdminTheme()" title="Switch Light / Emerald & Gold Theme"
+                  class="admin-border w-9 h-9 rounded-lg border border-slate-200 text-amber-500 hover:bg-amber-500/10 flex items-center justify-center cursor-pointer shrink-0">
+            <i class="fa-solid fa-palette text-sm"></i>
+          </button>
+        </div>
+
+        <nav class="flex-1 overflow-y-auto custom-scroll px-3 py-4 space-y-1 text-sm">
+          <button type="button" onclick="switchTab('dashboard')" data-tab="dashboard" class="sidebar-item active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-50 cursor-pointer"><i class="fa-solid fa-table-cells-large w-4 text-center"></i><span>Dashboard</span></button>
+          <button type="button" onclick="switchTab('bookings')" data-tab="bookings" class="sidebar-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-slate-50 cursor-pointer"><span class="flex items-center gap-3"><i class="fa-regular fa-calendar-check w-4 text-center"></i><span>Customer Bookings</span></span><span id="sidebarPendingBadge" class="w-5 h-5 rounded-full bg-red-500 text-white text-[11px] font-bold flex items-center justify-center">0</span></button>
+          <button type="button" onclick="switchTab('themes')" data-tab="themes" class="sidebar-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-50 cursor-pointer"><i class="fa-solid fa-wand-magic-sparkles w-4 text-center"></i><span>Cultural Themes &amp; Offers</span></button>
+          <button type="button" onclick="switchTab('media')" data-tab="media" class="sidebar-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-50 cursor-pointer"><i class="fa-regular fa-images w-4 text-center"></i><span>Photos, Videos &amp; Ayubowan</span></button>
+          <button type="button" onclick="switchTab('catalog')" data-tab="catalog" class="sidebar-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-50 cursor-pointer"><i class="fa-regular fa-compass w-4 text-center"></i><span>Safari, Packages &amp; Tours</span></button>
+          <button type="button" onclick="switchTab('places')" data-tab="places" class="sidebar-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-50 cursor-pointer"><i class="fa-solid fa-map-location-dot w-4 text-center"></i><span>Places, Gallery &amp; Map</span></button>
+          <button type="button" onclick="switchTab('vehicles')" data-tab="vehicles" class="sidebar-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-50 cursor-pointer"><i class="fa-solid fa-truck-monster w-4 text-center"></i><span>Safari Jeeps &amp; Vehicles</span></button>
+          <button type="button" onclick="switchTab('reviews')" data-tab="reviews" class="sidebar-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-50 cursor-pointer"><i class="fa-regular fa-star w-4 text-center"></i><span>Reviews &amp; Country Flags</span></button>
+          <button type="button" onclick="switchTab('social')" data-tab="social" class="sidebar-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-50 cursor-pointer"><i class="fa-solid fa-share-nodes w-4 text-center"></i><span>Social Media &amp; Numbers</span></button>
+          <button type="button" onclick="switchTab('bookingEditor')" data-tab="bookingEditor" class="sidebar-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-50 cursor-pointer"><i class="fa-regular fa-pen-to-square w-4 text-center"></i><span>Booking Page Editor</span></button>
+          <button type="button" onclick="switchTab('sync')" data-tab="sync" class="sidebar-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-50 cursor-pointer"><i class="fa-solid fa-sliders w-4 text-center"></i><span>Live Sync &amp; Backup</span></button>
+        </nav>
+      </div>
+
+      <div class="admin-border p-3 border-t border-slate-100 space-y-1.5">
+        <button type="button" onclick="openLinkedWebsite()" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 cursor-pointer">
+          <i class="fa-solid fa-arrow-up-right-from-square w-4 text-center"></i><span>Open Live Website</span>
+        </button>
+        <button type="button" onclick="lockAdmin()" class="w-full flex items-center gap-3 px-3.5 py-2 rounded-xl text-xs font-medium hover:bg-red-50 hover:text-red-600 cursor-pointer">
+          <i class="fa-solid fa-arrow-right-from-bracket w-4 text-center"></i><span>Lock Admin Console</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- RIGHT WORKSPACE -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="admin-surface sticky top-8 z-20 bg-white border-b border-slate-200 px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <button type="button" onclick="toggleMobileSidebar(true)" class="lg:hidden p-2 rounded-lg hover:bg-slate-500/10 cursor-pointer"><i class="fa-solid fa-bars text-lg"></i></button>
+          <h1 id="pageTitle" class="text-lg sm:text-xl font-bold truncate">Dashboard</h1>
+          <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-600 text-xs font-semibold shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>Live Sync Ready</span>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" onclick="publishToLiveWebsite()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 cursor-pointer shadow-sm">
+            <i class="fa-solid fa-cloud-arrow-up"></i><span class="hidden sm:inline">Publish to Live Website</span><span class="sm:hidden">Publish</span>
+          </button>
+          <button type="button" onclick="openLinkedWebsite()" class="bg-[#05130d] hover:bg-[#092017] text-[#f5d77f] border border-[#f5d77f]/35 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 cursor-pointer">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i><span class="hidden sm:inline">Open Live Website</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 p-4 sm:p-8 max-w-7xl w-full mx-auto space-y-6">
+
+        <!-- 1. DASHBOARD -->
+        <section id="tab-dashboard" class="tab-panel space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+            <div class="admin-surface bg-white border border-slate-200 rounded-2xl p-5 card-shadow flex items-start justify-between">
+              <div><p class="admin-muted text-[11px] font-bold uppercase tracking-wider text-slate-400">Total Bookings</p><p id="kpiBookings" class="text-3xl font-extrabold mt-1.5">0</p><p class="text-xs font-medium text-emerald-500 mt-2">Auto-synced from website</p></div>
+              <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center"><i class="fa-regular fa-calendar-check"></i></div>
+            </div>
+            <div class="admin-surface bg-white border border-slate-200 rounded-2xl p-5 card-shadow flex items-start justify-between">
+              <div><p class="admin-muted text-[11px] font-bold uppercase tracking-wider text-slate-400">Safaris / Packages / Tours</p><p id="kpiCatalog" class="text-3xl font-extrabold mt-1.5">0</p><p class="admin-muted text-xs text-slate-500 mt-2">Active listings</p></div>
+              <div class="w-10 h-10 rounded-xl bg-sky-500/10 text-sky-500 flex items-center justify-center"><i class="fa-regular fa-compass"></i></div>
+            </div>
+            <div class="admin-surface bg-white border border-slate-200 rounded-2xl p-5 card-shadow flex items-start justify-between">
+              <div><p class="admin-muted text-[11px] font-bold uppercase tracking-wider text-slate-400">Active Cultural Theme</p><p id="kpiTheme" class="text-base font-extrabold mt-2 leading-tight">None (Classic)</p><p id="lastPublishLabel" class="admin-muted text-xs text-slate-500 mt-2">Not published yet</p></div>
+              <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-500 flex items-center justify-center shrink-0"><i class="fa-solid fa-sparkles"></i></div>
+            </div>
+            <div class="admin-surface bg-white border border-slate-200 rounded-2xl p-5 card-shadow flex items-start justify-between">
+              <div><p class="admin-muted text-[11px] font-bold uppercase tracking-wider text-slate-400">Revenue (Est.)</p><p id="kpiRevenue" class="text-3xl font-extrabold mt-1.5">$0</p><p class="text-xs font-medium text-emerald-500 mt-2">All recorded bookings</p></div>
+              <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center font-bold">$</div>
+            </div>
+          </div>
+
+          <div class="admin-surface bg-white border border-slate-200 rounded-2xl p-5 card-shadow">
+            <h2 class="text-sm font-bold mb-3">Quick Access — All Admin Options</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 text-xs font-semibold">
+              <button type="button" onclick="switchTab('bookings')" class="admin-border p-3 rounded-xl border border-slate-200 hover:border-emerald-500 text-left cursor-pointer">📅 Customer Bookings</button>
+              <button type="button" onclick="switchTab('themes')" class="admin-border p-3 rounded-xl border border-slate-200 hover:border-emerald-500 text-left cursor-pointer">🎭 Themes &amp; Offers</button>
+              <button type="button" onclick="switchTab('media')" class="admin-border p-3 rounded-xl border border-slate-200 hover:border-emerald-500 text-left cursor-pointer">🖼️ Photos, Video &amp; Ayubowan</button>
+              <button type="button" onclick="switchTab('catalog')" class="admin-border p-3 rounded-xl border border-slate-200 hover:border-emerald-500 text-left cursor-pointer">🦁 Safari / Packages / Single</button>
+              <button type="button" onclick="switchTab('places')" class="admin-border p-3 rounded-xl border border-slate-200 hover:border-emerald-500 text-left cursor-pointer">🗺️ Places, Gallery &amp; Map</button>
+              <button type="button" onclick="switchTab('vehicles')" class="admin-border p-3 rounded-xl border border-slate-200 hover:border-emerald-500 text-left cursor-pointer">🚙 Jeeps &amp; Vehicles</button>
+              <button type="button" onclick="switchTab('reviews')" class="admin-border p-3 rounded-xl border border-slate-200 hover:border-emerald-500 text-left cursor-pointer">⭐ Reviews &amp; Flags</button>
+              <button type="button" onclick="switchTab('social')" class="admin-border p-3 rounded-xl border border-slate-200 hover:border-emerald-500 text-left cursor-pointer">🔗 Social &amp; 2 Numbers</button>
+              <button type="button" onclick="switchTab('bookingEditor')" class="admin-border p-3 rounded-xl border border-slate-200 hover:border-emerald-500 text-left cursor-pointer">✏️ Booking Page Editor</button>
+              <button type="button" onclick="switchTab('sync')" class="admin-border p-3 rounded-xl border border-slate-200 hover:border-emerald-500 text-left cursor-pointer">☁️ Live Sync &amp; Backup</button>
+            </div>
+          </div>
+
+          <div class="admin-surface bg-white border border-slate-200 rounded-2xl card-shadow overflow-hidden">
+            <div class="admin-border px-6 py-4 flex items-center justify-between border-b border-slate-100">
+              <h2 class="text-base font-bold">Recent Customer Bookings</h2>
+              <button type="button" onclick="switchTab('bookings')" class="text-xs font-semibold text-emerald-500 hover:underline cursor-pointer">View All →</button>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead><tr class="admin-border admin-muted text-[11px] font-bold uppercase tracking-wider text-slate-400 border-b border-slate-100"><th class="px-6 py-3">Guest &amp; Contact</th><th class="px-6 py-3">Package / Places</th><th class="px-6 py-3">Date</th><th class="px-6 py-3 text-right">Status</th></tr></thead>
+                <tbody id="dashboardBookingsBody" class="divide-y divide-slate-200/20 text-sm"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. CUSTOMER BOOKINGS -->
+        <section id="tab-bookings" class="tab-panel hidden space-y-5">
+          <div class="admin-surface bg-white border border-slate-200 rounded-2xl p-6 card-shadow space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div><h2 class="text-lg font-bold">Customer Bookings</h2><p class="admin-muted text-xs text-slate-500">Receives bookings saved in <code>susa_admin_bookings</code> from the website. Add manual bookings or toggle status.</p></div>
+              <button type="button" onclick="toggleForm('bookingFormWrap')" class="bg-emerald-600 text-white px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer"><i class="fa-solid fa-plus mr-1.5"></i>Add Manual Booking</button>
+            </div>
+            <div id="bookingFormWrap" class="admin-subtle-bg admin-border hidden rounded-xl border border-slate-200 bg-slate-50 p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              <input id="bkName" type="text" placeholder="Guest Name *" class="rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+              <input id="bkPhone" type="text" placeholder="Guest WhatsApp / Phone *" class="rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+              <input id="bkPkg" type="text" placeholder="Package / Safari" class="rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+              <input id="bkPlaces" type="text" placeholder="Chosen Places" class="rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+              <input id="bkDate" type="date" class="rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+              <input id="bkAmount" type="number" placeholder="Amount (USD)" class="rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+              <div class="sm:col-span-2 lg:col-span-3 flex gap-2">
+                <button type="button" onclick="addBooking()" class="bg-emerald-600 text-white px-5 py-2 rounded-lg text-xs font-semibold cursor-pointer">Save Booking</button>
+                <button type="button" onclick="toggleForm('bookingFormWrap')" class="admin-border border border-slate-300 px-4 py-2 rounded-lg text-xs font-semibold cursor-pointer">Cancel</button>
+              </div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead><tr class="admin-border admin-muted text-[11px] font-bold uppercase tracking-wider text-slate-400 border-b border-slate-100"><th class="px-4 py-3">Guest &amp; Contact</th><th class="px-4 py-3">Package / Places</th><th class="px-4 py-3">Date</th><th class="px-4 py-3">Amount</th><th class="px-4 py-3">Status</th><th class="px-4 py-3 text-right">Actions</th></tr></thead>
+                <tbody id="allBookingsBody" class="divide-y divide-slate-200/20 text-sm"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. CULTURAL THEMES & OFFERS -->
+        <section id="tab-themes" class="tab-panel hidden space-y-5">
+          <div class="admin-surface bg-white border border-slate-200 rounded-2xl p-6 card-shadow space-y-6">
+            <div><h2 class="text-lg font-bold">Cultural Themes &amp; Special Offers</h2><p class="admin-muted text-xs text-slate-500">Choose one of the 5 separate themes and click <strong>Publish to Live Website</strong> to apply live.</p></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+              <button type="button" onclick="selectTheme('None (Classic)')" data-theme-card="None (Classic)" class="theme-option admin-border p-4 rounded-2xl border-2 border-slate-200 text-left cursor-pointer space-y-1"><div class="text-2xl">🌿</div><p class="font-bold text-sm">None (Classic)</p><p class="admin-muted text-[11px] text-slate-500">Original emerald &amp; gold look</p></button>
+              <button type="button" onclick="selectTheme('Christmas Snowfall')" data-theme-card="Christmas Snowfall" class="theme-option admin-border p-4 rounded-2xl border-2 border-slate-200 text-left cursor-pointer space-y-1"><div class="text-2xl">❄️</div><p class="font-bold text-sm">Christmas Snowfall</p><p class="admin-muted text-[11px] text-slate-500">Snowfall across all pages</p></button>
+              <button type="button" onclick="selectTheme('Halloween Spooky')" data-theme-card="Halloween Spooky" class="theme-option admin-border p-4 rounded-2xl border-2 border-slate-200 text-left cursor-pointer space-y-1"><div class="text-2xl">🎃</div><p class="font-bold text-sm">Halloween Spooky</p><p class="admin-muted text-[11px] text-slate-500">Corner webs, spiders &amp; pumpkins</p></button>
+              <button type="button" onclick="selectTheme('Esala Perahera')" data-theme-card="Esala Perahera" class="theme-option admin-border p-4 rounded-2xl border-2 border-slate-200 text-left cursor-pointer space-y-1"><div class="text-2xl">🐘</div><p class="font-bold text-sm">Esala Perahera</p><p class="admin-muted text-[11px] text-slate-500">Perahera moving at bottom bar</p></button>
+              <button type="button" onclick="selectTheme('Deepavali Festival')" data-theme-card="Deepavali Festival" class="theme-option admin-border p-4 rounded-2xl border-2 border-slate-200 text-left cursor-pointer space-y-1"><div class="text-2xl">🪔</div><p class="font-bold text-sm">Deepavali Festival</p><p class="admin-muted text-[11px] text-slate-500">Glowing oil lamps on sides</p></button>
+            </div>
+
+            <!-- Theme Effect Size & Amount Sliders (Christmas Snowfall, Deepavali Festival, Halloween Spooky) -->
+            <div class="admin-subtle-bg admin-border rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-sm font-bold">Theme Effect Size &amp; Amount Controls</h3>
+                  <p class="admin-muted text-xs text-slate-500">Adjust snowflake size/count, oil lamp size/count, Halloween effect size/count, and Esala Perahera photo size.</p>
+                </div>
+                <button type="button" onclick="resetThemeEffects()" class="admin-border border border-slate-300 px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">Reset Sliders</button>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Christmas Snowfall -->
+                <div class="admin-surface bg-white admin-border border border-slate-200 rounded-xl p-3.5 space-y-3">
+                  <p class="text-xs font-bold flex items-center gap-1.5"><span>❄️</span><span>Christmas Snowfall</span></p>
+                  <div>
+                    <div class="flex justify-between text-[11px] font-semibold mb-1"><span>Snowflake Size</span><span id="snowSizeVal">1.0x</span></div>
+                    <input id="snowSizeRange" type="range" min="0.6" max="3.0" step="0.1" value="1.0" oninput="saveThemeEffects()" class="w-full accent-emerald-600 cursor-pointer" />
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-[11px] font-semibold mb-1"><span>Falling Snow Amount</span><span id="snowCountVal">100%</span></div>
+                    <input id="snowCountRange" type="range" min="25" max="300" step="5" value="100" oninput="saveThemeEffects()" class="w-full accent-emerald-600 cursor-pointer" />
+                  </div>
+                </div>
+                <!-- Deepavali Festival -->
+                <div class="admin-surface bg-white admin-border border border-slate-200 rounded-xl p-3.5 space-y-3">
+                  <p class="text-xs font-bold flex items-center gap-1.5"><span>🪔</span><span>Deepavali Oil Lamps</span></p>
+                  <div>
+                    <div class="flex justify-between text-[11px] font-semibold mb-1"><span>Lamp Size</span><span id="lampSizeVal">1.0x</span></div>
+                    <input id="lampSizeRange" type="range" min="0.6" max="3.0" step="0.1" value="1.0" oninput="saveThemeEffects()" class="w-full accent-amber-500 cursor-pointer" />
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-[11px] font-semibold mb-1"><span>Lamp Amount</span><span id="lampCountVal">100%</span></div>
+                    <input id="lampCountRange" type="range" min="25" max="300" step="5" value="100" oninput="saveThemeEffects()" class="w-full accent-amber-500 cursor-pointer" />
+                  </div>
+                </div>
+                <!-- Halloween Spooky -->
+                <div class="admin-surface bg-white admin-border border border-slate-200 rounded-xl p-3.5 space-y-3">
+                  <p class="text-xs font-bold flex items-center gap-1.5"><span>🎃</span><span>Halloween Spooky</span></p>
+                  <div>
+                    <div class="flex justify-between text-[11px] font-semibold mb-1"><span>Effect Size</span><span id="halloweenSizeVal">1.0x</span></div>
+                    <input id="halloweenSizeRange" type="range" min="0.6" max="3.0" step="0.1" value="1.0" oninput="saveThemeEffects()" class="w-full accent-orange-500 cursor-pointer" />
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-[11px] font-semibold mb-1"><span>Effect Amount</span><span id="halloweenCountVal">100%</span></div>
+                    <input id="halloweenCountRange" type="range" min="25" max="300" step="5" value="100" oninput="saveThemeEffects()" class="w-full accent-orange-500 cursor-pointer" />
+                  </div>
+                </div>
+                <!-- Esala Perahera -->
+                <div class="admin-surface bg-white admin-border border border-slate-200 rounded-xl p-3.5 space-y-3">
+                  <p class="text-xs font-bold flex items-center gap-1.5"><span>🐘</span><span>Esala Perahera</span></p>
+                  <div>
+                    <div class="flex justify-between text-[11px] font-semibold mb-1"><span>Perahera Photo Size</span><span id="peraheraSizeVal">1.0x</span></div>
+                    <input id="peraheraSizeRange" type="range" min="0.6" max="3.0" step="0.1" value="1.0" oninput="saveThemeEffects()" class="w-full accent-emerald-600 cursor-pointer" />
+                  </div>
+                  <label class="admin-border rounded-lg border border-dashed border-slate-300 px-2.5 py-2 text-[11px] text-slate-500 flex items-center justify-center gap-1.5 cursor-pointer hover:border-emerald-500">
+                    <i class="fa-solid fa-image"></i>
+                    <span id="peraheraPhotoLbl" class="truncate">Upload Perahera Photo</span>
+                    <input type="file" accept="image/*" class="hidden" onchange="uploadPeraheraPhoto(event)" />
+                  </label>
+                  <div id="peraheraPrevWrap" class="admin-subtle-bg h-14 rounded-lg bg-slate-100 flex items-center justify-center overflow-hidden p-1">
+                    <span class="text-[10px] text-slate-400">Default Perahera bar</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="admin-border pt-5 border-t border-slate-100 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-sm font-bold">Special Offer Popup Form</h3>
+                <div class="flex items-center gap-2.5 text-xs font-semibold">
+                  <span>Offer Message / Banner Size:</span>
+                  <span id="offerScaleVal" class="text-emerald-600 font-bold">1.0x</span>
+                  <input id="offerScaleRange" type="range" min="0.8" max="2.2" step="0.1" value="1.0" oninput="updateOfferScalePreview()" class="w-28 accent-emerald-600 cursor-pointer" />
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <input id="offerPriceInput" type="text" placeholder="Offer Price / Discount (e.g., 15% OFF / $120)" oninput="updateOfferScalePreview()" class="rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
+                <input id="offerTagInput" type="text" placeholder="Bottom Tag (e.g., Christmas Special)" oninput="updateOfferScalePreview()" class="rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
+                <input id="offerUntilInput" type="date" onchange="updateOfferScalePreview()" class="rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
+                <textarea id="offerBannerInput" rows="2" placeholder="Offer Description / Message..." oninput="updateOfferScalePreview()" class="sm:col-span-3 rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"></textarea>
+              </div>
+              <div id="offerBannerPreview" class="admin-subtle-bg admin-border rounded-xl border border-slate-200 p-4 overflow-x-auto">
+                <div id="offerBannerPreviewInner" style="transform: scale(1); transform-origin: left top;" class="transition-transform duration-150 space-y-1">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span id="offerPrevPrice" class="text-sm font-extrabold text-emerald-600">15% OFF / $120</span>
+                    <span id="offerPrevTag" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-500">Special Offer</span>
+                    <span id="offerPrevUntil" class="text-[11px] admin-muted"></span>
+                  </div>
+                  <p id="offerPrevText" class="text-sm font-medium">Offer banner message preview...</p>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="saveOfferBanner()" class="bg-emerald-600 text-white px-5 py-2.5 rounded-xl text-xs font-semibold cursor-pointer">Save Offer</button>
+                <button type="button" onclick="clearOfferBanner()" class="admin-border border border-slate-300 px-4 py-2.5 rounded-xl text-xs font-semibold cursor-pointer">Clear Offer</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. ALL SITE PHOTOS, VIDEOS & AYUBOWAN PAGE -->
+        <section id="tab-media" class="tab-panel hidden space-y-5">
+          <div class="admin-surface bg-white border border-slate-200 rounded-2xl p-6 card-shadow space-y-5">
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="switchMediaSub('photos')" data-msub="photos" class="subtab-btn active px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold cursor-pointer">Photos</button>
+              <button type="button" onclick="switchMediaSub('videos')" data-msub="videos" class="subtab-btn px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold cursor-pointer">Background Videos</button>
+              <button type="button" onclick="switchMediaSub('ayubowan')" data-msub="ayubowan" class="subtab-btn px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold cursor-pointer">Ayubowan Page &amp; Lotus</button>
+              <button type="button" onclick="switchMediaSub('logo')" data-msub="logo" class="subtab-btn px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold cursor-pointer">Logo</button>
+            </div>
+
+            <div id="msub-photos" class="media-sub space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <h2 class="text-base font-bold">Site Photos</h2>
+                <label class="bg-emerald-600 text-white px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer"><i class="fa-solid fa-upload mr-1.5"></i>Upload Photo<input type="file" accept="image/*" class="hidden" onchange="uploadMediaPhoto(event)" /></label>
+              </div>
+              <div id="mediaGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+            </div>
+
+            <div id="msub-videos" class="media-sub hidden space-y-4">
+              <h2 class="text-base font-bold">Background Videos</h2>
+              <div class="flex flex-wrap items-center gap-3">
+                <label class="bg-[#05130d] text-[#f5d77f] border border-[#f5d77f]/35 px-4 py-2.5 rounded-xl text-xs font-semibold cursor-pointer"><i class="fa-solid fa-video mr-1.5"></i>Upload Background Video<input type="file" accept="video/*" class="hidden" onchange="uploadBgVideo(event)" /></label>
+                <input id="bgVideoUrlInput" type="url" placeholder="Or paste direct MP4 video URL..." class="flex-1 min-w-[220px] rounded-xl border border-slate-300 px-3.5 py-2 text-sm" />
+                <button type="button" onclick="saveBgVideoUrl()" class="bg-emerald-600 text-white px-4 py-2.5 rounded-xl text-xs font-semibold cursor-pointer">Save Video URL</button>
+              </div>
+              <div id="bgVideoStatusRow" class="flex flex-wrap items-center gap-2">
+                <p id="bgVideoLabel" class="text-xs text-emerald-700 bg-emerald-50 px-3 py-2 rounded-lg font-medium hidden flex-1"></p>
+                <button type="button" id="bgVideoDeleteBtn" onclick="deleteBgVideo()" class="hidden bg-red-500/15 hover:bg-red-500/25 text-red-600 border border-red-500/30 px-3.5 py-2 rounded-lg text-xs font-bold cursor-pointer" title="Delete Background Video">
+                  <i class="fa-solid fa-trash mr-1"></i>Delete Video
+                </button>
+                <button type="button" id="bgVideoUndoBtn" onclick="undoDeleteBgVideo()" class="hidden bg-amber-500/20 hover:bg-amber-500/30 text-amber-700 border border-amber-500/40 px-3.5 py-2 rounded-lg text-xs font-bold cursor-pointer" title="Restore Deleted Video">
+                  <i class="fa-solid fa-rotate-left mr-1"></i>Undo Restore
+                </button>
+              </div>
+            </div>
+
+            <div id="msub-ayubowan" class="media-sub hidden space-y-5">
+              <div><h2 class="text-base font-bold">Ayubowan Page &amp; Lotus</h2><p class="admin-muted text-xs text-slate-500">Upload Left &amp; Right greeting photo/video with bowing animation toggle and replace the rotating Lotus/Motif.</p></div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="admin-border rounded-xl border border-slate-200 p-4 space-y-3">
+                  <p class="text-xs font-bold">Left Greeting (Photo / Video)</p>
+                  <div id="ayuLeftPrev" class="admin-subtle-bg h-28 rounded-lg bg-slate-100 flex items-center justify-center text-xs text-slate-400 overflow-hidden">No file</div>
+                  <label class="block text-center bg-emerald-600 text-white px-3 py-2 rounded-lg text-xs font-semibold cursor-pointer">Upload Left<input type="file" accept="image/*,video/*" class="hidden" onchange="uploadAyubowanAsset(event, 'left')" /></label>
+                </div>
+                <div class="admin-border rounded-xl border border-slate-200 p-4 space-y-3">
+                  <p class="text-xs font-bold">Right Greeting (Photo / Video)</p>
+                  <div id="ayuRightPrev" class="admin-subtle-bg h-28 rounded-lg bg-slate-100 flex items-center justify-center text-xs text-slate-400 overflow-hidden">No file</div>
+                  <label class="block text-center bg-emerald-600 text-white px-3 py-2 rounded-lg text-xs font-semibold cursor-pointer">Upload Right<input type="file" accept="image/*,video/*" class="hidden" onchange="uploadAyubowanAsset(event, 'right')" /></label>
+                </div>
+                <div class="admin-border rounded-xl border border-slate-200 p-4 space-y-3">
+                  <p class="text-xs font-bold">Rotating Lotus / Motif (Photo / Video)</p>
+                  <div id="ayuLotusPrev" class="admin-subtle-bg h-28 rounded-lg bg-slate-100 flex items-center justify-center text-xs text-slate-400 overflow-hidden">No file</div>
+                  <label class="block text-center bg-amber-500 text-slate-950 px-3 py-2 rounded-lg text-xs font-semibold cursor-pointer">Replace Lotus<input type="file" accept="image/*,video/*" class="hidden" onchange="uploadAyubowanAsset(event, 'lotus')" /></label>
+                </div>
+              </div>
+              <label class="inline-flex items-center gap-2 text-xs font-semibold cursor-pointer">
+                <input type="checkbox" id="ayuAnimateToggle" onchange="saveAyubowanToggle()" class="rounded border-slate-300 text-emerald-600" />
+                Enable Bowing / Worship Animation on Left &amp; Right greeting visuals
+              </label>
+            </div>
+
+            <div id="msub-logo" class="media-sub hidden space-y-5">
+              <div>
+                <h2 class="text-base font-bold">SusaBookings Brand Logo</h2>
+                <p class="admin-muted text-xs text-slate-500">Upload your logo image, click <strong>Add Logo</strong>, and then click <strong>Publish to Live Website</strong> to sync it live.</p>
+              </div>
+              <div class="admin-border rounded-xl border border-slate-200 p-5 max-w-md space-y-4">
+                <div id="siteLogoPrev" class="admin-subtle-bg h-36 rounded-xl bg-slate-100 flex items-center justify-center text-xs text-slate-400 overflow-hidden p-3">No logo uploaded yet</div>
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <label class="admin-border flex-1 min-w-[160px] rounded-xl border border-dashed border-slate-300 px-3.5 py-2.5 text-xs text-slate-500 flex items-center justify-center gap-2 cursor-pointer hover:border-emerald-500">
+                    <i class="fa-solid fa-image"></i>
+                    <span id="siteLogoLbl" class="truncate">Choose Logo Image</span>
+                    <input type="file" accept="image/*" class="hidden" onchange="pickSiteLogo(event)" />
+                  </label>
+                  <button type="button" onclick="addSiteLogo()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2.5 rounded-xl text-xs font-semibold cursor-pointer">Add Logo</button>
+                  <button type="button" id="removeSiteLogoBtn" onclick="removeSiteLogo()" class="hidden bg-red-500/10 hover:bg-red-500/20 text-red-500 border border-red-500/30 px-4 py-2.5 rounded-xl text-xs font-semibold cursor-pointer">Remove</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. SAFARI, TOUR PACKAGES & SINGLE TOURS -->
+        <section id="tab-catalog" class="tab-panel hidden space-y-5">
+          <div class="admin-surface bg-white border border-slate-200 rounded-2xl p-6 card-shadow space-y-5">
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="switchCatalogSub('safari')" data-csub="safari" class="subtab-btn active px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold cursor-pointer">Safari</button>
+              <button type="button" onclick="switchCatalogSub('pkg')" data-csub="pkg" class="subtab-btn px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold cursor-pointer">Tour Packages</button>
+              <button type="button" onclick="switchCatalogSub('single')" data-csub="single" class="subtab-btn px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold cursor-pointer">Single Tours</button>
+            </div>
+
+            <div id="csub-safari" class="catalog-sub space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <p class="admin-muted text-xs text-slate-500">Manage Safari parks (photo, price, place, description).</p>
+                <button type="button" onclick="openSafariForm()" class="bg-emerald-600 text-white px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer">+ Add Safari</button>
+              </div>
+              <div id="safariFormWrap" class="admin-subtle-bg admin-border hidden rounded-xl border border-slate-200 p-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input id="safTitle" type="text" placeholder="Safari Park Name *" class="rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+                <input id="safPrice" type="text" placeholder="Price (e.g., $85 / Jeep)" class="rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+                <input id="safPlace" type="text" placeholder="Location / Place (e.g., Minneriya)" class="rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+                <label class="admin-border rounded-lg border border-dashed border-slate-300 px-3 py-2 text-xs text-slate-500 flex items-center gap-2 cursor-pointer"><i class="fa-solid fa-image"></i><span id="safPhotoLbl">Upload Safari Photo</span><input type="file" accept="image/*" class="hidden" onchange="pickTempImg(event, 'safPhoto', 'safPhotoLbl')" /></label>
+                <textarea id="safDesc" rows="2" placeholder="Description..." class="sm:col-span-2 rounded-lg border border-slate-300 px-3 py-2 text-sm"></textarea>
+                <div class="sm:col-span-2 flex gap-2">
+                  <button type="button" onclick="saveSafari()" class="bg-emerald-600 text-white px-5 py-2 rounded-lg text-xs font-semibold cursor-pointer">Save Safari</button>
+                  <button type="button" onclick="toggleForm('safariFormWrap')" class="admin-border border border-slate-300 px-4 py-2 rounded-lg text-xs font-semibold cursor-pointer">Cancel</button>
+                </div>
+              </div>
+              <div id="safariList" class="space-y-3"><p class="text-xs admin-muted">No custom safaris added yet.</p></div>
+            </div>
+
+            <div id="csub-pkg" class="catalog-sub hidden space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <p class="admin-muted text-xs text-slate-500">Manage Tour Packages (multiple photos, days, price, places, description).</p>
+                <button type="button" onclick="openPkgForm()" class="bg-emerald-600 text-white px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer">+ Add Tour Package</button>
+              </div>
+              <div id="pkgFormWrap" class="admin-subtle-bg admin-border hidden rounded-xl border border-slate-200 p-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input id="pkgTitle" type="text" placeholder="Package Title *" class="rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+                <input id="pkgDays" type="text" placeholder="Duration (e.g., 5 Days / 4 Nights)" class="rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+                <input id="pkgPrice" type="text" placeholder="Price (e.g., $490)" class="rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+                <input id="pkgPlaces" type="text" placeholder="Places (Sigiriya, Kandy, Ella)" class="rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+                <label class="admin-border sm:col-span-2 rounded-lg border border-dashed border-slate-300 px-3 py-2 text-xs text-slate-500 flex items-center gap-2 cursor-pointer"><i class="fa-solid fa-images"></i><span id="pkgPhotoLbl">Upload Multiple Package Photos</span><input type="file" accept="image/*" multiple class="hidden" onchange="pickMultiImgs(event)" /></label>
+                <textarea id="pkgDesc" rows="2" placeholder="Package description..." class="sm:col-span-2 rounded-lg border border-slate-300 px-3 py-2 text-sm"></textarea>
+                <div class="sm:col-span-2 flex gap-2">
+                  <button type="button" onclick="savePkg()" class="bg-emerald-600 text-white px-5 py-2 rounded-lg text-xs font-semibold cursor-pointer">Save Package</button>
+                  <button type="button" onclick="toggleForm('pkgFormWrap')" class="admin-border border border-slate-300 px-4 py-2 rounded-lg text-xs font-semibold cursor-pointer">Cancel</button>
+                </div>
+              </div>
+              <div id="pkgList" class="space-y-3"><p class="text-xs admin-muted">No custom tour packages added yet.</p></div>
+            </div>
+
+            <div id="csub-single" class="catalog-sub hidden space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <p class="admin-muted text-xs text-slate-500">Manage Single Tours linked to Plan Your Tour &amp; All Places.</p>
+                <button type="button" onclick="openSingleForm()" class="bg-emerald-600 text-white px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer">+ Add Single Tour</button>
+              </div>
+              <div id="singleFormWrap" class="admin-subtle-bg admin-border hidden rounded-xl border border-slate-200 p-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input id="sglTitle" type="text" placeholder="Place / Single Tour Name *" class="rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+                <input id="sglRegion" type="text" placeholder="Region (e.g., Cultural Triangle)" class="rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+                <input id="sglPrice" type="text" placeholder="Price (e.g., $65)" class="rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+                <label class="admin-border rounded-lg border border-dashed border-slate-300 px-3 py-2 text-xs text-slate-500 flex items-center gap-2 cursor-pointer"><i class="fa-solid fa-image"></i><span id="sglPhotoLbl">Upload Tour Photo</span><input type="file" accept="image/*" class="hidden" onchange="pickTempImg(event, 'sglPhoto', 'sglPhotoLbl')" /></label>
+                <textarea id="sglDesc" rows="2" placeholder="Description..." class="sm:col-span-2 rounded-lg border border-slate-300 px-3 py-2 text-sm"></textarea>
+                <div class="sm:col-span-2 flex gap-2">
+                  <button type="button" onclick="saveSingle()" class="bg-emerald-600 text-white px-5 py-2 rounded-lg text-xs font-semibold cursor-pointer">Save Single Tour</button>
+                  <button type="button" onclick="toggleForm('singleFormWrap')" class="admin-border border border-slate-300 px-4 py-2 rounded-lg text-xs font-semibold cursor-pointer">Cancel</button>
+                </div>
+              </div>
+              <div id="singleList" class="space-y-3"><p class="text-xs admin-muted">No single tours added yet.</p></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. PLACES, GALLERY & MAP -->
+        <section id="tab-places" class="tab-panel hidden space-y-5">
+          <div class="admin-surface bg-white border border-slate-200 rounded-2xl p-6 card-shadow space-y-5">
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="switchPlaceSub('all')" data-psub="all" class="subtab-btn active px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold cursor-pointer">All Places</button>
+              <button type="button" onclick="switchPlaceSub('gallery')" data-psub="gallery" class="subtab-btn px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold cursor-pointer">Gallery (Tour Review Photos)</button>
+              <button type="button" onclick="switchPlaceSub('map')" data-psub="map" class="subtab-btn px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold cursor-pointer">Sri Lanka Map</button>
+            </div>
+
+            <div id="psub-all" class="place-sub space-y-3">
+              <p class="admin-muted text-xs text-slate-500">Synced with Single Tours. Deleting a place removes it from Single Tours as well.</p>
+              <div id="allPlacesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+            </div>
+
+            <div id="psub-gallery" class="place-sub hidden space-y-4">
+              <div class="flex flex-wrap gap-3 items-center">
+                <input id="galDesc" type="text" placeholder="Photo description..." class="flex-1 min-w-[180px] rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+                <label class="bg-emerald-600 text-white px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer"><i class="fa-solid fa-upload mr-1.5"></i>Upload Gallery Photo<input type="file" accept="image/*" class="hidden" onchange="uploadGalleryPhoto(event)" /></label>
+              </div>
+              <div id="galleryGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+            </div>
+
+            <div id="psub-map" class="place-sub hidden space-y-4">
+              <div><h2 class="text-base font-bold">Sri Lanka Map Image</h2><p class="admin-muted text-xs text-slate-500">Upload your custom Sri Lanka map image for Plan Your Tour.</p></div>
+              <div id="mapPrev" class="admin-subtle-bg admin-border max-w-sm rounded-xl border border-slate-200 p-3 bg-slate-50 text-center text-xs text-slate-400">No custom map uploaded yet</div>
+              <label class="inline-block bg-emerald-600 text-white px-4 py-2.5 rounded-xl text-xs font-semibold cursor-pointer"><i class="fa-solid fa-upload mr-1.5"></i>Upload Sri Lanka Map<input type="file" accept="image/*" class="hidden" onchange="uploadMapImage(event)" /></label>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. SAFARI JEEPS & VEHICLES -->
+        <section id="tab-vehicles" class="tab-panel hidden space-y-5">
+          <div class="admin-surface bg-white border border-slate-200 rounded-2xl p-6 card-shadow space-y-5">
+            <div class="flex items-center justify-between"><h2 class="text-lg font-bold">Safari Jeeps &amp; Vehicles</h2><button type="button" onclick="openVehForm()" class="bg-emerald-600 text-white px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer">+ Add Vehicle</button></div>
+            <div id="vehFormWrap" class="admin-subtle-bg admin-border hidden rounded-xl border border-slate-200 p-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input id="vehTitle" type="text" placeholder="Vehicle Name *" class="rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+              <input id="vehCap" type="text" placeholder="Capacity (e.g., Up to 6 Guests)" class="rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+              <input id="vehFeat" type="text" placeholder="Features (AC, Open-top, Wi-Fi)" class="rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+              <label class="admin-border rounded-lg border border-dashed border-slate-300 px-3 py-2 text-xs text-slate-500 flex items-center gap-2 cursor-pointer"><i class="fa-solid fa-image"></i><span id="vehPhotoLbl">Upload Vehicle Photo</span><input type="file" accept="image/*" class="hidden" onchange="pickTempImg(event, 'vehPhoto', 'vehPhotoLbl')" /></label>
+              <div class="sm:col-span-2 flex gap-2"><button type="button" onclick="saveVehicle()" class="bg-emerald-600 text-white px-5 py-2 rounded-lg text-xs font-semibold cursor-pointer">Save Vehicle</button><button type="button" onclick="toggleForm('vehFormWrap')" class="admin-border border border-slate-300 px-4 py-2 rounded-lg text-xs font-semibold cursor-pointer">Cancel</button></div>
+            </div>
+            <div id="vehiclesList" class="space-y-3"></div>
+          </div>
+        </section>
+
+        <!-- 8. REVIEWS & COUNTRY FLAGS -->
+        <section id="tab-reviews" class="tab-panel hidden space-y-5">
+          <div class="admin-surface bg-white border border-slate-200 rounded-2xl p-6 card-shadow space-y-5">
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="switchRevSub('flags')" data-rsub="flags" class="subtab-btn active px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold cursor-pointer">Country Flags</button>
+              <button type="button" onclick="switchRevSub('our')" data-rsub="our" class="subtab-btn px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold cursor-pointer">Our Reviews</button>
+              <button type="button" onclick="switchRevSub('other')" data-rsub="other" class="subtab-btn px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold cursor-pointer">Other Reviews (Visitor Submitted)</button>
+            </div>
+
+            <div id="rsub-flags" class="rev-sub space-y-4">
+              <div class="flex flex-wrap gap-3 items-center">
+                <input id="flagCountry" type="text" placeholder="Country Name *" class="flex-1 min-w-[160px] rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+                <label class="admin-border rounded-xl border border-dashed border-slate-300 px-3 py-2 text-xs text-slate-500 cursor-pointer"><span id="flagPhotoLbl">Upload Flag Photo</span><input type="file" accept="image/*" class="hidden" onchange="pickTempImg(event, 'flagPhoto', 'flagPhotoLbl')" /></label>
+                <button type="button" onclick="addFlag()" class="bg-emerald-600 text-white px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer">Add Flag</button>
+              </div>
+              <div id="flagsGrid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3"></div>
+            </div>
+
+            <div id="rsub-our" class="rev-sub hidden space-y-4">
+              <div class="admin-subtle-bg admin-border rounded-xl border border-slate-200 p-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input id="revName" type="text" placeholder="Guest Name *" class="rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+                <input id="revCountry" type="text" placeholder="Country" class="rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+                <label class="admin-border sm:col-span-2 rounded-lg border border-dashed border-slate-300 px-3 py-2 text-xs text-slate-500 flex items-center gap-2 cursor-pointer"><i class="fa-solid fa-image"></i><span id="revPhotoLbl">Upload Guest Photo</span><input type="file" accept="image/*" class="hidden" onchange="pickTempImg(event, 'revPhoto', 'revPhotoLbl')" /></label>
+                <textarea id="revText" rows="2" placeholder="Thank-you review *" class="sm:col-span-2 rounded-lg border border-slate-300 px-3 py-2 text-sm"></textarea>
+                <button type="button" onclick="addOurReview()" class="bg-emerald-600 text-white px-5 py-2 rounded-lg text-xs font-semibold cursor-pointer w-fit">Add Our Review</button>
+              </div>
+              <div id="ourReviewsList" class="space-y-3"></div>
+            </div>
+
+            <div id="rsub-other" class="rev-sub hidden space-y-3">
+              <p class="admin-muted text-xs text-slate-500">Visitor-submitted reviews appear here with instant delete.</p>
+              <div id="otherReviewsList" class="space-y-3"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 9. SOCIAL MEDIA & 2 PHONE NUMBERS -->
+        <section id="tab-social" class="tab-panel hidden space-y-5">
+          <div class="admin-surface bg-white border border-slate-200 rounded-2xl p-6 card-shadow space-y-5">
+            <h2 class="text-lg font-bold">Social Media &amp; 2 Phone Numbers</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div><label class="text-xs font-semibold">Primary WhatsApp / Phone Number (no +)</label><input id="socWa" type="text" placeholder="94776368253" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" /></div>
+              <div><label class="text-xs font-semibold">2nd WhatsApp / Phone Number</label><input id="socWa2" type="text" placeholder="Optional 2nd number" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" /></div>
+              <div><label class="text-xs font-semibold">YouTube URL</label><input id="socYt" type="url" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" /></div>
+              <div><label class="text-xs font-semibold">Facebook URL</label><input id="socFb" type="url" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" /></div>
+              <div><label class="text-xs font-semibold">Instagram URL</label><input id="socIg" type="url" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" /></div>
+              <div><label class="text-xs font-semibold">TikTok URL</label><input id="socTt" type="url" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" /></div>
+              <div><label class="text-xs font-semibold">Reddit URL</label><input id="socRd" type="url" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" /></div>
+              <div><label class="text-xs font-semibold">TripAdvisor URL</label><input id="socTa" type="url" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" /></div>
+              <div><label class="text-xs font-semibold">Booking.com URL</label><input id="socBk" type="url" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" /></div>
+              <div><label class="text-xs font-semibold">Official Website URL</label><input id="socWeb" type="url" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" /></div>
+            </div>
+            <button type="button" onclick="saveSocialLinks()" class="bg-emerald-600 text-white px-6 py-2.5 rounded-xl text-sm font-semibold cursor-pointer">Save Links &amp; Numbers</button>
+          </div>
+        </section>
+
+        <!-- 10. BOOKING PAGE EDITOR -->
+        <section id="tab-bookingEditor" class="tab-panel hidden space-y-5">
+          <div class="admin-surface bg-white border border-slate-200 rounded-2xl p-6 card-shadow space-y-4">
+            <h2 class="text-lg font-bold">Booking Page Editor</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div><label class="text-xs font-semibold">Brand Name</label><input id="edBrand" type="text" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" /></div>
+              <div><label class="text-xs font-semibold">Base Location</label><input id="edLocation" type="text" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" /></div>
+              <div class="sm:col-span-2"><label class="text-xs font-semibold">Full Street Address</label><input id="edAddress" type="text" placeholder="e.g., Anuradhapura Road, Habarana, Sri Lanka" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" /></div>
+              <div class="sm:col-span-2"><label class="text-xs font-semibold">Hero Tagline / Subtitle</label><input id="edSub" type="text" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" /></div>
+            </div>
+            <button type="button" onclick="saveBookingEditor()" class="bg-emerald-600 text-white px-6 py-2.5 rounded-xl text-sm font-semibold cursor-pointer">Save Booking Page Settings</button>
+          </div>
+        </section>
+
+        <!-- 11. LIVE SYNC & BACKUP -->
+        <section id="tab-sync" class="tab-panel hidden space-y-5">
+          <div class="admin-surface bg-white border border-slate-200 rounded-2xl p-6 card-shadow space-y-5">
+            <h2 class="text-lg font-bold">Live Sync &amp; Backup</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+              <div class="sm:col-span-2"><label class="text-xs font-semibold">Linked Website URL (e.g., index.html or index.php)</label><input id="linkedWebUrlInput" type="text" class="mt-1 w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm" /></div>
+              <button type="button" onclick="saveLinkedWebUrl()" class="bg-emerald-600 text-white px-4 py-2.5 rounded-xl text-sm font-semibold cursor-pointer">Save URL</button>
+            </div>
+            <div class="admin-border grid grid-cols-1 sm:grid-cols-3 gap-3 items-end pt-3 border-t border-slate-100">
+              <div class="sm:col-span-2"><label class="text-xs font-semibold">Firebase Realtime Database URL (Optional Cross-Device Push)</label><input id="firebaseUrlInput" type="url" placeholder="https://your-project-default-rtdb.firebaseio.com/susa" class="mt-1 w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm" /></div>
+              <button type="button" onclick="pushFirebaseSync()" class="bg-amber-500 text-slate-950 px-5 py-2.5 rounded-xl text-sm font-bold cursor-pointer">Push to Firebase Live</button>
+            </div>
+            <div class="admin-border flex flex-wrap gap-3 pt-3 border-t border-slate-100">
+              <button type="button" onclick="exportAllJSON()" class="bg-emerald-600 text-white px-5 py-2.5 rounded-xl text-sm font-semibold cursor-pointer"><i class="fa-solid fa-download mr-1.5"></i>Export JSON (susabookings-backup.json)</button>
+              <label class="admin-border border border-slate-300 px-5 py-2.5 rounded-xl text-sm font-semibold cursor-pointer hover:bg-slate-500/10"><i class="fa-solid fa-upload mr-1.5"></i>Import JSON<input type="file" accept=".json" class="hidden" onchange="importJSON(event)" /></label>
+              <button type="button" onclick="resetDefaults()" class="bg-red-500/10 text-red-500 border border-red-500/30 px-5 py-2.5 rounded-xl text-sm font-semibold cursor-pointer">Reset Defaults</button>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="hidden fixed bottom-6 right-6 z-50 bg-[#05130d] text-[#f5d77f] border border-[#f5d77f]/40 px-5 py-3 rounded-xl shadow-2xl text-sm font-semibold flex items-center gap-2">
+    <i class="fa-solid fa-circle-check text-emerald-400"></i><span id="toastText">Saved!</span>
+  </div>
+
+  <script>
+    const ADMIN_PIN = 'susa2026';
+    const syncChannel = ('BroadcastChannel' in window) ? new BroadcastChannel('susa_tours_live_sync') : null;
+    const tempImgs = { safPhoto: '', sglPhoto: '', vehPhoto: '', flagPhoto: '', revPhoto: '', siteLogo: '', pkgPhotos: [] };
+    let editIdx = { safari: -1, pkg: -1, single: -1, veh: -1 };
+
+    function readJSON(k, fb) { try { const v = JSON.parse(localStorage.getItem(k) || 'null'); return v !== null ? v : fb; } catch (e) { return fb; } }
+    function writeJSON(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
+    function showToast(msg) { const el = document.getElementById('toast'); document.getElementById('toastText').textContent = msg; el.classList.remove('hidden'); clearTimeout(window._t); window._t = setTimeout(() => el.classList.add('hidden'), 2600); }
+    function toggleForm(id) { document.getElementById(id).classList.toggle('hidden'); }
+    function toggleMobileSidebar(open) { document.getElementById('adminSidebar').classList.toggle('-translate-x-full', !open); document.getElementById('sidebarBackdrop').classList.toggle('hidden', !open); }
+    function cycleAdminTheme() { const n = (document.body.dataset.uiTheme || 'light') === 'light' ? 'gold' : 'light'; document.body.dataset.uiTheme = n; localStorage.setItem('susa_admin_ui_theme', n); showToast(n === 'gold' ? 'Emerald & Gold Theme active' : 'Clean Light Theme active'); }
+    function getLinkedWebUrl() { return (localStorage.getItem('susa_linked_web_url') || 'index.html').trim() || 'index.html'; }
+    function openLinkedWebsite() { window.open(getLinkedWebUrl(), '_blank', 'noopener,noreferrer'); }
+    function saveLinkedWebUrl() { const u = document.getElementById('linkedWebUrlInput').value.trim() || 'index.html'; localStorage.setItem('susa_linked_web_url', u); document.getElementById('loginWebLink').href = u; showToast('Linked URL saved: ' + u); }
+
+    function unlockAdmin() {
+      if (document.getElementById('adminPinInput').value.trim() !== ADMIN_PIN) return showToast('Invalid PIN! Default: susa2026');
+      document.getElementById('adminLoginGate').classList.add('hidden');
+      document.getElementById('adminApp').classList.remove('hidden');
+      const t = localStorage.getItem('susa_admin_ui_theme'); if (t) document.body.dataset.uiTheme = t;
+      renderAll();
+    }
+    function lockAdmin() { document.getElementById('adminApp').classList.add('hidden'); document.getElementById('adminLoginGate').classList.remove('hidden'); document.getElementById('adminPinInput').value = ''; }
+
+    const TITLES = {
+      dashboard: 'Dashboard', bookings: 'Customer Bookings', themes: 'Cultural Themes & Offers',
+      media: 'Photos, Videos & Ayubowan Page', catalog: 'Safari, Tour Packages & Single Tours',
+      places: 'Places, Gallery & Map', vehicles: 'Safari Jeeps & Vehicles', reviews: 'Reviews & Country Flags',
+      social: 'Social Media & 2 Phone Numbers', bookingEditor: 'Booking Page Editor', sync: 'Live Sync & Backup'
+    };
+    function switchTab(tab) {
+      const target = document.getElementById('tab-' + tab);
+      if (!target) {
+        showToast('Section not found: ' + tab);
+        return;
+      }
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      target.classList.remove('hidden');
+      document.getElementById('pageTitle').textContent = TITLES[tab] || 'Dashboard';
+      document.querySelectorAll('.sidebar-item').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      toggleMobileSidebar(false);
+    }
+    function switchMediaSub(s) { document.querySelectorAll('.media-sub').forEach(e => e.classList.add('hidden')); document.getElementById('msub-' + s).classList.remove('hidden'); document.querySelectorAll('[data-msub]').forEach(b => b.classList.toggle('active', b.dataset.msub === s)); }
+    function switchCatalogSub(s) { document.querySelectorAll('.catalog-sub').forEach(e => e.classList.add('hidden')); document.getElementById('csub-' + s).classList.remove('hidden'); document.querySelectorAll('[data-csub]').forEach(b => b.classList.toggle('active', b.dataset.csub === s)); }
+    function switchPlaceSub(s) { document.querySelectorAll('.place-sub').forEach(e => e.classList.add('hidden')); document.getElementById('psub-' + s).classList.remove('hidden'); document.querySelectorAll('[data-psub]').forEach(b => b.classList.toggle('active', b.dataset.psub === s)); }
+    function switchRevSub(s) { document.querySelectorAll('.rev-sub').forEach(e => e.classList.add('hidden')); document.getElementById('rsub-' + s).classList.remove('hidden'); document.querySelectorAll('[data-rsub]').forEach(b => b.classList.toggle('active', b.dataset.rsub === s)); }
+
+    function pickTempImg(e, key, lblId) {
+      const f = e.target.files?.[0]; if (!f) return;
+      const r = new FileReader(); r.onload = ev => { tempImgs[key] = ev.target.result; document.getElementById(lblId).textContent = 'Selected: ' + f.name; }; r.readAsDataURL(f);
+    }
+    function pickMultiImgs(e) {
+      const files = Array.from(e.target.files || []); if (!files.length) return;
+      tempImgs.pkgPhotos = [];
+      files.forEach(f => { const r = new FileReader(); r.onload = ev => tempImgs.pkgPhotos.push(ev.target.result); r.readAsDataURL(f); });
+      document.getElementById('pkgPhotoLbl').textContent = files.length + ' photos selected';
+    }
+
+    function getThemeEffects() {
+      const saved = readJSON('susa_theme_effects', {});
+      return {
+        snowSize: Number(saved.snowSize) || 1.0,
+        snowCount: Number(saved.snowCount) || 100,
+        lampSize: Number(saved.lampSize) || 1.0,
+        lampCount: Number(saved.lampCount) || 100,
+        halloweenSize: Number(saved.halloweenSize) || 1.0,
+        halloweenCount: Number(saved.halloweenCount) || 100,
+        peraheraSize: Number(saved.peraheraSize) || 1.0,
+        peraheraPhoto: saved.peraheraPhoto || ''
+      };
+    }
+
+    function saveThemeEffects() {
+      const prev = getThemeEffects();
+      const effects = {
+        snowSize: Number(document.getElementById('snowSizeRange').value) || 1.0,
+        snowCount: Number(document.getElementById('snowCountRange').value) || 100,
+        lampSize: Number(document.getElementById('lampSizeRange').value) || 1.0,
+        lampCount: Number(document.getElementById('lampCountRange').value) || 100,
+        halloweenSize: Number(document.getElementById('halloweenSizeRange').value) || 1.0,
+        halloweenCount: Number(document.getElementById('halloweenCountRange').value) || 100,
+        peraheraSize: Number(document.getElementById('peraheraSizeRange').value) || 1.0,
+        peraheraPhoto: prev.peraheraPhoto || ''
+      };
+      writeJSON('susa_theme_effects', effects);
+      syncThemeEffectLabels(effects);
+    }
+
+    function uploadPeraheraPhoto(e) {
+      const f = e.target.files?.[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        const effects = getThemeEffects();
+        effects.peraheraPhoto = ev.target.result;
+        writeJSON('susa_theme_effects', effects);
+        document.getElementById('peraheraPhotoLbl').textContent = f.name;
+        syncThemeEffectLabels(effects);
+        showToast('Perahera photo updated!');
+      };
+      r.readAsDataURL(f);
+    }
+
+    function resetThemeEffects() {
+      const defaults = { snowSize: 1.0, snowCount: 100, lampSize: 1.0, lampCount: 100, halloweenSize: 1.0, halloweenCount: 100, peraheraSize: 1.0, peraheraPhoto: '' };
+      writeJSON('susa_theme_effects', defaults);
+      document.getElementById('peraheraPhotoLbl').textContent = 'Upload Perahera Photo';
+      syncThemeEffectLabels(defaults);
+      showToast('Theme effect sliders reset.');
+    }
+
+    function syncThemeEffectLabels(effects) {
+      document.getElementById('snowSizeRange').value = effects.snowSize;
+      document.getElementById('snowCountRange').value = effects.snowCount;
+      document.getElementById('lampSizeRange').value = effects.lampSize;
+      document.getElementById('lampCountRange').value = effects.lampCount;
+      document.getElementById('halloweenSizeRange').value = effects.halloweenSize;
+      document.getElementById('halloweenCountRange').value = effects.halloweenCount;
+      document.getElementById('peraheraSizeRange').value = effects.peraheraSize;
+      document.getElementById('snowSizeVal').textContent = effects.snowSize.toFixed(1) + 'x';
+      document.getElementById('snowCountVal').textContent = effects.snowCount + '%';
+      document.getElementById('lampSizeVal').textContent = effects.lampSize.toFixed(1) + 'x';
+      document.getElementById('lampCountVal').textContent = effects.lampCount + '%';
+      document.getElementById('halloweenSizeVal').textContent = effects.halloweenSize.toFixed(1) + 'x';
+      document.getElementById('halloweenCountVal').textContent = effects.halloweenCount + '%';
+      document.getElementById('peraheraSizeVal').textContent = effects.peraheraSize.toFixed(1) + 'x';
+      const prev = document.getElementById('peraheraPrevWrap');
+      if (prev) {
+        prev.innerHTML = effects.peraheraPhoto
+          ? `<img src="${effects.peraheraPhoto}" alt="Perahera preview" style="transform: scale(${Math.min(effects.peraheraSize, 1.8)});" class="max-h-full max-w-full object-contain transition-transform" />`
+          : `<span style="transform: scale(${Math.min(effects.peraheraSize, 1.6)});" class="text-lg transition-transform">🐘🪔🐘</span>`;
+      }
+    }
+
+    function updateOfferScalePreview() {
+      const scale = Number(document.getElementById('offerScaleRange').value) || 1.0;
+      document.getElementById('offerScaleVal').textContent = scale.toFixed(1) + 'x';
+      document.getElementById('offerBannerPreviewInner').style.transform = `scale(${scale})`;
+      document.getElementById('offerPrevPrice').textContent = document.getElementById('offerPriceInput').value.trim() || '15% OFF / $120';
+      document.getElementById('offerPrevTag').textContent = document.getElementById('offerTagInput').value.trim() || 'Special Offer';
+      document.getElementById('offerPrevUntil').textContent = document.getElementById('offerUntilInput').value ? 'Until ' + document.getElementById('offerUntilInput').value : '';
+      document.getElementById('offerPrevText').textContent = document.getElementById('offerBannerInput').value.trim() || 'Offer banner message preview...';
+    }
+
+    function buildLivePayload() {
+      const siteLogo = localStorage.getItem('susa_site_logo') || '';
+      return {
+        publishedAt: new Date().toISOString(),
+        siteLogo,
+        branding: { logoUrl: siteLogo },
+        theme: localStorage.getItem('susa_admin_theme') || 'None (Classic)',
+        themeEffects: getThemeEffects(),
+        offer: readJSON('susa_offer_data', { price: '', tag: '', until: '', text: '', scale: 1.0 }),
+        bgVideo: localStorage.getItem('susa_bg_video_url') || '',
+        bgVideoName: localStorage.getItem('susa_bg_video_name') || '',
+        ayubowan: readJSON('susa_ayubowan_data', { left: '', right: '', lotus: '', animate: true }),
+        mapImage: localStorage.getItem('susa_map_image') || '',
+        bookings: readJSON('susa_admin_bookings', []),
+        media: readJSON('susa_admin_media', []),
+        gallery: readJSON('susa_gallery_photos', []),
+        safaris: readJSON('susa_custom_safaris', []),
+        packages: readJSON('susa_custom_packages', []),
+        singles: readJSON('susa_single_tours_v2', []),
+        vehicles: readJSON('susa_custom_vehicles', []),
+        flags: readJSON('susa_country_flags', []),
+        ourReviews: readJSON('susa_v2_reviews', []),
+        otherReviews: readJSON('susa_other_reviews', []),
+        social: readJSON('susa_social_links', { wa: '94776368253', wa2: '' }),
+        settings: readJSON('susa_site_settings', { brandName: 'SusaBookings', location: 'Habarana, Sri Lanka', address: '', heroSub: 'Explore Wild Ceylon — Safaris & Island Tours' })
+      };
+    }
+
+    function publishToLiveWebsite() {
+      const p = buildLivePayload();
+      writeJSON('susa_live_config', p);
+      localStorage.setItem('susa_publish_timestamp', p.publishedAt);
+      if (syncChannel) syncChannel.postMessage({ type: 'SUSA_LIVE_UPDATE', payload: p });
+      document.getElementById('lastPublishLabel').textContent = 'Published: ' + new Date().toLocaleTimeString();
+      showToast('Published to Live Website!');
+    }
+
+    async function pushFirebaseSync() {
+      const base = document.getElementById('firebaseUrlInput').value.trim().replace(/\/+$/, '');
+      if (!base) return showToast('Enter Firebase Realtime Database URL first.');
+      localStorage.setItem('susa_firebase_sync_url', base);
+      try {
+        const res = await fetch(base + '.json', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(buildLivePayload()) });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        publishToLiveWebsite();
+        showToast('Synced live to Firebase!');
+      } catch (e) { showToast('Firebase error: ' + e.message); }
+    }
+
+    // Bookings
+    function addBooking() {
+      const name = document.getElementById('bkName').value.trim(), phone = document.getElementById('bkPhone').value.trim();
+      if (!name || !phone) return showToast('Enter guest name & phone');
+      const list = readJSON('susa_admin_bookings', []);
+      list.unshift({ name, phone, pkg: document.getElementById('bkPkg').value.trim() || 'Custom Tour', places: document.getElementById('bkPlaces').value.trim(), date: document.getElementById('bkDate').value || '2026-12-29', amount: Number(document.getElementById('bkAmount').value) || 0, status: 'Pending' });
+      writeJSON('susa_admin_bookings', list); toggleForm('bookingFormWrap'); renderAll(); showToast('Booking saved!');
+    }
+    function toggleBookingStatus(i) { const l = readJSON('susa_admin_bookings', []); l[i].status = l[i].status === 'Confirmed' ? 'Pending' : 'Confirmed'; writeJSON('susa_admin_bookings', l); renderAll(); }
+    function deleteBooking(i) { const l = readJSON('susa_admin_bookings', []); l.splice(i, 1); writeJSON('susa_admin_bookings', l); renderAll(); }
+
+    // Themes & Offer
+    function selectTheme(name) { localStorage.setItem('susa_admin_theme', name); renderAll(); showToast('Theme selected: ' + name); }
+    function saveOfferBanner() {
+      const scale = Number(document.getElementById('offerScaleRange').value) || 1.0;
+      writeJSON('susa_offer_data', {
+        price: document.getElementById('offerPriceInput').value.trim(),
+        tag: document.getElementById('offerTagInput').value.trim(),
+        until: document.getElementById('offerUntilInput').value,
+        text: document.getElementById('offerBannerInput').value.trim(),
+        scale
+      });
+      updateOfferScalePreview();
+      showToast('Offer saved!');
+    }
+    function clearOfferBanner() {
+      localStorage.removeItem('susa_offer_data');
+      ['offerPriceInput', 'offerTagInput', 'offerUntilInput', 'offerBannerInput'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('offerScaleRange').value = '1.0';
+      updateOfferScalePreview();
+      showToast('Offer cleared.');
+    }
+
+    // Media / Video / Ayubowan
+    function uploadMediaPhoto(e) { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = ev => { const l = readJSON('susa_admin_media', []); l.unshift({ label: f.name, url: ev.target.result }); writeJSON('susa_admin_media', l); renderAll(); showToast('Photo uploaded!'); }; r.readAsDataURL(f); }
+    function deleteMedia(i) { const l = readJSON('susa_admin_media', []); l.splice(i, 1); writeJSON('susa_admin_media', l); renderAll(); }
+    function uploadBgVideo(e) {
+      const f = e.target.files?.[0]; if (!f) return;
+      const objUrl = URL.createObjectURL(f);
+      localStorage.setItem('susa_bg_video_name', f.name);
+      localStorage.setItem('susa_bg_video_url', objUrl);
+      localStorage.removeItem('susa_bg_video_deleted_backup');
+      renderAll();
+      showToast('Background video selected: ' + f.name);
+    }
+    function saveBgVideoUrl() {
+      const u = document.getElementById('bgVideoUrlInput').value.trim();
+      localStorage.setItem('susa_bg_video_url', u);
+      localStorage.setItem('susa_bg_video_name', u ? 'Custom URL Video' : '');
+      localStorage.removeItem('susa_bg_video_deleted_backup');
+      renderAll();
+      showToast('Video URL saved!');
+    }
+    function deleteBgVideo() {
+      const url = localStorage.getItem('susa_bg_video_url') || '';
+      const name = localStorage.getItem('susa_bg_video_name') || '';
+      if (!url && !name) return;
+      writeJSON('susa_bg_video_deleted_backup', { url, name });
+      localStorage.removeItem('susa_bg_video_url');
+      localStorage.removeItem('susa_bg_video_name');
+      document.getElementById('bgVideoUrlInput').value = '';
+      renderAll();
+      showToast('Video removed! Click Undo Restore to bring it back.');
+    }
+    function undoDeleteBgVideo() {
+      const bak = readJSON('susa_bg_video_deleted_backup', null);
+      if (!bak) return showToast('Nothing to restore.');
+      if (bak.url) localStorage.setItem('susa_bg_video_url', bak.url);
+      if (bak.name) localStorage.setItem('susa_bg_video_name', bak.name);
+      localStorage.removeItem('susa_bg_video_deleted_backup');
+      document.getElementById('bgVideoUrlInput').value = bak.url || '';
+      renderAll();
+      showToast('Background video restored!');
+    }
+    function uploadAyubowanAsset(e, slot) { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = ev => { const a = readJSON('susa_ayubowan_data', { left: '', right: '', lotus: '', animate: true }); a[slot] = ev.target.result; writeJSON('susa_ayubowan_data', a); renderAll(); showToast('Updated Ayubowan ' + slot); }; r.readAsDataURL(f); }
+    function saveAyubowanToggle() { const a = readJSON('susa_ayubowan_data', { left: '', right: '', lotus: '', animate: true }); a.animate = document.getElementById('ayuAnimateToggle').checked; writeJSON('susa_ayubowan_data', a); }
+
+    // Brand Logo
+    function pickSiteLogo(e) {
+      const f = e.target.files?.[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        tempImgs.siteLogo = ev.target.result;
+        document.getElementById('siteLogoLbl').textContent = f.name;
+        document.getElementById('siteLogoPrev').innerHTML = `<img src="${ev.target.result}" alt="Selected logo preview" class="max-h-full max-w-full object-contain" />`;
+      };
+      r.readAsDataURL(f);
+    }
+    function addSiteLogo() {
+      const logo = tempImgs.siteLogo || localStorage.getItem('susa_site_logo') || '';
+      if (!logo) return showToast('Please choose a logo image first.');
+      localStorage.setItem('susa_site_logo', logo);
+      tempImgs.siteLogo = '';
+      document.getElementById('siteLogoLbl').textContent = 'Choose Logo Image';
+      const liveCfg = readJSON('susa_live_config', {});
+      liveCfg.siteLogo = logo;
+      liveCfg.branding = { ...(liveCfg.branding || {}), logoUrl: logo };
+      writeJSON('susa_live_config', liveCfg);
+      renderAll();
+      showToast('Logo added! Click Publish to Live Website to sync.');
+    }
+    function removeSiteLogo() {
+      localStorage.removeItem('susa_site_logo');
+      tempImgs.siteLogo = '';
+      document.getElementById('siteLogoLbl').textContent = 'Choose Logo Image';
+      const liveCfg = readJSON('susa_live_config', {});
+      liveCfg.siteLogo = '';
+      liveCfg.branding = { ...(liveCfg.branding || {}), logoUrl: '' };
+      writeJSON('susa_live_config', liveCfg);
+      renderAll();
+      showToast('Logo removed.');
+    }
+    function saveBookingEditor() {
+      writeJSON('susa_site_settings', {
+        brandName: document.getElementById('edBrand').value.trim() || 'SusaBookings',
+        location: document.getElementById('edLocation').value.trim() || 'Habarana, Sri Lanka',
+        address: document.getElementById('edAddress').value.trim(),
+        heroSub: document.getElementById('edSub').value.trim()
+      });
+      showToast('Booking page settings saved!');
+    }
+
+    // Safari, Tour Packages & Single Tours
+    function openSafariForm(idx = -1) {
+      const list = readJSON('susa_custom_safaris', []);
+      editIdx.safari = typeof idx === 'number' ? idx : -1;
+      const item = editIdx.safari >= 0 ? list[editIdx.safari] : null;
+      document.getElementById('safTitle').value = item?.title || '';
+      document.getElementById('safPrice').value = item?.price || '';
+      document.getElementById('safPlace').value = item?.place || '';
+      document.getElementById('safDesc').value = item?.desc || '';
+      tempImgs.safPhoto = item?.img || '';
+      document.getElementById('safPhotoLbl').textContent = item?.img ? 'Keep existing photo (or upload new)' : 'Upload Safari Photo';
+      document.getElementById('safariFormWrap').classList.remove('hidden');
+    }
+    function saveSafari() {
+      const title = document.getElementById('safTitle').value.trim();
+      if (!title) return showToast('Enter safari park name');
+      const list = readJSON('susa_custom_safaris', []);
+      const existing = editIdx.safari >= 0 ? list[editIdx.safari] : null;
+      const entry = {
+        title,
+        price: document.getElementById('safPrice').value.trim(),
+        place: document.getElementById('safPlace').value.trim(),
+        desc: document.getElementById('safDesc').value.trim(),
+        img: tempImgs.safPhoto || existing?.img || ''
+      };
+      if (editIdx.safari >= 0) list[editIdx.safari] = entry; else list.unshift(entry);
+      writeJSON('susa_custom_safaris', list);
+      editIdx.safari = -1; tempImgs.safPhoto = '';
+      document.getElementById('safariFormWrap').classList.add('hidden');
+      renderAll(); showToast('Safari saved!');
+    }
+    function deleteSafari(idx) { const l = readJSON('susa_custom_safaris', []); l.splice(idx, 1); writeJSON('susa_custom_safaris', l); renderAll(); showToast('Safari deleted.'); }
+
+    function openPkgForm(idx = -1) {
+      const list = readJSON('susa_custom_packages', []);
+      editIdx.pkg = typeof idx === 'number' ? idx : -1;
+      const item = editIdx.pkg >= 0 ? list[editIdx.pkg] : null;
+      document.getElementById('pkgTitle').value = item?.title || '';
+      document.getElementById('pkgDays').value = item?.days || '';
+      document.getElementById('pkgPrice').value = item?.price || '';
+      document.getElementById('pkgPlaces').value = item?.places || '';
+      document.getElementById('pkgDesc').value = item?.desc || '';
+      tempImgs.pkgPhotos = Array.isArray(item?.imgs) ? [...item.imgs] : [];
+      document.getElementById('pkgPhotoLbl').textContent = tempImgs.pkgPhotos.length ? tempImgs.pkgPhotos.length + ' existing photos' : 'Upload Multiple Package Photos';
+      document.getElementById('pkgFormWrap').classList.remove('hidden');
+    }
+    function savePkg() {
+      const title = document.getElementById('pkgTitle').value.trim();
+      if (!title) return showToast('Enter package title');
+      const list = readJSON('susa_custom_packages', []);
+      const existing = editIdx.pkg >= 0 ? list[editIdx.pkg] : null;
+      const entry = {
+        title,
+        days: document.getElementById('pkgDays').value.trim(),
+        price: document.getElementById('pkgPrice').value.trim(),
+        places: document.getElementById('pkgPlaces').value.trim(),
+        desc: document.getElementById('pkgDesc').value.trim(),
+        imgs: tempImgs.pkgPhotos.length ? [...tempImgs.pkgPhotos] : (existing?.imgs || [])
+      };
+      if (editIdx.pkg >= 0) list[editIdx.pkg] = entry; else list.unshift(entry);
+      writeJSON('susa_custom_packages', list);
+      editIdx.pkg = -1; tempImgs.pkgPhotos = [];
+      document.getElementById('pkgFormWrap').classList.add('hidden');
+      renderAll(); showToast('Tour package saved!');
+    }
+    function deletePkg(idx) { const l = readJSON('susa_custom_packages', []); l.splice(idx, 1); writeJSON('susa_custom_packages', l); renderAll(); showToast('Package deleted.'); }
+
+    function openSingleForm(idx = -1) {
+      const list = readJSON('susa_single_tours_v2', []);
+      editIdx.single = typeof idx === 'number' ? idx : -1;
+      const item = editIdx.single >= 0 ? list[editIdx.single] : null;
+      document.getElementById('sglTitle').value = item?.title || '';
+      document.getElementById('sglRegion').value = item?.region || '';
+      document.getElementById('sglPrice').value = item?.price || '';
+      document.getElementById('sglDesc').value = item?.desc || '';
+      tempImgs.sglPhoto = item?.img || '';
+      document.getElementById('sglPhotoLbl').textContent = item?.img ? 'Keep existing photo (or upload new)' : 'Upload Tour Photo';
+      document.getElementById('singleFormWrap').classList.remove('hidden');
+    }
+    function saveSingle() {
+      const title = document.getElementById('sglTitle').value.trim();
+      if (!title) return showToast('Enter single tour name');
+      const list = readJSON('susa_single_tours_v2', []);
+      const existing = editIdx.single >= 0 ? list[editIdx.single] : null;
+      const entry = {
+        title,
+        region: document.getElementById('sglRegion').value.trim(),
+        price: document.getElementById('sglPrice').value.trim(),
+        desc: document.getElementById('sglDesc').value.trim(),
+        img: tempImgs.sglPhoto || existing?.img || ''
+      };
+      if (editIdx.single >= 0) list[editIdx.single] = entry; else list.unshift(entry);
+      writeJSON('susa_single_tours_v2', list);
+      editIdx.single = -1; tempImgs.sglPhoto = '';
+      document.getElementById('singleFormWrap').classList.add('hidden');
+      renderAll(); showToast('Single tour saved!');
+    }
+    function deleteSingle(idx) { const l = readJSON('susa_single_tours_v2', []); l.splice(idx, 1); writeJSON('susa_single_tours_v2', l); renderAll(); showToast('Single tour deleted.'); }
+
+    // Places Gallery & Map
+    function uploadGalleryPhoto(e) {
+      const f = e.target.files?.[0]; if (!f) return;
+      const desc = document.getElementById('galDesc').value.trim() || f.name;
+      const r = new FileReader();
+      r.onload = ev => { const l = readJSON('susa_gallery_photos', []); l.unshift({ desc, url: ev.target.result }); writeJSON('susa_gallery_photos', l); document.getElementById('galDesc').value = ''; renderAll(); showToast('Gallery photo uploaded!'); };
+      r.readAsDataURL(f);
+    }
+    function deleteGalleryPhoto(idx) { const l = readJSON('susa_gallery_photos', []); l.splice(idx, 1); writeJSON('susa_gallery_photos', l); renderAll(); }
+    function uploadMapImage(e) {
+      const f = e.target.files?.[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => { localStorage.setItem('susa_map_image', ev.target.result); renderAll(); showToast('Sri Lanka map updated!'); };
+      r.readAsDataURL(f);
+    }
+
+    // Reviews & Country Flags
+    function addFlag() {
+      const country = document.getElementById('flagCountry').value.trim();
+      if (!country) return showToast('Enter country name');
+      const l = readJSON('susa_country_flags', []);
+      l.unshift({ country, img: tempImgs.flagPhoto || '' });
+      writeJSON('susa_country_flags', l);
+      tempImgs.flagPhoto = ''; document.getElementById('flagCountry').value = ''; document.getElementById('flagPhotoLbl').textContent = 'Upload Flag Photo';
+      renderAll(); showToast('Flag added!');
+    }
+    function deleteFlag(idx) { const l = readJSON('susa_country_flags', []); l.splice(idx, 1); writeJSON('susa_country_flags', l); renderAll(); }
+    function addOurReview() {
+      const name = document.getElementById('revName').value.trim(), text = document.getElementById('revText').value.trim();
+      if (!name || !text) return showToast('Enter guest name & review');
+      const l = readJSON('susa_v2_reviews', []);
+      l.unshift({ name, country: document.getElementById('revCountry').value.trim(), text, img: tempImgs.revPhoto || '' });
+      writeJSON('susa_v2_reviews', l);
+      tempImgs.revPhoto = ''; ['revName', 'revCountry', 'revText'].forEach(id => document.getElementById(id).value = ''); document.getElementById('revPhotoLbl').textContent = 'Upload Guest Photo';
+      renderAll(); showToast('Review added!');
+    }
+    function deleteOurReview(idx) { const l = readJSON('susa_v2_reviews', []); l.splice(idx, 1); writeJSON('susa_v2_reviews', l); renderAll(); }
+    function deleteOtherReview(idx) { const l = readJSON('susa_other_reviews', []); l.splice(idx, 1); writeJSON('susa_other_reviews', l); renderAll(); }
+
+    // Social Links
+    function saveSocialLinks() {
+      const soc = {};
+      ['wa', 'wa2', 'yt', 'fb', 'ig', 'tt', 'rd', 'ta', 'bk', 'web'].forEach(k => {
+        const el = document.getElementById('soc' + k[0].toUpperCase() + k.slice(1));
+        soc[k] = el ? el.value.trim() : '';
+      });
+      writeJSON('susa_social_links', soc);
+      showToast('Social links & phone numbers saved!');
+    }
+
+    // Safari Jeeps & Vehicles
+    function openVehForm(idx = -1) {
+      const vehicles = readJSON('susa_custom_vehicles', []);
+      editIdx.veh = typeof idx === 'number' ? idx : -1;
+      const v = editIdx.veh >= 0 ? vehicles[editIdx.veh] : null;
+
+      document.getElementById('vehTitle').value = v?.title || '';
+      document.getElementById('vehCap').value = v?.cap || '';
+      document.getElementById('vehFeat').value = v?.feat || '';
+      tempImgs.vehPhoto = v?.img || '';
+      document.getElementById('vehPhotoLbl').textContent = v?.img ? 'Keep existing photo (or upload new)' : 'Upload Vehicle Photo';
+      document.getElementById('vehFormWrap').classList.remove('hidden');
+    }
+
+    function saveVehicle() {
+      const title = document.getElementById('vehTitle').value.trim();
+      if (!title) return showToast('Enter vehicle name');
+      const vehicles = readJSON('susa_custom_vehicles', []);
+      const existing = editIdx.veh >= 0 ? vehicles[editIdx.veh] : null;
+      const item = {
+        title,
+        cap: document.getElementById('vehCap').value.trim() || 'Up to 6 Guests',
+        feat: document.getElementById('vehFeat').value.trim(),
+        img: tempImgs.vehPhoto || existing?.img || ''
+      };
+
+      if (editIdx.veh >= 0) {
+        vehicles[editIdx.veh] = item;
+      } else {
+        vehicles.unshift(item);
+      }
+
+      writeJSON('susa_custom_vehicles', vehicles);
+      editIdx.veh = -1;
+      tempImgs.vehPhoto = '';
+      document.getElementById('vehFormWrap').classList.add('hidden');
+      renderAll();
+      showToast('Vehicle saved!');
+    }
+
+    function deleteVehicle(idx) {
+      const vehicles = readJSON('susa_custom_vehicles', []);
+      vehicles.splice(idx, 1);
+      writeJSON('susa_custom_vehicles', vehicles);
+      renderAll();
+      showToast('Vehicle deleted.');
+    }
+
+    // Export / Import / Reset
+    function exportAllJSON() { const b = new Blob([JSON.stringify(buildLivePayload(), null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'susabookings-backup.json'; a.click(); }
+    function importJSON(e) { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = ev => { try { const d = JSON.parse(ev.target.result); if (d.bookings) writeJSON('susa_admin_bookings', d.bookings); if (d.safaris) writeJSON('susa_custom_safaris', d.safaris); if (d.packages) writeJSON('susa_custom_packages', d.packages); if (d.singles) writeJSON('susa_single_tours_v2', d.singles); if (d.vehicles) writeJSON('susa_custom_vehicles', d.vehicles); if (d.flags) writeJSON('susa_country_flags', d.flags); if (d.ourReviews) writeJSON('susa_v2_reviews', d.ourReviews); if (d.social) writeJSON('susa_social_links', d.social); if (d.settings) writeJSON('susa_site_settings', d.settings); if (d.themeEffects) writeJSON('susa_theme_effects', d.themeEffects); if (d.offer) writeJSON('susa_offer_data', d.offer); renderAll(); showToast('Backup imported!'); } catch (err) { showToast('Invalid JSON'); } }; r.readAsText(f); }
+    function resetDefaults() { localStorage.clear(); renderAll(); showToast('Defaults restored.'); }
+
+    
+    function seedDefaultsIfEmpty() {
+      if (!readJSON('susa_custom_safaris', []).length) {
+        writeJSON('susa_custom_safaris', [
+          { title: 'Minneriya National Park', price: '$85 / Jeep', place: 'Minneriya', desc: 'Famous for the largest wild Asian elephant gathering around the ancient Minneriya tank.', img: 'https://images.unsplash.com/photo-1585970480901-90d6bb2a48b5?auto=format&fit=crop&w=800&q=80' },
+          { title: 'Kaudulla National Park', price: '$85 / Jeep', place: 'Kaudulla', desc: 'Lush wetlands and grasslands teeming with wild elephants, deer, and exotic birds.', img: 'https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?auto=format&fit=crop&w=800&q=80' },
+          { title: 'Hurulu Eco Park', price: '$80 / Jeep', place: 'Habarana', desc: 'Dry-zone forest biosphere reserve offering peaceful off-road 4x4 elephant tracking.', img: 'https://images.unsplash.com/photo-1549366021-9f761d450615?auto=format&fit=crop&w=800&q=80' }
+        ]);
+      }
+      if (!readJSON('susa_custom_packages', []).length) {
+        writeJSON('susa_custom_packages', [
+          { title: '7-Day Cultural & Safari', days: '7 Days', price: '$590', places: 'Habarana, Sigiriya, Dambulla, Kandy, Nuwara Eliya, Ella, Colombo', desc: 'Cultural Triangle & hill country highlights.', imgs: ['https://images.unsplash.com/photo-1586861635167-e5223aadc9fe?auto=format&fit=crop&w=800&q=80'] },
+          { title: '10-Day Classic Ceylon', days: '10 Days', price: '$890', places: 'Anuradhapura, Habarana, Sigiriya, Polonnaruwa, Kandy, Ella, Galle, Colombo', desc: 'Most Popular classic Sri Lanka round tour.', imgs: ['https://images.unsplash.com/photo-1585970480901-90d6bb2a48b5?auto=format&fit=crop&w=800&q=80'] },
+          { title: '13-Day Grand Explorer', days: '13 Days', price: '$1,190', places: 'Trincomalee, Habarana, Sigiriya, Kandy, Ella, Yala, Mirissa, Galle, Negombo', desc: 'East coast, wildlife & southern beaches.', imgs: ['https://images.unsplash.com/photo-1566296314736-6eaac1ca0cb9?auto=format&fit=crop&w=800&q=80'] },
+          { title: '14-Day Ultimate Paradise', days: '14 Days', price: '$1,350', places: 'Anuradhapura, Trincomalee, Habarana, Sigiriya, Dambulla, Kandy, Ella, Yala, Mirissa, Galle, Colombo', desc: 'Complete island experience.', imgs: ['https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=80'] }
+        ]);
+      }
+      if (!readJSON('susa_custom_vehicles', []).length) {
+        writeJSON('susa_custom_vehicles', [
+          { title: 'Modified 4x4 Open-Top Safari Jeep', cap: 'Up to 6 Guests', feat: 'Open-top 360° wildlife viewing, cushioned seats, cooler box', img: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=800&q=80' },
+          { title: 'Luxury AC KDH Van', cap: 'Up to 9 Guests', feat: 'Dual AC, spacious luggage bay, English-speaking chauffeur', img: 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=800&q=80' },
+          { title: 'Executive AC Sedan Car', cap: 'Up to 3 Guests', feat: 'Ideal for couples & solo travelers, smooth highway comfort', img: 'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=800&q=80' },
+          { title: 'Mini Coach / Tour Bus', cap: 'Up to 20 Guests', feat: 'Perfect for families & group tours, reclining seats & mic', img: 'https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=800&q=80' }
+        ]);
+      }
+      if (!readJSON('susa_country_flags', []).length) {
+        writeJSON('susa_country_flags', [
+          { country: 'USA', img: '' }, { country: 'UK', img: '' }, { country: 'Germany', img: '' },
+          { country: 'France', img: '' }, { country: 'Italy', img: '' }, { country: 'Australia', img: '' }
+        ]);
+      }
+      if (!readJSON('susa_v2_reviews', []).length) {
+        writeJSON('susa_v2_reviews', [
+          { name: 'Emma & Liam', country: 'UK', text: 'Susantha gave us the most unforgettable elephant safari! We saw over 80 elephants by the lake at sunset.', img: '' },
+          { name: 'Lukas Weber', country: 'Germany', text: 'Flawless organization from Colombo airport to Sigiriya, Kandy, Ella and Galle.', img: '' },
+          { name: 'Sophie Laurent', country: 'France', text: 'The catamaran boat ride and lotus-leaf village lunch were the highlight of our entire Sri Lanka trip!', img: '' }
+        ]);
+      }
+    }
+    seedDefaultsIfEmpty();
+
+    function renderAll() {
+      const bookings = readJSON('susa_admin_bookings', []), safaris = readJSON('susa_custom_safaris', []), pkgs = readJSON('susa_custom_packages', []), singles = readJSON('susa_single_tours_v2', []), vehs = readJSON('susa_custom_vehicles', []);
+      const media = readJSON('susa_admin_media', []), gal = readJSON('susa_gallery_photos', []), flags = readJSON('susa_country_flags', []), ourR = readJSON('susa_v2_reviews', []), othR = readJSON('susa_other_reviews', []);
+      const theme = localStorage.getItem('susa_admin_theme') || 'None (Classic)';
+
+      document.getElementById('kpiBookings').textContent = bookings.length;
+      document.getElementById('kpiCatalog').textContent = safaris.length + pkgs.length + singles.length;
+      document.getElementById('kpiTheme').textContent = theme;
+      document.getElementById('kpiRevenue').textContent = '$' + bookings.reduce((s, b) => s + (Number(b.amount) || 0), 0).toLocaleString();
+      const pend = bookings.filter(b => b.status === 'Pending').length, badge = document.getElementById('sidebarPendingBadge'); badge.textContent = pend; badge.classList.toggle('hidden', pend === 0);
+
+      document.getElementById('dashboardBookingsBody').innerHTML = bookings.length ? bookings.slice(0, 5).map(b => `<tr><td class="px-6 py-3 font-bold">${b.name}<div class="text-xs font-normal admin-muted">${b.phone}</div></td><td class="px-6 py-3">${b.pkg}</td><td class="px-6 py-3">${b.date}</td><td class="px-6 py-3 text-right"><span class="px-2.5 py-1 rounded-full text-xs font-bold ${b.status === 'Confirmed' ? 'bg-emerald-500/15 text-emerald-500' : 'bg-amber-500/15 text-amber-500'}">${b.status}</span></td></tr>`).join('') : '<tr><td colspan="4" class="px-6 py-6 text-center text-xs admin-muted">No bookings yet. Bookings from the website will appear here.</td></tr>';
+      document.getElementById('allBookingsBody').innerHTML = bookings.map((b, i) => {
+        const isCustomRed = (i < 2) || (b.pkg || '').toLowerCase().includes('custom');
+        const rowCls = isCustomRed ? 'bg-red-500/10 border-l-4 border-red-500' : '';
+        return `<tr class="${rowCls}"><td class="px-4 py-3 font-bold ${isCustomRed ? 'text-red-500' : ''}">${b.name}<div class="text-xs font-normal admin-muted">${b.phone}</div></td><td class="px-4 py-3">${b.pkg}<div class="text-xs text-amber-500">${b.places || ''}</div></td><td class="px-4 py-3">${b.date}</td><td class="px-4 py-3">$${b.amount || 0}</td><td class="px-4 py-3"><button onclick="toggleBookingStatus(${i})" class="px-2.5 py-1 rounded-full text-xs font-bold cursor-pointer ${b.status === 'Confirmed' ? 'bg-emerald-500/15 text-emerald-500' : 'bg-amber-500/15 text-amber-500'}">${b.status}</button></td><td class="px-4 py-3 text-right"><button onclick="deleteBooking(${i})" class="text-xs text-red-500 font-semibold cursor-pointer">Delete</button></td></tr>`;
+      }).join('');
+
+      document.querySelectorAll('.theme-option').forEach(b => { const a = b.dataset.themeCard === theme; b.classList.toggle('border-emerald-500', a); b.classList.toggle('bg-emerald-500/10', a); });
+      syncThemeEffectLabels(getThemeEffects());
+      const off = readJSON('susa_offer_data', {});
+      document.getElementById('offerPriceInput').value = off.price || '';
+      document.getElementById('offerTagInput').value = off.tag || '';
+      document.getElementById('offerUntilInput').value = off.until || '';
+      document.getElementById('offerBannerInput').value = off.text || '';
+      document.getElementById('offerScaleRange').value = String(Number(off.scale) || 1.0);
+      updateOfferScalePreview();
+
+      document.getElementById('mediaGrid').innerHTML = media.length ? media.map((m, i) => `<div class="admin-border rounded-xl border border-slate-200 overflow-hidden"><img src="${m.url}" class="w-full h-28 object-cover" /><div class="p-2 flex justify-between items-center"><span class="text-xs truncate">${m.label}</span><button onclick="deleteMedia(${i})" class="text-red-500 font-bold text-xs cursor-pointer">×</button></div></div>`).join('') : '<p class="text-xs admin-muted">No photos uploaded yet.</p>';
+      const vid = localStorage.getItem('susa_bg_video_url') || localStorage.getItem('susa_bg_video_name') || '';
+      const vl = document.getElementById('bgVideoLabel');
+      const vDel = document.getElementById('bgVideoDeleteBtn');
+      const vUndo = document.getElementById('bgVideoUndoBtn');
+      const hasBak = Boolean(readJSON('susa_bg_video_deleted_backup', null));
+      vl.textContent = 'Active Video: ' + vid;
+      vl.classList.toggle('hidden', !vid);
+      if (vDel) vDel.classList.toggle('hidden', !vid);
+      if (vUndo) vUndo.classList.toggle('hidden', !hasBak);
+
+      document.getElementById('safariList').innerHTML = safaris.length ? safaris.map((s, i) => `<div class="admin-border flex items-center justify-between gap-3 p-3.5 rounded-xl border border-slate-200"><div class="flex items-center gap-3">${s.img ? `<img src="${s.img}" class="w-12 h-12 rounded-lg object-cover"/>` : ''}<div><p class="font-bold text-sm">${s.title} <span class="text-emerald-600">${s.price || ''}</span></p><p class="text-xs admin-muted">${s.place || ''} • ${s.desc || ''}</p></div></div><div class="flex gap-2"><button onclick="openSafariForm(${i})" class="text-xs text-sky-500 cursor-pointer"><i class="fa-solid fa-pen"></i></button><button onclick="deleteSafari(${i})" class="text-xs text-red-500 cursor-pointer"><i class="fa-solid fa-trash"></i></button></div></div>`).join('') : '<p class="text-xs admin-muted">No custom safaris added yet.</p>';
+      document.getElementById('pkgList').innerHTML = pkgs.length ? pkgs.map((p, i) => `<div class="admin-border flex items-center justify-between gap-3 p-3.5 rounded-xl border border-slate-200"><div class="flex items-center gap-3">${p.imgs?.[0] ? `<img src="${p.imgs[0]}" class="w-12 h-12 rounded-lg object-cover"/>` : ''}<div><p class="font-bold text-sm">${p.title} <span class="text-emerald-600">${p.price || ''}</span></p><p class="text-xs admin-muted">${p.days || ''} • ${p.places || ''}</p></div></div><div class="flex gap-2"><button onclick="openPkgForm(${i})" class="text-xs text-sky-500 cursor-pointer"><i class="fa-solid fa-pen"></i></button><button onclick="deletePkg(${i})" class="text-xs text-red-500 cursor-pointer"><i class="fa-solid fa-trash"></i></button></div></div>`).join('') : '<p class="text-xs admin-muted">No custom tour packages added yet.</p>';
+      document.getElementById('singleList').innerHTML = singles.length ? singles.map((s, i) => `<div class="admin-border flex items-center justify-between gap-3 p-3.5 rounded-xl border border-slate-200"><div class="flex items-center gap-3">${s.img ? `<img src="${s.img}" class="w-12 h-12 rounded-lg object-cover"/>` : ''}<div><p class="font-bold text-sm">${s.title} <span class="text-emerald-600">${s.price || ''}</span></p><p class="text-xs admin-muted">${s.region || ''} • ${s.desc || ''}</p></div></div><div class="flex gap-2"><button onclick="openSingleForm(${i})" class="text-xs text-sky-500 cursor-pointer"><i class="fa-solid fa-pen"></i></button><button onclick="deleteSingle(${i})" class="text-xs text-red-500 cursor-pointer"><i class="fa-solid fa-trash"></i></button></div></div>`).join('') : '<p class="text-xs admin-muted">No single tours added yet.</p>';
+
+      document.getElementById('allPlacesGrid').innerHTML = singles.length ? singles.map((s, i) => `<div class="admin-border rounded-xl border border-slate-200 p-3 flex items-center justify-between gap-2"><div class="min-w-0"><p class="font-bold text-sm truncate">${s.title}</p><p class="text-xs admin-muted truncate">${s.region || 'Sri Lanka'}</p></div><button onclick="deleteSingle(${i})" class="text-xs text-red-500 font-semibold cursor-pointer shrink-0">Delete</button></div>`).join('') : '<p class="text-xs admin-muted">No places synced yet. Add a Single Tour to see it here.</p>';
+      document.getElementById('galleryGrid').innerHTML = gal.length ? gal.map((g, i) => `<div class="admin-border rounded-xl border border-slate-200 overflow-hidden"><img src="${g.url}" class="w-full h-28 object-cover" /><div class="p-2 flex justify-between items-center"><span class="text-xs truncate">${g.desc || ''}</span><button onclick="deleteGalleryPhoto(${i})" class="text-red-500 font-bold text-xs cursor-pointer">×</button></div></div>`).join('') : '<p class="text-xs admin-muted">No gallery photos uploaded yet.</p>';
+      const mapImg = localStorage.getItem('susa_map_image') || '';
+      document.getElementById('mapPrev').innerHTML = mapImg ? `<img src="${mapImg}" alt="Sri Lanka Map" class="w-full h-48 object-contain rounded-lg" />` : 'No custom map uploaded yet';
+
+      const ayu = readJSON('susa_ayubowan_data', { left: '', right: '', lotus: '', animate: true });
+      document.getElementById('ayuAnimateToggle').checked = ayu.animate !== false;
+      ['left', 'right', 'lotus'].forEach(k => { const el = document.getElementById('ayu' + k[0].toUpperCase() + k.slice(1) + 'Prev'); el.innerHTML = ayu[k] ? (ayu[k].startsWith('data:video') ? `<video src="${ayu[k]}" class="w-full h-full object-cover" autoplay muted loop></video>` : `<img src="${ayu[k]}" class="w-full h-full object-cover"/>`) : 'No file'; });
+
+      const savedLogo = localStorage.getItem('susa_site_logo') || '';
+      const logoPrevEl = document.getElementById('siteLogoPrev');
+      const removeLogoBtn = document.getElementById('removeSiteLogoBtn');
+      if (logoPrevEl) {
+        const displayLogo = tempImgs.siteLogo || savedLogo;
+        logoPrevEl.innerHTML = displayLogo ? `<img src="${displayLogo}" alt="SusaBookings Logo" class="max-h-full max-w-full object-contain" />` : 'No logo uploaded yet';
+      }
+      if (removeLogoBtn) removeLogoBtn.classList.toggle('hidden', !savedLogo);
+      document.getElementById('vehiclesList').innerHTML = vehs.length ? vehs.map((v, i) => `<div class="admin-border flex items-center justify-between gap-3 p-3.5 rounded-xl border border-slate-200"><div class="flex items-center gap-3">${v.img ? `<img src="${v.img}" class="w-12 h-12 rounded-lg object-cover"/>` : ''}<div><p class="font-bold text-sm">${v.title} <span class="admin-muted font-normal">(${v.cap})</span></p><p class="text-xs admin-muted">${v.feat || ''}</p></div></div><div class="flex gap-2"><button onclick="openVehForm(${i})" class="text-xs text-sky-500 cursor-pointer"><i class="fa-solid fa-pen"></i></button><button onclick="deleteVehicle(${i})" class="text-xs text-red-500 cursor-pointer"><i class="fa-solid fa-trash"></i></button></div></div>`).join('') : '<p class="text-xs admin-muted">No vehicles added yet.</p>';
+
+      document.getElementById('flagsGrid').innerHTML = flags.map((f, i) => `<div class="admin-border p-2 rounded-xl border border-slate-200 text-center space-y-1">${f.img ? `<img src="${f.img}" class="w-full h-12 object-cover rounded"/>` : ''}<p class="text-xs font-bold truncate">${f.country}</p><button onclick="deleteFlag(${i})" class="text-[11px] text-red-500 cursor-pointer">Delete</button></div>`).join('');
+      document.getElementById('ourReviewsList').innerHTML = ourR.length ? ourR.map((r, i) => `<div class="admin-border flex items-center justify-between gap-3 p-3.5 rounded-xl border border-slate-200"><div class="flex items-center gap-3">${r.img ? `<img src="${r.img}" class="w-10 h-10 rounded-full object-cover"/>` : ''}<div><p class="font-bold text-sm">${r.name} • ${r.country || ''}</p><p class="text-xs admin-muted">${r.text}</p></div></div><button onclick="deleteOurReview(${i})" class="text-xs text-red-500 font-semibold cursor-pointer">Delete</button></div>`).join('') : '<p class="text-xs admin-muted">No reviews added yet.</p>';
+      document.getElementById('otherReviewsList').innerHTML = othR.length ? othR.map((r, i) => `<div class="admin-border flex items-center justify-between gap-3 p-3.5 rounded-xl border border-slate-200"><div><p class="font-bold text-sm">${r.name || 'Guest'}</p><p class="text-xs admin-muted">${r.text}</p></div><button onclick="deleteOtherReview(${i})" class="text-xs text-red-500 font-semibold cursor-pointer">Delete</button></div>`).join('') : '<p class="text-xs admin-muted">No visitor-submitted reviews yet.</p>';
+
+      const soc = readJSON('susa_social_links', { wa: '94776368253', wa2: '' });
+      ['wa', 'wa2', 'yt', 'fb', 'ig', 'tt', 'rd', 'ta', 'bk', 'web'].forEach(k => { const el = document.getElementById('soc' + k[0].toUpperCase() + k.slice(1)); if (el) el.value = soc[k] || ''; });
+      const set = readJSON('susa_site_settings', { brandName: 'SusaBookings', location: 'Habarana, Sri Lanka', address: '', heroSub: 'Explore Wild Ceylon — Safaris & Island Tours' });
+      document.getElementById('edBrand').value = set.brandName || 'SusaBookings'; document.getElementById('edLocation').value = set.location || 'Habarana, Sri Lanka'; document.getElementById('edAddress').value = set.address || ''; document.getElementById('edSub').value = set.heroSub || '';
+      document.getElementById('linkedWebUrlInput').value = getLinkedWebUrl();
+      document.getElementById('loginWebLink').href = getLinkedWebUrl();
+      document.getElementById('firebaseUrlInput').value = localStorage.getItem('susa_firebase_sync_url') || '';
+    }
+  </script>
+</body>
+</html>

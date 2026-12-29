@@ -1,0 +1,1997 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SusaBookings | Luxury Sri Lanka Safari &amp; Tours</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Playfair Display, Great Vibes & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+            display: ['"Cinzel Decorative"', '"Playfair Display"', 'serif'],
+            script: ['"Great Vibes"', 'cursive']
+          },
+          colors: {
+            jungle: {
+              950: '#05130d',
+              900: '#092017',
+              850: '#0c170f',
+              800: '#103828',
+              700: '#164d37'
+            },
+            goldLux: {
+              600: '#b38c22',
+              500: '#d4af37',
+              400: '#e8c66b',
+              300: '#f5d77f',
+              100: '#fcf3d2'
+            },
+            ivory: '#f8f4ec'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Large, highly readable typography with mobile scaling */
+    html {
+      font-size: 15px;
+      background-color: #05130d;
+      overflow-x: hidden;
+    }
+    @media (min-width: 640px) {
+      html { font-size: 16.5px; }
+    }
+    @media (min-width: 1024px) {
+      html { font-size: 18px; }
+    }
+    body {
+      background-color: #05130d;
+      color: #f8f4ec;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    /* Hide scrollbar for mobile horizontal nav */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    /* Active state for mobile nav pills */
+    .mobile-nav-pill.active {
+      background: linear-gradient(135deg, #d4af37 0%, #f5d77f 100%);
+      color: #05130d;
+    }
+    @media (min-width: 1024px) {
+      html { font-size: 18px; }
+    }
+    body {
+      background-color: #05130d;
+      color: #f8f4ec;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* ============================================
+       CONTINUOUS FULL-PAGE AMBIENT BACKGROUND
+    ============================================= */
+    #ambientBackdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background-color: #05130d;
+    }
+    @keyframes kenBurnsSlow {
+      0% { transform: scale(1.02) translate(0, 0); }
+      50% { transform: scale(1.12) translate(-2%, -1.5%); }
+      100% { transform: scale(1.02) translate(0, 0); }
+    }
+    .ambient-slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 2.6s ease-in-out;
+      animation: kenBurnsSlow 26s ease-in-out infinite;
+    }
+    .ambient-slide.active {
+      opacity: 0.30;
+    }
+    #fireflyCanvas {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Shimmering Gold Gradient Text */
+    @keyframes shimmerGold {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .shimmer-gold {
+      background: linear-gradient(90deg, #d4af37 0%, #f5d77f 30%, #ffffff 50%, #e8c66b 72%, #b38c22 100%);
+      background-size: 260% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmerGold 5.5s ease-in-out infinite;
+    }
+
+    /* Spinning Traditional Lotus Motifs */
+    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes spinRev { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+    .lotus-spin { animation: spinSlow 24s linear infinite; }
+    .lotus-spin-rev { animation: spinRev 30s linear infinite; }
+
+    /* Cultural Theme Effects */
+    .snow-flake {
+      position: fixed;
+      top: -12px;
+      color: rgba(255, 255, 255, 0.88);
+      pointer-events: none;
+      z-index: 55;
+      animation: snowFall linear infinite;
+    }
+    @keyframes snowFall {
+      to { transform: translateY(105vh); }
+    }
+    .perahera-marquee {
+      white-space: nowrap;
+      display: inline-block;
+      animation: peraheraMove 22s linear infinite;
+    }
+    @keyframes peraheraMove {
+      0% { transform: translateX(100vw); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* Welcome Auto-Redirect Overlay */
+    @keyframes progressFill {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+    .welcome-progress-bar {
+      animation: progressFill 3.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    #welcomeOverlay {
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                  visibility 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #welcomeOverlay.entered {
+      opacity: 0;
+      transform: scale(1.06) translateY(-18px);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Dedicated View Transitions */
+    .view-panel {
+      display: none;
+      opacity: 0;
+    }
+    .view-panel.active {
+      display: block;
+      animation: floatViewIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes floatViewIn {
+      from { opacity: 0; transform: translateY(24px) scale(0.988); filter: blur(4px); }
+      to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    }
+
+    /* Scroll Reveal */
+    .reveal-float {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-float.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Glass Emerald Cards */
+    .glass-card {
+      background: linear-gradient(155deg, rgba(9, 32, 23, 0.86) 0%, rgba(5, 19, 13, 0.94) 100%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(232, 198, 107, 0.25);
+      box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.72);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .glass-card:hover {
+      border-color: rgba(245, 215, 127, 0.65);
+      transform: translateY(-4px);
+      box-shadow: 0 24px 48px -16px rgba(0, 0, 0, 0.82), 0 0 24px -10px rgba(232, 198, 107, 0.28);
+    }
+    .glass-card.selected {
+      background: linear-gradient(145deg, rgba(22, 77, 55, 0.94) 0%, rgba(9, 32, 23, 0.98) 100%);
+      border: 2px solid #f5d77f;
+      box-shadow: 0 0 0 3px rgba(232, 198, 107, 0.22), 0 20px 44px -16px rgba(232, 198, 107, 0.25);
+    }
+
+    /* Luxury Gold CTA */
+    .btn-gold {
+      background: linear-gradient(135deg, #d4af37 0%, #f5d77f 50%, #b38c22 100%);
+      color: #05130d;
+      font-weight: 800;
+      box-shadow: 0 10px 28px -8px rgba(212, 175, 55, 0.52);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .btn-gold:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 14px 34px -8px rgba(245, 215, 127, 0.72);
+    }
+
+    /* Colorful Country Flags Marquee */
+    @keyframes flagScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .flag-marquee-track {
+      display: flex;
+      width: max-content;
+      animation: flagScroll 34s linear infinite;
+    }
+    .flag-marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    /* Map Pin Pulse */
+    @keyframes mapPulse {
+      0% { transform: translate(-50%, -50%) scale(1); opacity: 0.95; }
+      100% { transform: translate(-50%, -50%) scale(2.8); opacity: 0; }
+    }
+    .pin-pulse-ring {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background: rgba(245, 215, 127, 0.72);
+      animation: mapPulse 1.8s ease-out infinite;
+      pointer-events: none;
+    }
+
+    /* Route Line Dash Animation */
+    @keyframes dashMove {
+      to { stroke-dashoffset: -28; }
+    }
+    .route-dash {
+      stroke-dasharray: 8 6;
+      animation: dashMove 2.2s linear infinite;
+    }
+
+    /* Nav Active Tab */
+    .nav-tab.active {
+      color: #f5d77f;
+      position: relative;
+    }
+    .nav-tab.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -8px;
+      height: 3px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, transparent, #f5d77f, transparent);
+    }
+
+    /* FAQ Accordion */
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+      opacity: 0;
+    }
+    .faq-item.open .faq-answer {
+      max-height: 240px;
+      opacity: 1;
+    }
+    .faq-item.open .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Floating Action Glow */
+    @keyframes waPulse {
+      0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.65); }
+      70% { box-shadow: 0 0 0 16px rgba(37, 211, 102, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+    }
+    .wa-float { animation: waPulse 2.4s infinite; }
+
+    @keyframes goldPulse {
+      0% { box-shadow: 0 0 0 0 rgba(232, 198, 107, 0.65); }
+      70% { box-shadow: 0 0 0 16px rgba(232, 198, 107, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(232, 198, 107, 0); }
+    }
+    .gold-float { animation: goldPulse 2.8s infinite; }
+
+    /* Custom Scrollbar */
+    .custom-scroll::-webkit-scrollbar { width: 6px; }
+    .custom-scroll::-webkit-scrollbar-track { background: rgba(5, 19, 13, 0.5); border-radius: 9999px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.5); border-radius: 9999px; }
+    .custom-scroll::-webkit-scrollbar-thumb:hover { background: rgba(245, 215, 127, 0.8); }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- Reusable SVG Definitions -->
+  <svg width="0" height="0" class="hidden" aria-hidden="true">
+    <defs>
+      <radialGradient id="lotusCenterGrad" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#f5d77f" />
+        <stop offset="60%" stop-color="#d4af37" />
+        <stop offset="100%" stop-color="#8b1e24" />
+      </radialGradient>
+      <linearGradient id="goldLeafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#f5d77f" />
+        <stop offset="50%" stop-color="#d4af37" />
+        <stop offset="100%" stop-color="#9e7a18" />
+      </linearGradient>
+      <linearGradient id="islandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#1b5e3b" />
+        <stop offset="45%" stop-color="#12422a" />
+        <stop offset="100%" stop-color="#0b2b1b" />
+      </linearGradient>
+      <symbol id="icon-kandyan-lotus" viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="95" fill="none" stroke="url(#goldLeafGrad)" stroke-width="3" stroke-dasharray="6 4" />
+        <g fill="#f8f4ec" stroke="#d4af37" stroke-width="2.5">
+          <path d="M100 12 C116 42 122 72 100 94 C78 72 84 42 100 12Z" />
+          <path d="M100 12 C116 42 122 72 100 94 C78 72 84 42 100 12Z" transform="rotate(30 100 100)" fill="#f5d77f" fill-opacity="0.3" />
+          <path d="M100 12 C116 42 122 72 100 94 C78 72 84 42 100 12Z" transform="rotate(60 100 100)" />
+          <path d="M100 12 C116 42 122 72 100 94 C78 72 84 42 100 12Z" transform="rotate(90 100 100)" fill="#f5d77f" fill-opacity="0.3" />
+          <path d="M100 12 C116 42 122 72 100 94 C78 72 84 42 100 12Z" transform="rotate(120 100 100)" />
+          <path d="M100 12 C116 42 122 72 100 94 C78 72 84 42 100 12Z" transform="rotate(150 100 100)" fill="#f5d77f" fill-opacity="0.3" />
+          <path d="M100 12 C116 42 122 72 100 94 C78 72 84 42 100 12Z" transform="rotate(180 100 100)" />
+          <path d="M100 12 C116 42 122 72 100 94 C78 72 84 42 100 12Z" transform="rotate(210 100 100)" fill="#f5d77f" fill-opacity="0.3" />
+          <path d="M100 12 C116 42 122 72 100 94 C78 72 84 42 100 12Z" transform="rotate(240 100 100)" />
+          <path d="M100 12 C116 42 122 72 100 94 C78 72 84 42 100 12Z" transform="rotate(270 100 100)" fill="#f5d77f" fill-opacity="0.3" />
+          <path d="M100 12 C116 42 122 72 100 94 C78 72 84 42 100 12Z" transform="rotate(300 100 100)" />
+          <path d="M100 12 C116 42 122 72 100 94 C78 72 84 42 100 12Z" transform="rotate(330 100 100)" fill="#f5d77f" fill-opacity="0.3" />
+        </g>
+        <circle cx="100" cy="100" r="36" fill="#6b141a" stroke="#f5d77f" stroke-width="3" />
+        <circle cx="100" cy="100" r="16" fill="url(#lotusCenterGrad)" stroke="#05130d" stroke-width="2" />
+      </symbol>
+      <symbol id="map-tree" viewBox="0 0 24 24">
+        <rect x="10.8" y="15" width="2.4" height="6.2" rx="1" fill="#5c3a21" />
+        <circle cx="12" cy="10" r="6.4" fill="#287a44" stroke="#134223" stroke-width="0.8" />
+        <circle cx="9.2" cy="8.5" r="3.6" fill="#3da35d" opacity="0.78" />
+      </symbol>
+      <symbol id="map-palm" viewBox="0 0 24 24">
+        <path d="M12 22 Q11 15 13 9" stroke="#7c502c" stroke-width="2.2" fill="none" stroke-linecap="round" />
+        <path d="M13 9 Q8 5 4 9 M13 9 Q9 3 13 2 M13 9 Q18 4 21 8 M13 9 Q18 10 20 14 M13 9 Q7 11 5 15" stroke="#3aa85f" stroke-width="2" fill="none" stroke-linecap="round" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- CONTINUOUS FULL-PAGE AMBIENT BACKGROUND -->
+  <div id="ambientBackdrop" aria-hidden="true">
+    <img src="https://images.unsplash.com/photo-1586861635167-e5223aadc9fe?auto=format&fit=crop&w=1920&q=80" alt="" class="ambient-slide active" />
+    <img src="https://images.unsplash.com/photo-1585970480901-90d6bb2a48b5?auto=format&fit=crop&w=1920&q=80" alt="" class="ambient-slide" />
+    <img src="https://images.unsplash.com/photo-1566296314736-6eaac1ca0cb9?auto=format&fit=crop&w=1920&q=80" alt="" class="ambient-slide" />
+    <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1920&q=80" alt="" class="ambient-slide" />
+    <video id="adminBgVideo" class="hidden absolute inset-0 w-full h-full object-cover opacity-30" autoplay muted loop playsinline></video>
+    <div class="absolute inset-0 bg-gradient-to-b from-jungle-950/78 via-jungle-900/72 to-jungle-950/96"></div>
+  </div>
+  <canvas id="fireflyCanvas"></canvas>
+
+  <!-- Cultural Theme FX Container (Synced from admin.html) -->
+  <div id="themeFxLayer" class="pointer-events-none fixed inset-0 z-50 overflow-hidden"></div>
+
+  <!-- Special Offer Banner (Synced from admin.html) -->
+  <div id="liveOfferBannerBar" class="hidden relative z-40 bg-gradient-to-r from-amber-600 via-goldLux-400 to-amber-600 text-jungle-950 px-4 py-2 text-center text-xs sm:text-sm font-extrabold">
+    <i class="fa-solid fa-sparkles mr-1.5"></i>
+    <span id="liveOfferBannerText"></span>
+  </div>
+
+  <!-- =========================================================
+       1. AYUBOWAN WELCOME OVERLAY (AUTO-REDIRECT ~3.8s)
+  ========================================================== -->
+  <div id="welcomeOverlay" class="fixed inset-0 z-50 bg-jungle-950 flex items-center justify-center overflow-hidden p-4">
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(22,77,55,0.68)_0%,rgba(9,32,23,0.94)_58%,rgba(5,19,13,1)_100%)]"></div>
+
+    <svg class="lotus-spin absolute -top-16 -left-16 w-48 h-48 sm:w-64 sm:h-64 opacity-75 pointer-events-none"><use href="#icon-kandyan-lotus" /></svg>
+    <svg class="lotus-spin-rev absolute -top-16 -right-16 w-48 h-48 sm:w-64 sm:h-64 opacity-75 pointer-events-none"><use href="#icon-kandyan-lotus" /></svg>
+    <svg class="lotus-spin-rev absolute -bottom-16 -left-16 w-48 h-48 sm:w-64 sm:h-64 opacity-70 pointer-events-none"><use href="#icon-kandyan-lotus" /></svg>
+    <svg class="lotus-spin absolute -bottom-16 -right-16 w-48 h-48 sm:w-64 sm:h-64 opacity-70 pointer-events-none"><use href="#icon-kandyan-lotus" /></svg>
+
+    <div class="relative z-10 w-full max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-center gap-6 sm:gap-10">
+      <!-- Left: Traditional Kandyan Gentleman Greeting (or Admin Upload) -->
+      <div id="ayuLeftSlot" class="hidden sm:flex justify-center md:justify-end flex-1 max-w-[200px]">
+        <svg viewBox="0 0 220 420" class="w-40 md:w-48 h-auto drop-shadow-[0_14px_26px_rgba(0,0,0,0.7)]" aria-label="Kandyan Greeting Gentleman">
+          <path d="M68 78 L110 20 L152 78 Z" fill="url(#goldLeafGrad)" stroke="#05130d" stroke-width="3" />
+          <ellipse cx="110" cy="80" rx="46" ry="12" fill="#8b1e24" stroke="#f5d77f" stroke-width="3" />
+          <circle cx="110" cy="20" r="7" fill="#f5d77f" stroke="#05130d" stroke-width="2" />
+          <ellipse cx="110" cy="112" rx="28" ry="32" fill="#e5b869" stroke="#05130d" stroke-width="2.5" />
+          <ellipse cx="102" cy="112" rx="3" ry="2.2" fill="#05130d" />
+          <ellipse cx="119" cy="112" rx="3" ry="2.2" fill="#05130d" />
+          <path d="M96 128 Q110 122 124 128 Q110 132 96 128Z" fill="#05130d" />
+          <circle cx="80" cy="118" r="6" fill="#f5d77f" stroke="#05130d" stroke-width="2" />
+          <circle cx="140" cy="118" r="6" fill="#f5d77f" stroke="#05130d" stroke-width="2" />
+          <path d="M64 148 Q110 136 156 148 L168 232 L52 232 Z" fill="#f8f4ec" stroke="#d4af37" stroke-width="3" />
+          <path d="M72 148 Q110 176 148 148 L142 168 Q110 192 78 168 Z" fill="#8b1e24" stroke="#f5d77f" stroke-width="2.5" />
+          <path d="M110 156 C100 172 98 188 108 198 C118 188 120 172 110 156Z" fill="#e5b869" stroke="#05130d" stroke-width="2.5" />
+          <rect x="52" y="226" width="116" height="22" rx="6" fill="url(#goldLeafGrad)" stroke="#05130d" stroke-width="2.5" />
+          <path d="M52 248 L168 248 L158 395 L62 395 Z" fill="#f8f4ec" stroke="#d4af37" stroke-width="3" />
+          <path d="M56 290 L164 290 M59 330 L161 330 M61 368 L159 368" stroke="#8b1e24" stroke-width="5" stroke-dasharray="10 6" />
+          <ellipse cx="90" cy="402" rx="16" ry="7" fill="#e5b869" stroke="#05130d" stroke-width="2" />
+          <ellipse cx="130" cy="402" rx="16" ry="7" fill="#e5b869" stroke="#05130d" stroke-width="2" />
+        </svg>
+      </div>
+
+      <!-- Center Title -->
+      <div class="text-center flex flex-col items-center max-w-xl">
+        <div id="ayuLotusSlot" class="mb-3">
+          <svg class="lotus-spin w-16 h-16"><use href="#icon-kandyan-lotus" /></svg>
+        </div>
+        <p class="text-xs font-bold uppercase tracking-[0.28em] text-goldLux-300 mb-2">
+          Susantha Adventure Jeep Safari • Habarana
+        </p>
+        <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl font-black tracking-wide shimmer-gold leading-tight">
+          Ayubowan
+        </h1>
+        <p class="mt-2 font-serif italic text-2xl sm:text-3xl text-ivory">
+          Welcome to Sri Lanka • <span class="live-brand-name">SusaBookings</span>
+        </p>
+        <div class="w-64 sm:w-80 h-1.5 rounded-full bg-jungle-800 border border-goldLux-500/40 overflow-hidden mt-7">
+          <div id="welcomeProgress" class="h-full bg-gradient-to-r from-goldLux-600 via-goldLux-300 to-goldLux-500 welcome-progress-bar"></div>
+        </div>
+        <button id="enterSiteBtn" type="button" class="mt-6 btn-gold px-9 py-3.5 rounded-full text-base tracking-wide flex items-center gap-3 cursor-pointer">
+          <span>Enter Now</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+
+      <!-- Right: Traditional Kandyan Lady Greeting (or Admin Upload) -->
+      <div id="ayuRightSlot" class="hidden sm:flex justify-center md:justify-start flex-1 max-w-[200px]">
+        <svg viewBox="0 0 220 420" class="w-40 md:w-48 h-auto drop-shadow-[0_14px_26px_rgba(0,0,0,0.7)]" aria-label="Kandyan Greeting Lady">
+          <circle cx="110" cy="68" r="24" fill="#05130d" stroke="#d4af37" stroke-width="2" />
+          <path d="M88 54 L132 54" stroke="#f5d77f" stroke-width="4" stroke-linecap="round" />
+          <ellipse cx="110" cy="108" rx="26" ry="30" fill="#e5b869" stroke="#05130d" stroke-width="2.5" />
+          <circle cx="110" cy="96" r="3" fill="#8b1e24" />
+          <ellipse cx="101" cy="108" rx="2.8" ry="2.2" fill="#05130d" />
+          <ellipse cx="119" cy="108" rx="2.8" ry="2.2" fill="#05130d" />
+          <path d="M101 124 Q110 130 119 124" fill="none" stroke="#8b1e24" stroke-width="2.5" stroke-linecap="round" />
+          <path d="M72 146 Q110 136 148 146 L158 214 L62 214 Z" fill="#8b1e24" stroke="#f5d77f" stroke-width="3" />
+          <path d="M110 156 C101 170 100 184 109 194 C118 184 119 170 110 156Z" fill="#e5b869" stroke="#05130d" stroke-width="2.5" />
+          <path d="M58 212 Q110 198 162 212 L166 238 Q110 250 54 238 Z" fill="url(#goldLeafGrad)" stroke="#05130d" stroke-width="2.5" />
+          <path d="M56 238 L164 238 L172 396 L48 396 Z" fill="#f8f4ec" stroke="#d4af37" stroke-width="3" />
+          <path d="M68 146 L158 386" stroke="#8b1e24" stroke-width="16" stroke-opacity="0.88" />
+          <path d="M68 146 L158 386" stroke="#f5d77f" stroke-width="3" />
+          <ellipse cx="90" cy="402" rx="14" ry="6.5" fill="#e5b869" stroke="#05130d" stroke-width="2" />
+          <ellipse cx="130" cy="402" rx="14" ry="6.5" fill="#e5b869" stroke="#05130d" stroke-width="2" />
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       2. STICKY NAVIGATION (6 DEDICATED PAGES)
+  ========================================================== -->
+  <header class="sticky top-0 z-40 bg-jungle-950/90 backdrop-blur-xl border-b border-goldLux-400/25 shadow-2xl">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
+      <button type="button" onclick="switchView('home')" class="flex items-center gap-2 sm:gap-3 text-left cursor-pointer shrink-0">
+        <div id="headerLogoSlot" class="w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center shrink-0">
+          <svg class="lotus-spin w-9 h-9 sm:w-10 sm:h-10"><use href="#icon-kandyan-lotus" /></svg>
+        </div>
+        <div>
+          <span class="font-display text-base sm:text-2xl font-black shimmer-gold flex items-center gap-1.5 sm:gap-2 leading-none">
+            <span class="live-brand-name">SusaBookings</span>
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" title="Live Synced with Admin"></span>
+          </span>
+          <span class="text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.18em] sm:tracking-[0.2em] text-ivory/75">Explore Wild Ceylon</span>
+        </div>
+      </button>
+
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-bold text-ivory">
+        <button type="button" onclick="switchView('home')" data-view="home" class="nav-tab active hover:text-goldLux-300 transition-colors cursor-pointer">Home</button>
+        <button type="button" onclick="switchView('plan')" data-view="plan" class="nav-tab hover:text-goldLux-300 transition-colors cursor-pointer">Plan Your Tour</button>
+        <button type="button" onclick="switchView('activities')" data-view="activities" class="nav-tab hover:text-goldLux-300 transition-colors cursor-pointer">Other Activities</button>
+        <button type="button" onclick="switchView('vehicles')" data-view="vehicles" class="nav-tab hover:text-goldLux-300 transition-colors cursor-pointer">Tour Vehicles</button>
+        <button type="button" onclick="switchView('results')" data-view="results" class="nav-tab hover:text-goldLux-300 transition-colors cursor-pointer">Our Results</button>
+        <button type="button" onclick="switchView('reviews')" data-view="reviews" class="nav-tab hover:text-goldLux-300 transition-colors cursor-pointer">Reviews</button>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="openWhatsAppChat()" class="bg-[#25D366] hover:bg-[#1fb858] text-white px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-bold flex items-center gap-1.5 sm:gap-2 shadow-lg cursor-pointer transition-transform hover:scale-105">
+          <i class="fa-brands fa-whatsapp text-base"></i>
+          <span id="headerWaText" class="hidden sm:inline">+94 77 636 8253</span>
+          <span class="sm:hidden">Chat</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Horizontal Scroll Nav -->
+    <div class="flex lg:hidden overflow-x-auto no-scrollbar gap-2 px-3 py-2 border-t border-goldLux-400/20 bg-jungle-900/95 text-xs font-bold whitespace-nowrap">
+      <button type="button" onclick="switchView('home')" data-mview="home" class="mobile-nav-pill active px-3.5 py-1.5 rounded-full bg-jungle-800 text-ivory cursor-pointer transition-all">Home</button>
+      <button type="button" onclick="switchView('plan')" data-mview="plan" class="mobile-nav-pill px-3.5 py-1.5 rounded-full bg-jungle-800 text-goldLux-300 cursor-pointer transition-all">Plan Your Tour</button>
+      <button type="button" onclick="switchView('activities')" data-mview="activities" class="mobile-nav-pill px-3.5 py-1.5 rounded-full bg-jungle-800 text-ivory cursor-pointer transition-all">Activities</button>
+      <button type="button" onclick="switchView('vehicles')" data-mview="vehicles" class="mobile-nav-pill px-3.5 py-1.5 rounded-full bg-jungle-800 text-ivory cursor-pointer transition-all">Vehicles</button>
+      <button type="button" onclick="switchView('results')" data-mview="results" class="mobile-nav-pill px-3.5 py-1.5 rounded-full bg-jungle-800 text-ivory cursor-pointer transition-all">Results</button>
+      <button type="button" onclick="switchView('reviews')" data-mview="reviews" class="mobile-nav-pill px-3.5 py-1.5 rounded-full bg-jungle-800 text-ivory cursor-pointer transition-all">Reviews</button>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       3. MAIN MULTI-PAGE CONTENT
+  ========================================================== -->
+  <main class="relative z-10 min-h-screen">
+
+    <!-- ==================== PAGE 1: HOME ==================== -->
+    <div id="view-home" class="view-panel active">
+      <section class="min-h-[68vh] sm:min-h-[76vh] flex items-center justify-center px-4 py-12 sm:py-20 text-center">
+        <div class="max-w-5xl mx-auto">
+          <span class="inline-flex items-center gap-2 px-4 sm:px-5 py-1.5 sm:py-2 rounded-full bg-jungle-900/80 backdrop-blur-md border border-goldLux-400/50 text-goldLux-300 text-[10px] sm:text-xs font-bold uppercase tracking-[0.18em] sm:tracking-[0.22em] mb-5 sm:mb-6">
+            <i class="fa-solid fa-crown text-goldLux-400"></i>
+            <span id="liveLocationBadge">Susantha Adventure Jeep Safari • Habarana, Sri Lanka</span>
+          </span>
+          <h1 class="live-brand-name font-display text-4xl sm:text-7xl lg:text-8xl font-black tracking-wide shimmer-gold leading-tight sm:leading-none drop-shadow-[0_10px_30px_rgba(212,175,55,0.28)]">
+            SusaBookings
+          </h1>
+          <p id="liveHeroSubtitle" class="mt-4 sm:mt-5 font-serif italic text-lg sm:text-3xl text-ivory/95 max-w-3xl mx-auto">
+            Explore Wild Ceylon — Safaris &amp; Island Tours
+          </p>
+          <p class="mt-2.5 sm:mt-3 text-xs sm:text-base text-ivory/80 max-w-2xl mx-auto px-2">
+            Private 4x4 Jeep Safaris, Authentic Village Hospitality &amp; Tailor-Made Sri Lanka Journeys.
+          </p>
+          <div class="mt-7 sm:mt-9 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 sm:gap-4 px-4 sm:px-0">
+            <button type="button" onclick="switchView('plan')" class="w-full sm:w-auto btn-gold px-8 sm:px-9 py-3.5 sm:py-4 rounded-full text-sm sm:text-base flex items-center justify-center gap-2.5 cursor-pointer">
+              <i class="fa-solid fa-route"></i>
+              <span>Plan Your Tour</span>
+            </button>
+            <button type="button" onclick="switchView('results')" class="w-full sm:w-auto px-7 sm:px-8 py-3.5 sm:py-4 rounded-full text-sm sm:text-base font-bold bg-jungle-900/75 backdrop-blur-md text-ivory border border-goldLux-400/60 hover:bg-jungle-800 transition-all cursor-pointer flex items-center justify-center">
+              <i class="fa-solid fa-images text-goldLux-400 mr-2"></i>Our Results
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Full-Color Inline SVG Country Flags Marquee -->
+      <div class="bg-jungle-950/82 backdrop-blur-md border-y border-goldLux-400/30 py-3.5 overflow-hidden">
+        <div class="flag-marquee-track items-center gap-4" id="flagTrack"></div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 space-y-24">
+        <!-- Highlighted Tour Packages -->
+        <section class="reveal-float">
+          <div class="text-center max-w-2xl mx-auto mb-10">
+            <span class="text-xs font-bold uppercase tracking-[0.26em] text-goldLux-400">Signature Itineraries</span>
+            <h2 class="font-display text-3xl sm:text-5xl font-bold shimmer-gold mt-1">Highlighted Tour Packages</h2>
+            <p class="text-base text-ivory/80 mt-2">Click any package to auto-tick its destinations on the forested Sri Lanka map and jump straight to the booking form.</p>
+          </div>
+          <div id="homePackagesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+        </section>
+
+        <!-- Interactive Map Preview -->
+        <section class="reveal-float glass-card rounded-3xl p-6 sm:p-10 flex flex-col lg:flex-row items-center justify-between gap-8 border-2 border-goldLux-400/40">
+          <div class="max-w-xl space-y-4 text-center lg:text-left">
+            <span class="text-xs font-bold uppercase tracking-[0.26em] text-goldLux-400">Interactive Route Builder</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold shimmer-gold">Customize Your Sri Lanka Route</h2>
+            <p class="text-sm sm:text-base text-ivory/80">Tick destinations, jeep safaris, village activities &amp; your preferred vehicle. Watch our 4x4 open-top safari jeep drive along your custom route, download your route map as a PNG photo, and send your clean order message via WhatsApp.</p>
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+              <button type="button" onclick="switchView('plan')" class="btn-gold px-7 py-3.5 rounded-full text-sm flex items-center gap-2 cursor-pointer">
+                <i class="fa-solid fa-map-location-dot"></i>
+                <span>Open Interactive Map</span>
+              </button>
+              <button type="button" onclick="downloadMapPhoto()" class="px-6 py-3.5 rounded-full text-sm font-bold bg-jungle-950 border border-goldLux-400/55 text-goldLux-300 hover:bg-jungle-800 cursor-pointer flex items-center gap-2">
+                <i class="fa-solid fa-download"></i>
+                <span>Download Map Photo</span>
+              </button>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3 w-full max-w-sm">
+            <div class="rounded-2xl bg-jungle-950/80 border border-goldLux-400/30 p-4 text-center">
+              <p class="font-display text-3xl font-black text-goldLux-300">17</p>
+              <p class="text-xs text-ivory/75 mt-1">Destinations</p>
+            </div>
+            <div class="rounded-2xl bg-jungle-950/80 border border-goldLux-400/30 p-4 text-center">
+              <p id="statSafaris" class="font-display text-3xl font-black text-goldLux-300">3</p>
+              <p class="text-xs text-ivory/75 mt-1">Safari Parks</p>
+            </div>
+            <div class="rounded-2xl bg-jungle-950/80 border border-goldLux-400/30 p-4 text-center">
+              <p class="font-display text-3xl font-black text-goldLux-300">4</p>
+              <p class="text-xs text-ivory/75 mt-1">Village Experiences</p>
+            </div>
+            <div class="rounded-2xl bg-jungle-950/80 border border-goldLux-400/30 p-4 text-center">
+              <p id="statVehicles" class="font-display text-3xl font-black text-goldLux-300">4</p>
+              <p class="text-xs text-ivory/75 mt-1">Luxury Vehicles</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3 Jeep Safaris Strip -->
+        <section class="reveal-float">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-[0.26em] text-goldLux-400">Habarana Wildlife Hub</span>
+              <h2 class="font-display text-3xl sm:text-4xl font-bold shimmer-gold mt-1">Jeep Safari Parks</h2>
+            </div>
+            <button type="button" onclick="switchView('plan')" class="text-sm font-bold text-goldLux-300 hover:underline cursor-pointer">Customize on Map →</button>
+          </div>
+          <div id="homeSafarisStrip" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+        </section>
+
+        <!-- Tour Places Gallery Strip (PC & Mobile Responsive) -->
+        <section class="reveal-float">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-[0.26em] text-goldLux-400">Top Destinations</span>
+              <h2 class="font-display text-3xl sm:text-4xl font-bold shimmer-gold mt-1">Tour Places</h2>
+            </div>
+            <button type="button" onclick="switchView('plan')" class="text-sm font-bold text-goldLux-300 hover:underline cursor-pointer">View All on Map →</button>
+          </div>
+          <div id="homePlacesStrip" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-5"></div>
+        </section>
+
+        <!-- Other Activities Preview -->
+        <section class="reveal-float">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-[0.26em] text-goldLux-400">Authentic Habarana Living</span>
+              <h2 class="font-display text-3xl sm:text-4xl font-bold shimmer-gold mt-1">Other Activities</h2>
+            </div>
+            <button type="button" onclick="switchView('activities')" class="text-sm font-bold text-goldLux-300 hover:underline cursor-pointer">View All Activities →</button>
+          </div>
+          <div id="homeActivitiesPreview" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+        </section>
+
+        <!-- Tour Vehicles Preview -->
+        <section class="reveal-float">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-[0.26em] text-goldLux-400">Our Luxury Fleet</span>
+              <h2 class="font-display text-3xl sm:text-4xl font-bold shimmer-gold mt-1">Tour Vehicles</h2>
+            </div>
+            <button type="button" onclick="switchView('vehicles')" class="text-sm font-bold text-goldLux-300 hover:underline cursor-pointer">View All Vehicles →</button>
+          </div>
+          <div id="homeVehiclesPreview" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+        </section>
+
+        <!-- Results Preview -->
+        <section class="reveal-float">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-[0.26em] text-goldLux-400">Captured Moments</span>
+              <h2 class="font-display text-3xl sm:text-4xl font-bold shimmer-gold mt-1">Our Safari &amp; Tour Results</h2>
+            </div>
+            <button type="button" onclick="switchView('results')" class="text-sm font-bold text-goldLux-300 hover:underline cursor-pointer">Open Full Gallery →</button>
+          </div>
+          <div id="homeResultsPreview" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </section>
+
+        <!-- Guest Reviews Preview -->
+        <section class="reveal-float">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-[0.26em] text-goldLux-400">Guest Stories</span>
+              <h2 class="font-display text-3xl sm:text-4xl font-bold shimmer-gold mt-1">Guest Reviews</h2>
+            </div>
+            <button type="button" onclick="switchView('reviews')" class="text-sm font-bold text-goldLux-300 hover:underline cursor-pointer">Read All Reviews →</button>
+          </div>
+          <div id="homeReviewsPreview" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ==================== PAGE 2: PLAN YOUR TOUR ==================== -->
+    <div id="view-plan" class="view-panel max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-goldLux-400/25 pb-5">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.26em] text-goldLux-400">Interactive Route Builder</span>
+          <h2 class="font-display text-3xl sm:text-5xl font-bold shimmer-gold mt-1">Plan Your Tour</h2>
+          <p class="text-base text-ivory/80 mt-1">Tick (✓) destinations, safaris, activities &amp; your vehicle. Your tour order message updates live below.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span id="liveToursCounterBadge" class="px-4 py-2 rounded-full bg-goldLux-500/20 border border-goldLux-300 text-goldLux-300 text-xs sm:text-sm font-extrabold">Tours Selected: 0</span>
+          <button type="button" onclick="selectAllDests()" class="px-4 py-2 rounded-full bg-goldLux-500 text-jungle-950 text-xs font-extrabold cursor-pointer">Select All</button>
+          <button type="button" onclick="clearAllDests()" class="px-4 py-2 rounded-full bg-jungle-900 border border-goldLux-400/40 text-goldLux-300 text-xs font-bold cursor-pointer">Clear Route</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-6 space-y-6">
+          <div class="glass-card rounded-3xl p-5">
+            <h3 class="font-serif text-xl font-bold text-goldLux-300 mb-4 flex items-center justify-between">
+              <span><i class="fa-solid fa-location-dot mr-2"></i>Sri Lankan Destinations (17)</span>
+              <span id="tickedCountBadge" class="text-xs font-sans font-bold px-3 py-1 rounded-full bg-jungle-950 border border-goldLux-400/40 text-goldLux-300">0 Ticked</span>
+            </h3>
+            <div id="destPhotoGrid" class="custom-scroll grid grid-cols-2 sm:grid-cols-3 gap-3 max-h-[560px] overflow-y-auto pr-1"></div>
+          </div>
+
+          <div class="glass-card rounded-3xl p-5">
+            <h3 class="font-serif text-xl font-bold text-goldLux-300 mb-3">Jeep Safaris</h3>
+            <div id="planSafarisToggles" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
+          </div>
+
+          <div class="glass-card rounded-3xl p-5">
+            <h3 class="font-serif text-xl font-bold text-goldLux-300 mb-3">Other Activities</h3>
+            <div id="planActivitiesToggles" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+          </div>
+
+          <div class="glass-card rounded-3xl p-5">
+            <h3 class="font-serif text-xl font-bold text-goldLux-300 mb-3">Tour Vehicle</h3>
+            <div id="planVehiclesToggles" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 space-y-6">
+          <div class="glass-card rounded-3xl p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-serif text-xl font-bold text-goldLux-300">Illustrated Sri Lanka Map</h3>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" onclick="replayRouteCar()" class="px-3.5 py-1.5 rounded-full bg-goldLux-500 text-jungle-950 text-xs font-extrabold flex items-center gap-1.5 cursor-pointer hover:bg-goldLux-300 transition-colors">
+                  <i class="fa-solid fa-truck-monster"></i>
+                  <span>Replay Route Drive</span>
+                </button>
+                <button type="button" onclick="downloadMapPhoto()" class="px-3.5 py-1.5 rounded-full bg-jungle-950 border border-goldLux-400/55 text-goldLux-300 text-xs font-extrabold flex items-center gap-1.5 cursor-pointer hover:bg-jungle-800 transition-colors">
+                  <i class="fa-solid fa-download"></i>
+                  <span>Download Map Photo (PNG)</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="relative w-full max-w-[460px] mx-auto rounded-2xl overflow-hidden border-2 border-goldLux-400/60 bg-[#041a24] shadow-2xl aspect-[3/4]">
+              <svg id="routeSvg" viewBox="0 0 300 400" class="relative z-10 w-full h-full">
+                <g stroke="rgba(125,211,252,0.14)" stroke-width="1.2" fill="none" stroke-linecap="round">
+                  <path d="M18 90 Q32 84 46 90 T74 90" />
+                  <path d="M12 195 Q24 190 36 195 T60 195" />
+                  <path d="M240 80 Q254 74 268 80 T290 80" />
+                  <path d="M248 210 Q262 204 276 210" />
+                  <path d="M225 358 Q242 352 258 358 T288 358" />
+                  <path d="M26 320 Q40 314 54 320" />
+                </g>
+
+                <g id="islandLandscape">
+                  <path d="M148 20 C158 24 170 40 178 60 C186 78 198 102 212 128 C226 154 238 184 246 218 C254 252 252 288 240 318 C228 348 204 370 168 378 C134 386 98 376 82 352 C68 330 66 294 68 258 C70 222 68 186 78 152 C88 118 100 84 116 56 C126 38 138 22 148 20Z"
+                        fill="url(#islandGrad)" stroke="#e8c66b" stroke-width="2.6" />
+                  <g id="mapTrees" opacity="0.95">
+                    <use href="#map-palm" x="132" y="34" width="16" height="16" />
+                    <use href="#map-tree" x="148" y="48" width="15" height="15" />
+                    <use href="#map-tree" x="122" y="62" width="17" height="17" />
+                    <use href="#map-palm" x="156" y="70" width="16" height="16" />
+                    <use href="#map-tree" x="108" y="88" width="16" height="16" />
+                    <use href="#map-tree" x="138" y="86" width="18" height="18" />
+                    <use href="#map-palm" x="172" y="88" width="16" height="16" />
+                    <use href="#map-tree" x="98" y="114" width="17" height="17" />
+                    <use href="#map-tree" x="152" y="112" width="16" height="16" />
+                    <use href="#map-tree" x="116" y="138" width="18" height="18" />
+                    <use href="#map-palm" x="196" y="128" width="17" height="17" />
+                    <use href="#map-tree" x="92" y="156" width="17" height="17" />
+                    <use href="#map-tree" x="168" y="148" width="16" height="16" />
+                    <use href="#map-tree" x="208" y="154" width="17" height="17" />
+                    <use href="#map-palm" x="86" y="182" width="17" height="17" />
+                    <use href="#map-tree" x="116" y="180" width="18" height="18" />
+                    <use href="#map-tree" x="162" y="188" width="17" height="17" />
+                    <use href="#map-tree" x="196" y="196" width="18" height="18" />
+                    <use href="#map-palm" x="224" y="210" width="17" height="17" />
+                    <use href="#map-tree" x="102" y="214" width="18" height="18" />
+                    <use href="#map-tree" x="132" y="210" width="16" height="16" />
+                    <use href="#map-tree" x="174" y="220" width="18" height="18" />
+                    <use href="#map-tree" x="204" y="232" width="18" height="18" />
+                    <use href="#map-tree" x="114" y="244" width="17" height="17" />
+                    <use href="#map-tree" x="158" y="244" width="18" height="18" />
+                    <use href="#map-palm" x="222" y="254" width="17" height="17" />
+                    <use href="#map-tree" x="106" y="274" width="17" height="17" />
+                    <use href="#map-tree" x="134" y="276" width="17" height="17" />
+                    <use href="#map-tree" x="196" y="278" width="18" height="18" />
+                    <use href="#map-palm" x="82" y="302" width="17" height="17" />
+                    <use href="#map-tree" x="118" y="304" width="18" height="18" />
+                    <use href="#map-tree" x="152" y="300" width="18" height="18" />
+                    <use href="#map-tree" x="178" y="308" width="17" height="17" />
+                    <use href="#map-palm" x="224" y="294" width="16" height="16" />
+                    <use href="#map-tree" x="102" y="330" width="16" height="16" />
+                    <use href="#map-tree" x="132" y="334" width="17" height="17" />
+                    <use href="#map-palm" x="172" y="336" width="17" height="17" />
+                    <use href="#map-tree" x="194" y="332" width="16" height="16" />
+                  </g>
+                </g>
+
+                <polyline id="routePolyline" fill="none" stroke="#f5d77f" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" class="route-dash" points="" />
+
+                <g id="routeCarGroup" transform="translate(-50,-50)" style="display:none;">
+                  <circle r="15" fill="#05130d" stroke="#f5d77f" stroke-width="2" opacity="0.92" />
+                  <g id="jeepInner">
+                    <polygon points="8,-3 22,-9 22,9 8,3" fill="rgba(252,243,210,0.28)" />
+                    <rect x="-9" y="-5" width="17" height="10" rx="2.5" fill="#e8c66b" stroke="#05130d" stroke-width="1" />
+                    <rect x="-5" y="-3.5" width="8" height="7" rx="1" fill="#092017" opacity="0.85" />
+                    <circle cx="8" cy="-3" r="1.3" fill="#fcf3d2" />
+                    <circle cx="8" cy="3" r="1.3" fill="#fcf3d2" />
+                    <rect x="-6.5" y="-6.5" width="4" height="1.8" rx="0.6" fill="#05130d" />
+                    <rect x="2.5" y="-6.5" width="4" height="1.8" rx="0.6" fill="#05130d" />
+                    <rect x="-6.5" y="4.7" width="4" height="1.8" rx="0.6" fill="#05130d" />
+                    <rect x="2.5" y="4.7" width="4" height="1.8" rx="0.6" fill="#05130d" />
+                  </g>
+                </g>
+              </svg>
+              <div id="mapPinsLayer" class="absolute inset-0 z-20 pointer-events-none"></div>
+            </div>
+
+            <p id="mapRouteLabel" class="text-xs sm:text-sm text-center text-goldLux-300 font-semibold min-h-[1.5rem]"></p>
+          </div>
+
+          <!-- Booking Form & Live Order Preview (Also Saves Directly to Admin Panel!) -->
+          <div class="glass-card rounded-3xl p-6 space-y-4">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <h3 class="font-serif text-xl font-bold text-goldLux-300">Booking Details Form</h3>
+              <span id="formTourCounterPill" class="text-xs font-bold px-3 py-1 rounded-full bg-jungle-950 border border-goldLux-400/40 text-goldLux-300">Tours Selected: 0</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <input type="text" id="bookName" oninput="updateLiveOrderPreview()" required placeholder="Full Name *" class="w-full rounded-xl border border-goldLux-400/35 bg-jungle-950/80 text-ivory placeholder-ivory/50 px-4 py-3 text-sm focus:outline-none focus:border-goldLux-300" />
+              <input type="tel" id="bookPhone" oninput="updateLiveOrderPreview()" required placeholder="Phone / WhatsApp Number 1 *" class="w-full rounded-xl border border-goldLux-400/35 bg-jungle-950/80 text-ivory placeholder-ivory/50 px-4 py-3 text-sm focus:outline-none focus:border-goldLux-300" />
+              <input type="tel" id="bookPhone2" oninput="updateLiveOrderPreview()" placeholder="Phone Number 2 (Optional)" class="w-full rounded-xl border border-goldLux-400/35 bg-jungle-950/80 text-ivory placeholder-ivory/50 px-4 py-3 text-sm focus:outline-none focus:border-goldLux-300" />
+              <input type="email" id="bookEmail" oninput="updateLiveOrderPreview()" placeholder="Email Address (Optional)" class="w-full rounded-xl border border-goldLux-400/35 bg-jungle-950/80 text-ivory placeholder-ivory/50 px-4 py-3 text-sm focus:outline-none focus:border-goldLux-300" />
+              <div>
+                <label for="bookDate" class="block text-[11px] font-bold uppercase tracking-wider text-goldLux-300 mb-1">Arrival Date in Sri Lanka</label>
+                <input type="date" id="bookDate" oninput="updateLiveOrderPreview()" class="w-full rounded-xl border border-goldLux-400/35 bg-jungle-950/80 text-ivory px-4 py-2.5 text-sm focus:outline-none focus:border-goldLux-300" />
+              </div>
+              <div>
+                <label for="bookGuests" class="block text-[11px] font-bold uppercase tracking-wider text-goldLux-300 mb-1">Number of Guests</label>
+                <input type="number" id="bookGuests" oninput="updateLiveOrderPreview()" min="1" max="50" value="2" placeholder="Number of Guests" class="w-full rounded-xl border border-goldLux-400/35 bg-jungle-950/80 text-ivory px-4 py-2.5 text-sm focus:outline-none focus:border-goldLux-300" />
+              </div>
+            </div>
+            <input type="text" id="bookPickup" oninput="updateLiveOrderPreview()" placeholder="Pickup Location (Airport / Colombo / Habarana)" class="w-full rounded-xl border border-goldLux-400/35 bg-jungle-950/80 text-ivory placeholder-ivory/50 px-4 py-3 text-sm focus:outline-none focus:border-goldLux-300" />
+            <textarea id="bookNote" rows="2" oninput="updateLiveOrderPreview()" placeholder="Optional Note / Special Requests (e.g., hotel preference, child seat, vegetarian meals...)" class="w-full rounded-xl border border-goldLux-400/35 bg-jungle-950/80 text-ivory placeholder-ivory/50 px-4 py-3 text-sm focus:outline-none focus:border-goldLux-300"></textarea>
+
+            <div class="rounded-2xl bg-jungle-950/90 border border-goldLux-400/35 p-4 space-y-2">
+              <div class="flex items-center justify-between text-xs font-bold text-goldLux-300">
+                <span><i class="fa-solid fa-receipt mr-1.5"></i>Live Tour Order Message Preview</span>
+                <span class="text-ivory/60">Auto-updates as you type or tick</span>
+              </div>
+              <pre id="liveOrderPreview" class="text-xs text-ivory/90 whitespace-pre-wrap font-sans leading-relaxed max-h-56 overflow-y-auto custom-scroll"></pre>
+            </div>
+
+            <div class="text-xs text-ivory/80 bg-jungle-950/65 rounded-xl p-3 border border-goldLux-400/20">
+              <strong class="text-goldLux-300">Selected Vehicle:</strong> <span id="selectedVehicleLabel">None selected yet</span>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3 pt-1">
+              <button type="button" onclick="sendProposalWhatsApp()" class="flex-1 bg-[#25D366] hover:bg-[#1fb858] text-white font-bold py-3.5 px-5 rounded-2xl shadow-lg flex items-center justify-center gap-2 cursor-pointer transition-transform hover:scale-[1.01]">
+                <i class="fa-brands fa-whatsapp text-xl"></i>
+                <span>Send Order via WhatsApp &amp; Submit</span>
+              </button>
+              <button type="button" onclick="copyProposalText()" class="px-5 py-3.5 rounded-2xl border border-goldLux-400/50 bg-jungle-950 text-goldLux-300 font-bold text-sm hover:bg-jungle-800 cursor-pointer">
+                <i class="fa-regular fa-copy mr-1"></i>Copy Order Message
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== PAGE 3: OTHER ACTIVITIES ==================== -->
+    <div id="view-activities" class="view-panel max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-10">
+      <div class="text-center max-w-2xl mx-auto">
+        <span class="text-xs font-bold uppercase tracking-[0.26em] text-goldLux-400">Authentic Habarana Living</span>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold shimmer-gold mt-1">Other Activities</h2>
+        <p class="text-base text-ivory/80 mt-2">Toggle any experience below to add it directly to your Plan Your Tour map &amp; WhatsApp proposal.</p>
+      </div>
+      <div id="activitiesPageGrid" class="grid grid-cols-1 md:grid-cols-2 gap-8"></div>
+      <div class="glass-card rounded-3xl p-6 sm:p-8 border-2 border-goldLux-400/50 flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-4">
+          <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-goldLux-500 to-goldLux-300 text-jungle-950 flex items-center justify-center text-3xl shadow-lg shrink-0">
+            <i class="fa-solid fa-gamepad"></i>
+          </div>
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-goldLux-400">Interactive Experience</span>
+            <h3 class="font-display text-2xl font-bold shimmer-gold">Sri Lanka Safari 3D Game</h3>
+            <p class="text-sm text-ivory/80 mt-1">Drive your open-top 4x4 safari jeep across Habarana &amp; Minneriya before your real adventure!</p>
+          </div>
+        </div>
+        <button type="button" onclick="showToast('Launching Sri Lanka Safari 3D Game!')" class="btn-gold px-7 py-3.5 rounded-full text-sm shrink-0 cursor-pointer flex items-center gap-2">
+          <i class="fa-solid fa-play"></i>
+          <span>Play 3D Safari</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== PAGE 4: TOUR VEHICLES ==================== -->
+    <div id="view-vehicles" class="view-panel max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-10">
+      <div class="text-center max-w-2xl mx-auto">
+        <span class="text-xs font-bold uppercase tracking-[0.26em] text-goldLux-400">Our Luxury Fleet</span>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold shimmer-gold mt-1">Tour Vehicles</h2>
+        <p class="text-base text-ivory/80 mt-2">Select your preferred vehicle for your private safari or island-wide journey.</p>
+      </div>
+      <div id="vehiclesPageGrid" class="grid grid-cols-1 md:grid-cols-2 gap-8"></div>
+    </div>
+
+    <!-- ==================== PAGE 5: OUR SAFARI & TOUR RESULTS ==================== -->
+    <div id="view-results" class="view-panel max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-goldLux-400/25 pb-5">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.26em] text-goldLux-400">Captured Moments</span>
+          <h2 class="font-display text-3xl sm:text-5xl font-bold shimmer-gold mt-1">Our Safari &amp; Tour Results</h2>
+          <p class="text-base text-ivory/80 mt-1">Real moments from our wildlife safaris, island tours &amp; happy travelers.</p>
+        </div>
+        <label class="btn-gold px-6 py-3 rounded-full text-sm flex items-center gap-2 cursor-pointer self-start">
+          <i class="fa-solid fa-cloud-arrow-up"></i>
+          <span>Add Result Photo</span>
+          <input type="file" accept="image/*" multiple onchange="uploadResultPhotos(event)" class="hidden" />
+        </label>
+      </div>
+
+      <div id="resultsFilterBar" class="flex flex-wrap gap-2.5"></div>
+      <div id="resultsGalleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+
+    <!-- ==================== PAGE 6: REVIEWS ==================== -->
+    <div id="view-reviews" class="view-panel max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.26em] text-goldLux-400">Guest Stories &amp; Photos</span>
+          <h2 class="font-display text-3xl sm:text-5xl font-bold shimmer-gold mt-1">Tour Reviews</h2>
+          <p class="text-base text-ivory/80 mt-1">Verified stories &amp; multi-photo galleries shared by travelers from around the globe.</p>
+        </div>
+        <button type="button" onclick="openReviewModal()" class="btn-gold px-6 py-3 rounded-full text-sm flex items-center gap-2 cursor-pointer self-start">
+          <i class="fa-solid fa-camera"></i> Write a Review &amp; Upload Photos
+        </button>
+      </div>
+      <div id="reviewsPageGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+
+    <!-- ==================== FAQ ACCORDION SECTION ==================== -->
+    <section id="faq-section" class="relative z-10 bg-[#05130d]/95 border-t border-goldLux-400/20 py-20 mt-20">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6">
+        <div class="text-center mb-10">
+          <span class="text-xs font-bold uppercase tracking-[0.26em] text-goldLux-400">Need Help?</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold shimmer-gold mt-1">Frequently Asked Questions</h2>
+        </div>
+
+        <div class="space-y-4">
+          <div class="faq-item rounded-2xl bg-[#092017]/90 border border-goldLux-400/35 overflow-hidden transition-colors hover:border-goldLux-300">
+            <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-5 flex items-center justify-between text-left cursor-pointer">
+              <span class="font-bold tracking-wide text-sm sm:text-base text-ivory uppercase">Where is Susa Bookings based?</span>
+              <i class="faq-chevron fa-solid fa-chevron-down text-goldLux-400 transition-transform duration-300"></i>
+            </button>
+            <div class="faq-answer px-6">
+              <p class="pb-5 text-sm text-ivory/80">We are proudly based in <strong class="text-goldLux-300">Habarana, Sri Lanka</strong> — the central wildlife hub just minutes away from Minneriya, Kaudulla, and Hurulu Eco Park, as well as Sigiriya Lion Rock.</p>
+            </div>
+          </div>
+
+          <div class="faq-item rounded-2xl bg-[#092017]/90 border border-goldLux-400/35 overflow-hidden transition-colors hover:border-goldLux-300">
+            <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-5 flex items-center justify-between text-left cursor-pointer">
+              <span class="font-bold tracking-wide text-sm sm:text-base text-ivory uppercase">Can I customize my route before confirming?</span>
+              <i class="faq-chevron fa-solid fa-chevron-down text-goldLux-400 transition-transform duration-300"></i>
+            </button>
+            <div class="faq-answer px-6">
+              <p class="pb-5 text-sm text-ivory/80">Yes! Use our interactive <button type="button" onclick="switchView('plan')" class="text-goldLux-300 underline font-semibold cursor-pointer">Plan Your Tour</button> page to tick any combination of destinations, safaris, and village activities, then send your custom proposal directly via WhatsApp.</p>
+            </div>
+          </div>
+
+          <div class="faq-item rounded-2xl bg-[#092017]/90 border border-goldLux-400/35 overflow-hidden transition-colors hover:border-goldLux-300">
+            <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-5 flex items-center justify-between text-left cursor-pointer">
+              <span class="font-bold tracking-wide text-sm sm:text-base text-ivory uppercase">What vehicles do you provide?</span>
+              <i class="faq-chevron fa-solid fa-chevron-down text-goldLux-400 transition-transform duration-300"></i>
+            </button>
+            <div class="faq-answer px-6">
+              <p class="pb-5 text-sm text-ivory/80">We provide modified 4x4 open-top safari jeeps, luxury air-conditioned KDH vans, executive AC sedan cars, and mini coaches/tour buses for larger groups. View all options on our <button type="button" onclick="switchView('vehicles')" class="text-goldLux-300 underline font-semibold cursor-pointer">Tour Vehicles</button> page.</p>
+            </div>
+          </div>
+
+          <div class="faq-item rounded-2xl bg-[#092017]/90 border border-goldLux-400/35 overflow-hidden transition-colors hover:border-goldLux-300">
+            <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-5 flex items-center justify-between text-left cursor-pointer">
+              <span class="font-bold tracking-wide text-sm sm:text-base text-ivory uppercase">How do I confirm my booking?</span>
+              <i class="faq-chevron fa-solid fa-chevron-down text-goldLux-400 transition-transform duration-300"></i>
+            </button>
+            <div class="faq-answer px-6">
+              <p class="pb-5 text-sm text-ivory/80">Simply fill in your details on the <button type="button" onclick="switchView('plan')" class="text-goldLux-300 underline font-semibold cursor-pointer">Plan Your Tour</button> form and click <strong class="text-goldLux-300">Send Order via WhatsApp</strong>. Susantha will reply promptly with availability and the best quote.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       4. 3-COLUMN GRAND FOOTER (#0c170f)
+  ========================================================== -->
+  <footer class="relative z-10 bg-[#0c170f] border-t border-goldLux-400/30 pt-16 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-12 pb-12">
+        <div class="space-y-4">
+          <a href="#" onclick="switchView('home'); return false;" class="inline-block">
+            <span class="live-brand-name font-script text-5xl sm:text-6xl text-goldLux-400 leading-none block">SusaBookings</span>
+            <span class="text-xs font-bold tracking-[0.28em] text-ivory/80 uppercase mt-1 block">Explore Wild Ceylon</span>
+          </a>
+          <div class="space-y-2.5 text-sm text-ivory/80 pt-2">
+            <p class="flex items-center gap-2.5">
+              <i class="fa-solid fa-location-dot text-goldLux-400 w-4"></i>
+              <span id="footerLocationText">Habarana, Sri Lanka</span>
+            </p>
+            <p class="flex items-center gap-2.5">
+              <i class="fa-solid fa-phone text-goldLux-400 w-4"></i>
+              <button type="button" onclick="openWhatsAppChat()" id="footerWaText" class="hover:text-goldLux-300 font-semibold transition-colors cursor-pointer">+94 77 636 8253</button>
+            </p>
+            <p class="flex items-center gap-2.5">
+              <i class="fa-solid fa-globe text-goldLux-400 w-4"></i>
+              <a href="https://susanthaadventurejeepsafari.com" target="_blank" rel="noopener noreferrer" class="hover:text-goldLux-300 transition-colors underline decoration-goldLux-400/40 underline-offset-4">susanthaadventurejeepsafari.com</a>
+            </p>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-sm font-bold tracking-[0.22em] text-goldLux-400 uppercase mb-5">Categories</h3>
+          <div class="grid grid-cols-2 gap-y-3 gap-x-6 text-sm text-ivory/80">
+            <button type="button" onclick="switchView('home')" class="text-left hover:text-goldLux-300 transition-colors cursor-pointer">Tours</button>
+            <button type="button" onclick="switchView('plan')" class="text-left hover:text-goldLux-300 transition-colors cursor-pointer">Safaris</button>
+            <button type="button" onclick="switchView('vehicles')" class="text-left hover:text-goldLux-300 transition-colors cursor-pointer">Vehicles</button>
+            <button type="button" onclick="switchView('plan')" class="text-left hover:text-goldLux-300 transition-colors cursor-pointer">Destinations</button>
+            <button type="button" onclick="switchView('plan')" class="text-left hover:text-goldLux-300 transition-colors cursor-pointer">Map</button>
+            <button type="button" onclick="switchView('results')" class="text-left hover:text-goldLux-300 transition-colors cursor-pointer">Results</button>
+            <button type="button" onclick="switchView('reviews')" class="text-left hover:text-goldLux-300 transition-colors cursor-pointer">Reviews</button>
+            <button type="button" onclick="switchView('plan')" class="text-left hover:text-goldLux-300 transition-colors cursor-pointer">Plan Your Tour</button>
+            <button type="button" onclick="scrollToFaq()" class="text-left hover:text-goldLux-300 transition-colors cursor-pointer">FAQ</button>
+            <button type="button" onclick="switchView('activities')" class="text-left hover:text-goldLux-300 transition-colors cursor-pointer">Activities</button>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-sm font-bold tracking-[0.22em] text-goldLux-400 uppercase mb-5">Follow Our Journeys</h3>
+          <div class="flex flex-wrap items-center gap-3">
+            <a id="socLinkYt" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube"
+               class="w-11 h-11 rounded-full bg-[#092017] border border-goldLux-400/55 text-goldLux-300 flex items-center justify-center hover:bg-goldLux-400 hover:text-jungle-950 transition-all hover:scale-110">
+              <i class="fa-brands fa-youtube text-lg"></i>
+            </a>
+            <a id="socLinkFb" href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook"
+               class="w-11 h-11 rounded-full bg-[#092017] border border-goldLux-400/55 text-goldLux-300 flex items-center justify-center hover:bg-goldLux-400 hover:text-jungle-950 transition-all hover:scale-110">
+              <i class="fa-brands fa-facebook-f text-base"></i>
+            </a>
+            <a id="socLinkIg" href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
+               class="w-11 h-11 rounded-full bg-[#092017] border border-goldLux-400/55 text-goldLux-300 flex items-center justify-center hover:bg-goldLux-400 hover:text-jungle-950 transition-all hover:scale-110">
+              <i class="fa-brands fa-instagram text-lg"></i>
+            </a>
+            <a id="socLinkTt" href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer" aria-label="TikTok"
+               class="w-11 h-11 rounded-full bg-[#092017] border border-goldLux-400/55 text-goldLux-300 flex items-center justify-center hover:bg-goldLux-400 hover:text-jungle-950 transition-all hover:scale-110">
+              <i class="fa-brands fa-tiktok text-base"></i>
+            </a>
+            <a id="socLinkTa" href="https://www.tripadvisor.com" target="_blank" rel="noopener noreferrer" aria-label="TripAdvisor"
+               class="w-11 h-11 rounded-full bg-[#092017] border border-goldLux-400/55 text-goldLux-300 flex items-center justify-center hover:bg-goldLux-400 hover:text-jungle-950 transition-all hover:scale-110">
+              <svg viewBox="0 0 24 24" class="w-5 h-5 fill-current" aria-hidden="true">
+                <path d="M12 5C8.5 5 5.4 6.1 3 8l1.6 1.5C3.6 10.6 3 12 3 13.6c0 3 2.4 5.4 5.4 5.4 1.6 0 3-.7 4-1.8.6.7 1.1 1.2 1.6 1.8.5-.6 1-1.1 1.6-1.8 1 1.1 2.4 1.8 4 1.8 3 0 5.4-2.4 5.4-5.4 0-1.6-.6-3-1.6-4.1L21 8c-2.4-1.9-5.5-3-9-3zm-3.6 12c-1.9 0-3.4-1.5-3.4-3.4s1.5-3.4 3.4-3.4 3.4 1.5 3.4 3.4-1.5 3.4-3.4 3.4zm7.2 0c-1.9 0-3.4-1.5-3.4-3.4s1.5-3.4 3.4-3.4 3.4 1.5 3.4 3.4-1.5 3.4-3.4 3.4z"/>
+              </svg>
+            </a>
+            <button type="button" onclick="openWhatsAppChat()" aria-label="WhatsApp"
+               class="w-11 h-11 rounded-full bg-[#092017] border border-goldLux-400/55 text-goldLux-300 flex items-center justify-center hover:bg-[#25D366] hover:border-[#25D366] hover:text-white transition-all hover:scale-110 cursor-pointer">
+              <i class="fa-brands fa-whatsapp text-lg"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 border-t border-goldLux-400/15 text-center text-xs sm:text-sm text-ivory/65">
+        &copy; 2026 <span class="live-brand-name">SusaBookings</span> – Explore Wild Ceylon. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING ACTION BUTTONS -->
+  <div class="fixed bottom-4 right-3 sm:bottom-5 sm:right-5 z-40 flex flex-col items-end gap-2.5 sm:gap-3">
+    <button type="button" onclick="openReviewModal()" title="Write a Review"
+            class="gold-float px-3.5 py-2.5 sm:px-5 sm:py-3 rounded-full bg-gradient-to-r from-goldLux-500 to-goldLux-300 text-jungle-950 font-extrabold text-xs sm:text-sm shadow-2xl flex items-center gap-1.5 sm:gap-2 cursor-pointer hover:scale-105 transition-transform">
+      <i class="fa-solid fa-star"></i>
+      <span class="hidden sm:inline">Write Review</span>
+      <span class="sm:hidden">Review</span>
+    </button>
+    <button type="button" onclick="openWhatsAppChat()" title="Chat on WhatsApp"
+            class="wa-float p-3 sm:p-4 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-2xl cursor-pointer hover:scale-105 transition-transform">
+      <i class="fa-brands fa-whatsapp text-2xl sm:text-3xl"></i>
+    </button>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div id="lightboxModal" class="hidden fixed inset-0 z-50 bg-black/92 backdrop-blur-md flex items-center justify-center p-4" onclick="closeLightbox()">
+    <button type="button" onclick="closeLightbox()" class="absolute top-5 right-5 w-11 h-11 rounded-full bg-jungle-900 border border-goldLux-400/50 text-goldLux-300 flex items-center justify-center cursor-pointer hover:bg-jungle-800">
+      <i class="fa-solid fa-xmark text-xl"></i>
+    </button>
+    <div class="max-w-4xl w-full text-center" onclick="event.stopPropagation()">
+      <img id="lightboxImg" src="" alt="" class="max-h-[78vh] w-auto mx-auto rounded-2xl border border-goldLux-400/40 shadow-2xl object-contain" />
+      <p id="lightboxCaption" class="mt-4 text-sm sm:text-base font-bold text-goldLux-300"></p>
+    </div>
+  </div>
+
+  <!-- WRITE REVIEW MODAL -->
+  <div id="reviewModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-3xl p-6 sm:p-8 w-full max-w-lg relative border-2 border-goldLux-400/60 max-h-[92vh] overflow-y-auto custom-scroll">
+      <button type="button" onclick="closeReviewModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-jungle-900 text-goldLux-300 hover:bg-jungle-800 cursor-pointer flex items-center justify-center">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <h3 class="font-display text-2xl font-bold shimmer-gold mb-1">Write Your Review</h3>
+      <p class="text-xs text-ivory/75 mb-5">Share your story and upload one or multiple photos from your Sri Lanka journey.</p>
+
+      <form id="modalReviewForm" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input type="text" id="mRevName" required placeholder="Your Name" class="w-full rounded-xl border border-goldLux-400/35 bg-jungle-950/90 text-ivory placeholder-ivory/50 px-4 py-2.5 text-sm" />
+          <input type="text" id="mRevCountry" required placeholder="Country" class="w-full rounded-xl border border-goldLux-400/35 bg-jungle-950/90 text-ivory placeholder-ivory/50 px-4 py-2.5 text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <select id="mRevRating" class="w-full rounded-xl border border-goldLux-400/35 bg-jungle-950/90 text-goldLux-300 px-4 py-2.5 text-sm">
+            <option value="5">★★★★★ (5/5)</option>
+            <option value="4">★★★★☆ (4/5)</option>
+            <option value="3">★★★☆☆ (3/5)</option>
+            <option value="2">★★☆☆☆ (2/5)</option>
+            <option value="1">★☆☆☆☆ (1/5)</option>
+          </select>
+          <input type="text" id="mRevTag" placeholder="Tour Taken (e.g., Minneriya)" class="w-full rounded-xl border border-goldLux-400/35 bg-jungle-950/90 text-ivory placeholder-ivory/50 px-4 py-2.5 text-sm" />
+        </div>
+        <textarea id="mRevText" rows="3" required placeholder="Share your favorite moments..." class="w-full rounded-xl border border-goldLux-400/35 bg-jungle-950/90 text-ivory placeholder-ivory/50 px-4 py-2.5 text-sm"></textarea>
+
+        <label class="block w-full rounded-xl border border-dashed border-goldLux-400/55 bg-jungle-950/60 px-4 py-3.5 text-center text-xs font-bold text-goldLux-300 cursor-pointer hover:bg-jungle-900 transition-colors">
+          <i class="fa-solid fa-images mr-1.5 text-sm"></i><span id="mRevPhotoLabel">Upload Tour Photos (One or Multiple)</span>
+          <input type="file" id="mRevPhoto" accept="image/*" multiple class="hidden" />
+        </label>
+
+        <div id="mRevPreviewGrid" class="hidden grid grid-cols-3 gap-2"></div>
+
+        <button type="submit" class="w-full btn-gold py-3.5 rounded-full text-sm cursor-pointer">
+          <i class="fa-solid fa-paper-plane mr-2"></i>Publish Review &amp; Photos
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="hidden fixed bottom-24 left-1/2 -translate-x-1/2 z-50 bg-jungle-900 text-goldLux-300 px-5 py-2.5 rounded-full shadow-2xl border border-goldLux-400 text-sm font-bold flex items-center gap-2">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toastText">Updated!</span>
+  </div>
+
+  <script>
+    // =========================================================
+    // LIVE SYNC BRIDGE WITH admin.html
+    // =========================================================
+    const syncChannel = ('BroadcastChannel' in window) ? new BroadcastChannel('susa_tours_live_sync') : null;
+    let WA_PHONE = '94776368253';
+
+    function readJSON(k, fb) {
+      try {
+        const v = JSON.parse(localStorage.getItem(k) || 'null');
+        return v !== null ? v : fb;
+      } catch (e) { return fb; }
+    }
+
+    function getAdminLiveConfig() {
+      const cfg = readJSON('susa_live_config', null);
+      if (cfg && typeof cfg === 'object') return cfg;
+      return {
+        siteLogo: localStorage.getItem('susa_site_logo') || '',
+        theme: localStorage.getItem('susa_admin_theme') || 'None (Classic)',
+        offer: readJSON('susa_offer_data', { price: '', tag: '', until: '', text: '' }),
+        bgVideo: localStorage.getItem('susa_bg_video_url') || '',
+        ayubowan: readJSON('susa_ayubowan_data', { left: '', right: '', lotus: '', animate: true }),
+        safaris: readJSON('susa_custom_safaris', []),
+        packages: readJSON('susa_custom_packages', []),
+        vehicles: readJSON('susa_custom_vehicles', []),
+        gallery: readJSON('susa_gallery_photos', []),
+        flags: readJSON('susa_country_flags', []),
+        ourReviews: readJSON('susa_v2_reviews', []),
+        social: readJSON('susa_social_links', { wa: '94776368253' }),
+        settings: readJSON('susa_site_settings', { brandName: 'SusaBookings', location: 'Habarana, Sri Lanka', heroSub: 'Explore Wild Ceylon — Safaris & Island Tours' })
+      };
+    }
+
+    function applyThemeFx(theme) {
+      const fx = document.getElementById('themeFxLayer');
+      if (!fx) return;
+      fx.innerHTML = '';
+      const cfg = getAdminLiveConfig();
+      const ef = cfg.themeEffects || readJSON('susa_theme_effects', {});
+      const snowSize = Number(ef.snowSize) || 1.0;
+      const snowCount = Math.max(8, Math.round(24 * ((Number(ef.snowCount) || 100) / 100)));
+      const lampSize = Number(ef.lampSize) || 1.0;
+      const lampCount = Math.max(2, Math.round(4 * ((Number(ef.lampCount) || 100) / 100)));
+      const hallSize = Number(ef.halloweenSize) || 1.0;
+      const hallCount = Math.max(2, Math.round(4 * ((Number(ef.halloweenCount) || 100) / 100)));
+      const perSize = Number(ef.peraheraSize) || 1.0;
+      const perPhoto = ef.peraheraPhoto || '';
+
+      if (theme === 'Christmas Snowfall') {
+        for (let i = 0; i < snowCount; i++) {
+          const s = document.createElement('div');
+          s.className = 'snow-flake';
+          s.textContent = '❄';
+          s.style.left = Math.random() * 100 + 'vw';
+          s.style.fontSize = ((10 + Math.random() * 14) * snowSize) + 'px';
+          s.style.animationDuration = (6 + Math.random() * 8) + 's';
+          s.style.animationDelay = (Math.random() * 5) + 's';
+          fx.appendChild(s);
+        }
+      } else if (theme === 'Esala Perahera') {
+        const inner = perPhoto
+          ? `<img src="${perPhoto}" alt="Esala Perahera" style="height:${Math.round(44 * perSize)}px;" class="inline-block object-contain mx-6" />`.repeat(5)
+          : `<span style="font-size:${(1.3 * perSize).toFixed(2)}rem;">🐘✨🥁🔥🐘🎶👑🐘✨🥁🔥</span>`;
+        fx.innerHTML = `<div class="fixed bottom-0 left-0 right-0 bg-jungle-950/85 border-t border-goldLux-400/40 py-1.5 overflow-hidden"><div class="perahera-marquee">${inner}</div></div>`;
+      } else if (theme === 'Deepavali Festival') {
+        const lamps = [];
+        for (let i = 0; i < lampCount; i++) {
+          const topPct = 18 + (i % 4) * 20;
+          const side = i % 2 === 0 ? 'left-3' : 'right-3';
+          lamps.push(`<div class="fixed ${side} animate-pulse" style="top:${topPct}%; font-size:${(1.8 * lampSize).toFixed(2)}rem;">🪔</div>`);
+        }
+        fx.innerHTML = lamps.join('');
+      } else if (theme === 'Halloween Spooky') {
+        const items = [];
+        for (let i = 0; i < hallCount; i++) {
+          const emoji = i % 2 === 0 ? '🎃' : '🕸️';
+          const topPct = 14 + (i % 4) * 22;
+          const side = i % 2 === 0 ? 'left-2' : 'right-2';
+          items.push(`<div class="fixed ${side}" style="top:${topPct}%; font-size:${(1.8 * hallSize).toFixed(2)}rem;">${emoji}</div>`);
+        }
+        fx.innerHTML = items.join('');
+      }
+    }
+
+    function applyAdminBranding() {
+      const cfg = getAdminLiveConfig();
+      const set = cfg.settings || {};
+      const brand = set.brandName || 'SusaBookings';
+      const loc = set.location || 'Habarana, Sri Lanka';
+      document.querySelectorAll('.live-brand-name').forEach(el => { el.textContent = brand; });
+      const locBadge = document.getElementById('liveLocationBadge');
+      if (locBadge) locBadge.textContent = `Susantha Adventure Jeep Safari • ${loc}`;
+      const footLoc = document.getElementById('footerLocationText');
+      if (footLoc) footLoc.textContent = loc;
+      const heroSub = document.getElementById('liveHeroSubtitle');
+      if (heroSub && set.heroSub) heroSub.textContent = set.heroSub;
+
+      // Logo from admin.html
+      const logoUrl = cfg.siteLogo || (cfg.branding && cfg.branding.logoUrl) || '';
+      const logoSlot = document.getElementById('headerLogoSlot');
+      if (logoSlot) {
+        logoSlot.innerHTML = logoUrl
+          ? `<img src="${logoUrl}" alt="${brand}" class="w-10 h-10 rounded-xl object-contain bg-white/95 p-0.5 border border-goldLux-400/50" />`
+          : `<svg class="lotus-spin w-10 h-10"><use href="#icon-kandyan-lotus" /></svg>`;
+      }
+
+      // Social Links & Phone
+      const soc = cfg.social || {};
+      WA_PHONE = (soc.wa || '94776368253').replace(/\D/g, '') || '94776368253';
+      const waLabel = soc.wa || '+94 77 636 8253';
+      const hWa = document.getElementById('headerWaText'); if (hWa) hWa.textContent = waLabel;
+      const fWa = document.getElementById('footerWaText'); if (fWa) fWa.textContent = waLabel;
+      const socIds = [['yt','socLinkYt'],['fb','socLinkFb'],['ig','socLinkIg'],['tt','socLinkTt'],['ta','socLinkTa']];
+      socIds.forEach(([k, id]) => { const a = document.getElementById(id); if (a && soc[k]) a.href = soc[k]; });
+
+      // Background Video
+      const vid = document.getElementById('adminBgVideo');
+      if (vid) {
+        if (cfg.bgVideo) { vid.src = cfg.bgVideo; vid.classList.remove('hidden'); }
+        else { vid.classList.add('hidden'); }
+      }
+
+      // Offer Banner
+      const off = cfg.offer || {};
+      const bar = document.getElementById('liveOfferBannerBar');
+      const txt = document.getElementById('liveOfferBannerText');
+      if (bar && txt) {
+        if (off.text || off.price || off.tag) {
+          txt.textContent = [off.tag, off.price, off.text, off.until ? 'Valid until ' + off.until : ''].filter(Boolean).join(' • ');
+          const scale = Number(off.scale) || 1.0;
+          txt.style.fontSize = Math.round(14 * scale) + 'px';
+          bar.classList.remove('hidden');
+        } else {
+          bar.classList.add('hidden');
+        }
+      }
+
+      // Cultural Theme
+      applyThemeFx(cfg.theme || 'None (Classic)');
+
+      // Ayubowan Custom Assets
+      const ayu = cfg.ayubowan || {};
+      if (ayu.left) {
+        const el = document.getElementById('ayuLeftSlot');
+        if (el) el.innerHTML = ayu.left.startsWith('data:video') ? `<video src="${ayu.left}" class="w-40 md:w-48 rounded-2xl" autoplay muted loop playsinline></video>` : `<img src="${ayu.left}" class="w-40 md:w-48 rounded-2xl object-contain" alt="Greeting" />`;
+      }
+      if (ayu.right) {
+        const el = document.getElementById('ayuRightSlot');
+        if (el) el.innerHTML = ayu.right.startsWith('data:video') ? `<video src="${ayu.right}" class="w-40 md:w-48 rounded-2xl" autoplay muted loop playsinline></video>` : `<img src="${ayu.right}" class="w-40 md:w-48 rounded-2xl object-contain" alt="Greeting" />`;
+      }
+      if (ayu.lotus) {
+        const el = document.getElementById('ayuLotusSlot');
+        if (el) el.innerHTML = ayu.lotus.startsWith('data:video') ? `<video src="${ayu.lotus}" class="w-16 h-16 rounded-full object-cover" autoplay muted loop playsinline></video>` : `<img src="${ayu.lotus}" class="w-16 h-16 rounded-full object-contain lotus-spin" alt="Lotus" />`;
+      }
+    }
+
+    // Full-color inline SVG flags for all 15 countries
+    const FLAGS = [
+      { code: 'USA', svg: '<svg viewBox="0 0 24 16" class="w-6 h-4 rounded-sm shrink-0"><rect width="24" height="16" fill="#fff"/><path d="M0 0h24v2H0zm0 4h24v2H0zm0 4h24v2H0zm0 4h24v2H0z" fill="#b22234"/><rect width="10" height="8" fill="#3c3b6e"/></svg>' },
+      { code: 'UK', svg: '<svg viewBox="0 0 24 16" class="w-6 h-4 rounded-sm shrink-0"><rect width="24" height="16" fill="#012169"/><path d="M0 0l24 16M24 0L0 16" stroke="#fff" stroke-width="3"/><path d="M0 0l24 16M24 0L0 16" stroke="#C8102E" stroke-width="1.5"/><path d="M12 0v16M0 8h24" stroke="#fff" stroke-width="4"/><path d="M12 0v16M0 8h24" stroke="#C8102E" stroke-width="2.2"/></svg>' },
+      { code: 'Germany', svg: '<svg viewBox="0 0 24 16" class="w-6 h-4 rounded-sm shrink-0"><rect width="24" height="5.33" fill="#000"/><rect y="5.33" width="24" height="5.33" fill="#DD0000"/><rect y="10.66" width="24" height="5.34" fill="#FFCE00"/></svg>' },
+      { code: 'France', svg: '<svg viewBox="0 0 24 16" class="w-6 h-4 rounded-sm shrink-0"><rect width="8" height="16" fill="#0055A4"/><rect x="8" width="8" height="16" fill="#fff"/><rect x="16" width="8" height="16" fill="#EF4135"/></svg>' },
+      { code: 'Italy', svg: '<svg viewBox="0 0 24 16" class="w-6 h-4 rounded-sm shrink-0"><rect width="8" height="16" fill="#009246"/><rect x="8" width="8" height="16" fill="#fff"/><rect x="16" width="8" height="16" fill="#CE2B37"/></svg>' },
+      { code: 'Netherlands', svg: '<svg viewBox="0 0 24 16" class="w-6 h-4 rounded-sm shrink-0"><rect width="24" height="5.33" fill="#AE1C28"/><rect y="5.33" width="24" height="5.33" fill="#fff"/><rect y="10.66" width="24" height="5.34" fill="#21468B"/></svg>' },
+      { code: 'Switzerland', svg: '<svg viewBox="0 0 24 16" class="w-6 h-4 rounded-sm shrink-0"><rect width="24" height="16" fill="#D52B1E"/><path d="M10.5 3h3v3.5H17v3h-3.5V13h-3V9.5H7v-3h3.5z" fill="#fff"/></svg>' },
+      { code: 'Australia', svg: '<svg viewBox="0 0 24 16" class="w-6 h-4 rounded-sm shrink-0"><rect width="24" height="16" fill="#00008B"/><rect width="10" height="8" fill="#012169"/><path d="M0 0l10 8M10 0L0 8" stroke="#fff" stroke-width="1.5"/><path d="M5 0v8M0 4h10" stroke="#C8102E" stroke-width="1.2"/><circle cx="18" cy="5" r="1.2" fill="#fff"/><circle cx="16" cy="11" r="1.4" fill="#fff"/><circle cx="20" cy="9" r="1" fill="#fff"/></svg>' },
+      { code: 'Canada', svg: '<svg viewBox="0 0 24 16" class="w-6 h-4 rounded-sm shrink-0"><rect width="6" height="16" fill="#FF0000"/><rect x="6" width="12" height="16" fill="#fff"/><rect x="18" width="6" height="16" fill="#FF0000"/><path d="M12 4l1 3h2l-1.5 1.5.5 2.5L12 9.5 10 11l.5-2.5L9 7h2z" fill="#FF0000"/></svg>' },
+      { code: 'Spain', svg: '<svg viewBox="0 0 24 16" class="w-6 h-4 rounded-sm shrink-0"><rect width="24" height="4" fill="#AA151B"/><rect y="4" width="24" height="8" fill="#F1BF00"/><rect y="12" width="24" height="4" fill="#AA151B"/></svg>' },
+      { code: 'India', svg: '<svg viewBox="0 0 24 16" class="w-6 h-4 rounded-sm shrink-0"><rect width="24" height="5.33" fill="#FF9933"/><rect y="5.33" width="24" height="5.33" fill="#fff"/><rect y="10.66" width="24" height="5.34" fill="#138808"/><circle cx="12" cy="8" r="1.8" fill="none" stroke="#000080" stroke-width="0.6"/></svg>' },
+      { code: 'China', svg: '<svg viewBox="0 0 24 16" class="w-6 h-4 rounded-sm shrink-0"><rect width="24" height="16" fill="#DE2910"/><circle cx="5" cy="5" r="2" fill="#FFDE00"/><circle cx="9" cy="2.5" r="0.7" fill="#FFDE00"/><circle cx="10.5" cy="4.5" r="0.7" fill="#FFDE00"/><circle cx="10" cy="7" r="0.7" fill="#FFDE00"/></svg>' },
+      { code: 'Japan', svg: '<svg viewBox="0 0 24 16" class="w-6 h-4 rounded-sm shrink-0"><rect width="24" height="16" fill="#fff"/><circle cx="12" cy="8" r="4.5" fill="#BC002D"/></svg>' },
+      { code: 'UAE', svg: '<svg viewBox="0 0 24 16" class="w-6 h-4 rounded-sm shrink-0"><rect x="6" width="18" height="5.33" fill="#00732F"/><rect x="6" y="5.33" width="18" height="5.33" fill="#fff"/><rect x="6" y="10.66" width="18" height="5.34" fill="#000"/><rect width="6" height="16" fill="#FF0000"/></svg>' },
+      { code: 'Russia', svg: '<svg viewBox="0 0 24 16" class="w-6 h-4 rounded-sm shrink-0"><rect width="24" height="5.33" fill="#fff"/><rect y="5.33" width="24" height="5.33" fill="#0039A6"/><rect y="10.66" width="24" height="5.34" fill="#D52B1E"/></svg>' }
+    ];
+
+    const PACKAGES = [
+      { id: 'p7', days: '7 Days', price: '$590', title: '7-Day Cultural & Safari', popular: false, img: 'https://images.unsplash.com/photo-1586861635167-e5223aadc9fe?auto=format&fit=crop&w=800&q=80', desc: 'Habarana, Sigiriya, Dambulla, Kandy, Nuwara Eliya, Ella & Colombo.', dests: ['habarana','sigiriya','dambulla','kandy','nuwara_eliya','ella','colombo'], safaris: ['minneriya'] },
+      { id: 'p10', days: '10 Days', price: '$890', title: '10-Day Classic Ceylon', popular: true, img: 'https://images.unsplash.com/photo-1585970480901-90d6bb2a48b5?auto=format&fit=crop&w=800&q=80', desc: 'Anuradhapura, Habarana, Sigiriya, Polonnaruwa, Kandy, Ella, Galle & Colombo.', dests: ['anuradhapura','habarana','sigiriya','polonnaruwa','kandy','nuwara_eliya','ella','galle','colombo'], safaris: ['kaudulla'] },
+      { id: 'p13', days: '13 Days', price: '$1,190', title: '13-Day Grand Explorer', popular: false, img: 'https://images.unsplash.com/photo-1566296314736-6eaac1ca0cb9?auto=format&fit=crop&w=800&q=80', desc: 'Trincomalee, Habarana, Sigiriya, Kandy, Ella, Yala, Mirissa, Galle & Negombo.', dests: ['trincomalee','habarana','sigiriya','kandy','nuwara_eliya','ella','yala','mirissa','galle','negombo'], safaris: ['hurulu'] },
+      { id: 'p14', days: '14 Days', price: '$1,350', title: '14-Day Ultimate Paradise', popular: false, img: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=80', desc: 'Anuradhapura, Trincomalee, Habarana, Sigiriya, Dambulla, Kandy, Ella, Yala, Mirissa, Galle & Colombo.', dests: ['anuradhapura','trincomalee','habarana','sigiriya','dambulla','kandy','ella','yala','mirissa','galle','colombo'], safaris: ['minneriya'] }
+    ];
+
+    // Load packages live from admin.html if customized, otherwise use defaults above
+    function getActivePackages() {
+      const cfg = getAdminLiveConfig();
+      const custom = Array.isArray(cfg.packages) && cfg.packages.length ? cfg.packages : readJSON('susa_custom_packages', []);
+      if (Array.isArray(custom) && custom.length) {
+        return custom.map((p, i) => ({
+          id: p.id || ('cp_' + i),
+          days: p.days || 'Custom Days',
+          price: p.price || '$590',
+          title: p.title || 'Custom Sri Lanka Tour',
+          popular: Boolean(p.popular),
+          img: p.img || PACKAGES[i % PACKAGES.length].img,
+          desc: p.desc || 'Tailor-made Sri Lanka safari & island tour.',
+          dests: Array.isArray(p.dests) ? p.dests : (typeof p.dests === 'string' && p.dests.trim() ? p.dests.split(',').map(s => s.trim().toLowerCase()) : ['habarana','sigiriya','kandy','ella']),
+          safaris: Array.isArray(p.safaris) ? p.safaris : ['minneriya']
+        }));
+      }
+      return PACKAGES;
+    }
+
+    const SAFARIS = [
+      { id: 'minneriya', title: 'Minneriya National Park', badge: 'The Gathering', desc: 'Famous for the largest wild Asian elephant gathering around the ancient Minneriya tank.', img: 'https://images.unsplash.com/photo-1585970480901-90d6bb2a48b5?auto=format&fit=crop&w=800&q=80' },
+      { id: 'kaudulla', title: 'Kaudulla National Park', badge: 'Wildlife Safari', desc: 'Lush wetlands and grasslands teeming with wild elephants, deer, and exotic birds.', img: 'https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?auto=format&fit=crop&w=800&q=80' },
+      { id: 'hurulu', title: 'Hurulu Eco Park', badge: 'Eco Forest', desc: 'Dry-zone forest biosphere reserve offering peaceful off-road 4x4 elephant tracking.', img: 'https://images.unsplash.com/photo-1549366021-9f761d450615?auto=format&fit=crop&w=800&q=80' }
+    ];
+
+    const ACTIVITIES = [
+      { id: 'boat_safari', title: 'Catamaran Boat Safari', desc: 'Glide across a serene village lake surrounded by blooming lotus flowers and birdlife.', img: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=80' },
+      { id: 'village_ride', title: 'Bullock Cart Ride', desc: 'Experience a traditional countryside ride along shady village tracks.', img: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=800&q=80' },
+      { id: 'village_foods', title: 'Authentic Village Lunch', desc: 'Enjoy a freshly cooked Sri Lankan rice & curry meal served on lotus leaves.', img: 'https://images.unsplash.com/photo-1585970480901-90d6bb2a48b5?auto=format&fit=crop&w=800&q=80' },
+      { id: 'cooking_class', title: 'Traditional Cooking Class', desc: 'Learn to grind spices and cook classic Ceylon curries with local hosts.', img: 'https://images.unsplash.com/photo-1566296314736-6eaac1ca0cb9?auto=format&fit=crop&w=800&q=80' }
+    ];
+
+    const VEHICLES = [
+      { id: 'safari_jeep', title: 'Modified 4x4 Open-Top Safari Jeep', cap: 'Up to 6 Guests', feat: 'Open-top 360° wildlife viewing, cushioned seats, cooler box', img: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=800&q=80' },
+      { id: 'kdh_van', title: 'Luxury AC KDH Van', cap: 'Up to 9 Guests', feat: 'Dual AC, spacious luggage bay, English-speaking chauffeur', img: 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=800&q=80' },
+      { id: 'sedan_car', title: 'Executive AC Sedan Car', cap: 'Up to 3 Guests', feat: 'Ideal for couples & solo travelers, smooth highway comfort', img: 'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=800&q=80' },
+      { id: 'mini_coach', title: 'Mini Coach / Tour Bus', cap: 'Up to 20 Guests', feat: 'Perfect for families & group tours, reclining seats & mic', img: 'https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=800&q=80' }
+    ];
+
+    const DESTINATIONS = [
+      { id: 'anuradhapura', name: 'Anuradhapura', x: 132, y: 120, img: 'https://images.unsplash.com/photo-1586861635167-e5223aadc9fe?auto=format&fit=crop&w=400&q=70' },
+      { id: 'trincomalee', name: 'Trincomalee', x: 186, y: 108, img: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=400&q=70' },
+      { id: 'habarana', name: 'Habarana', x: 162, y: 148, img: 'https://images.unsplash.com/photo-1585970480901-90d6bb2a48b5?auto=format&fit=crop&w=400&q=70' },
+      { id: 'sigiriya', name: 'Sigiriya', x: 152, y: 166, img: 'https://images.unsplash.com/photo-1586861635167-e5223aadc9fe?auto=format&fit=crop&w=400&q=70' },
+      { id: 'polonnaruwa', name: 'Polonnaruwa', x: 188, y: 162, img: 'https://images.unsplash.com/photo-1586861635167-e5223aadc9fe?auto=format&fit=crop&w=400&q=70' },
+      { id: 'dambulla', name: 'Dambulla', x: 144, y: 186, img: 'https://images.unsplash.com/photo-1566296314736-6eaac1ca0cb9?auto=format&fit=crop&w=400&q=70' },
+      { id: 'kandy', name: 'Kandy', x: 148, y: 228, img: 'https://images.unsplash.com/photo-1566296314736-6eaac1ca0cb9?auto=format&fit=crop&w=400&q=70' },
+      { id: 'nuwara_eliya', name: 'Nuwara Eliya', x: 160, y: 260, img: 'https://images.unsplash.com/photo-1566296314736-6eaac1ca0cb9?auto=format&fit=crop&w=400&q=70' },
+      { id: 'ella', name: 'Ella', x: 184, y: 274, img: 'https://images.unsplash.com/photo-1566296314736-6eaac1ca0cb9?auto=format&fit=crop&w=400&q=70' },
+      { id: 'yala', name: 'Yala', x: 214, y: 318, img: 'https://images.unsplash.com/photo-1549366021-9f761d450615?auto=format&fit=crop&w=400&q=70' },
+      { id: 'mirissa', name: 'Mirissa', x: 158, y: 356, img: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=400&q=70' },
+      { id: 'galle', name: 'Galle', x: 112, y: 348, img: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=400&q=70' },
+      { id: 'bentota', name: 'Bentota', x: 96, y: 318, img: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=400&q=70' },
+      { id: 'colombo', name: 'Colombo', x: 84, y: 274, img: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=400&q=70' },
+      { id: 'negombo', name: 'Negombo', x: 80, y: 244, img: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=400&q=70' },
+      { id: 'jaffna', name: 'Jaffna', x: 138, y: 42, img: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=400&q=70' },
+      { id: 'arugam_bay', name: 'Arugam Bay', x: 236, y: 282, img: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=400&q=70' }
+    ];
+
+    const RESULT_CATEGORIES = ['All', 'Jeep Safaris', 'Cultural', 'Guests'];
+
+    const defaultResults = [
+      { category: 'Jeep Safaris', caption: 'Minneriya Elephant Gathering', img: 'https://images.unsplash.com/photo-1585970480901-90d6bb2a48b5?auto=format&fit=crop&w=800&q=80' },
+      { category: 'Cultural', caption: 'Sunrise over Sigiriya Lion Rock', img: 'https://images.unsplash.com/photo-1586861635167-e5223aadc9fe?auto=format&fit=crop&w=800&q=80' },
+      { category: 'Jeep Safaris', caption: 'Hurulu Eco Park 4x4 Drive', img: 'https://images.unsplash.com/photo-1549366021-9f761d450615?auto=format&fit=crop&w=800&q=80' },
+      { category: 'Guests', caption: 'Hill Country Tea Trails & Ella', img: 'https://images.unsplash.com/photo-1566296314736-6eaac1ca0cb9?auto=format&fit=crop&w=800&q=80' },
+      { category: 'Guests', caption: 'Southern Coast & Mirissa Beach', img: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=80' },
+      { category: 'Jeep Safaris', caption: 'Kaudulla Wild Herd Sighting', img: 'https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?auto=format&fit=crop&w=800&q=80' }
+    ];
+
+    const defaultReviews = [
+      { name: 'Emma & Liam', country: 'UK', date: 'Nov 2026', rating: 5, tag: 'Minneriya Safari', text: 'Susantha gave us the most unforgettable elephant safari! We saw over 80 elephants by the lake at sunset.' },
+      { name: 'Lukas Weber', country: 'Germany', date: 'Oct 2026', rating: 5, tag: '10-Day Classic', text: 'Flawless organization from Colombo airport to Sigiriya, Kandy, Ella and Galle. Spotless AC van and kind driver.' },
+      { name: 'Sophie Laurent', country: 'France', date: 'Sep 2026', rating: 5, tag: 'Village Tour', text: 'The catamaran boat ride and lotus-leaf village lunch were the highlight of our entire Sri Lanka trip!' }
+    ];
+
+    const state = {
+      selectedDests: ['habarana','sigiriya','kandy','ella','galle'],
+      selectedSafaris: new Set(['minneriya']),
+      selectedActivities: new Set(['boat_safari','village_foods']),
+      selectedVehicle: 'safari_jeep',
+      resultFilter: 'All'
+    };
+
+    let carAnimFrame = null;
+    let pendingReviewPhotos = [];
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._toastT);
+      window._toastT = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    function openWhatsAppChat() {
+      const msg = 'Ayubowan SusaBookings! I would like to inquire about a Sri Lanka safari & tour.';
+      window.open('https://wa.me/' + WA_PHONE + '?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
+    }
+
+    function enterSite() {
+      clearTimeout(window._welcomeT);
+      document.getElementById('welcomeOverlay').classList.add('entered');
+    }
+
+    function toggleFaq(btn) { btn.closest('.faq-item').classList.toggle('open'); }
+    function scrollToFaq() { const el = document.getElementById('faq-section'); if (el) el.scrollIntoView({ behavior: 'smooth' }); }
+
+    function switchView(name) {
+      document.querySelectorAll('.view-panel').forEach(p => p.classList.remove('active'));
+      const target = document.getElementById('view-' + name);
+      if (target) target.classList.add('active');
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.toggle('active', t.dataset.view === name));
+      document.querySelectorAll('.mobile-nav-pill').forEach(t => t.classList.toggle('active', t.dataset.mview === name));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderAll();
+      if (name === 'plan') setTimeout(replayRouteCar, 400);
+    }
+
+    function selectPackage(id) {
+      const pkg = getActivePackages().find(p => p.id === id);
+      if (!pkg) return;
+      state.selectedDests = [...pkg.dests];
+      pkg.safaris.forEach(s => state.selectedSafaris.add(s));
+      switchView('plan');
+      showToast(pkg.title + ' ticked onto the map!');
+    }
+
+    function toggleDest(id) {
+      const idx = state.selectedDests.indexOf(id);
+      if (idx > -1) state.selectedDests.splice(idx, 1);
+      else state.selectedDests.push(id);
+      renderPlanMap();
+      renderDestCards();
+      updateLiveOrderPreview();
+      replayRouteCar();
+    }
+
+    function selectAllDests() {
+      state.selectedDests = DESTINATIONS.map(d => d.id);
+      renderPlanMap();
+      renderDestCards();
+      updateLiveOrderPreview();
+      replayRouteCar();
+    }
+
+    function clearAllDests() {
+      state.selectedDests = [];
+      renderPlanMap();
+      renderDestCards();
+      updateLiveOrderPreview();
+      cancelAnimationFrame(carAnimFrame);
+      document.getElementById('routeCarGroup').style.display = 'none';
+    }
+
+    function toggleSetItem(group, id) {
+      if (state[group].has(id)) state[group].delete(id);
+      else state[group].add(id);
+      renderAll();
+    }
+
+    function selectVehicle(id) {
+      state.selectedVehicle = id;
+      renderAll();
+      showToast('Vehicle added to your tour plan!');
+    }
+
+    function replayRouteCar() {
+      cancelAnimationFrame(carAnimFrame);
+      const car = document.getElementById('routeCarGroup');
+      const inner = document.getElementById('jeepInner');
+      const pts = state.selectedDests.map(id => DESTINATIONS.find(d => d.id === id)).filter(Boolean);
+      if (pts.length < 2) { car.style.display = 'none'; return; }
+      car.style.display = 'block';
+      let seg = 0, segStartTime = null;
+      function step(timestamp) {
+        if (!segStartTime) segStartTime = timestamp;
+        const t = Math.min((timestamp - segStartTime) / 4500, 1);
+        const a = pts[seg], b = pts[seg + 1];
+        const x = a.x + (b.x - a.x) * t, y = a.y + (b.y - a.y) * t;
+        const angle = Math.atan2(b.y - a.y, b.x - a.x) * (180 / Math.PI);
+        car.setAttribute('transform', `translate(${x.toFixed(1)}, ${y.toFixed(1)})`);
+        inner.setAttribute('transform', `rotate(${angle.toFixed(1)})`);
+        if (t >= 1) { segStartTime = timestamp; seg = (seg + 1) % (pts.length - 1); }
+        carAnimFrame = requestAnimationFrame(step);
+      }
+      carAnimFrame = requestAnimationFrame(step);
+    }
+
+    function renderPlanMap() {
+      const pts = state.selectedDests.map(id => DESTINATIONS.find(d => d.id === id)).filter(Boolean);
+      document.getElementById('routePolyline').setAttribute('points', pts.map(p => `${p.x},${p.y}`).join(' '));
+      document.getElementById('tickedCountBadge').textContent = `${pts.length} Ticked`;
+      document.getElementById('mapRouteLabel').textContent = pts.length
+        ? pts.map(p => p.name).join(' → ')
+        : 'Tick (✓) destinations on the left to show glowing pins and animate the 4x4 safari jeep.';
+
+      document.getElementById('mapPinsLayer').innerHTML = pts.map((d, idx) => `
+        <div style="left:${(d.x / 300) * 100}%; top:${(d.y / 400) * 100}%;" class="absolute -translate-x-1/2 -translate-y-1/2 pointer-events-auto">
+          <button type="button" onclick="toggleDest('${d.id}')" class="relative cursor-pointer focus:outline-none group" title="Click to untick ${d.name}">
+            <span class="pin-pulse-ring"></span>
+            <span class="relative flex items-center justify-center rounded-full w-5 h-5 bg-goldLux-300 text-jungle-950 text-[10px] font-black ring-2 ring-ivory shadow-lg">${idx + 1}</span>
+            <span class="absolute left-1/2 -translate-x-1/2 -top-7 bg-jungle-950/95 border border-goldLux-400/75 text-goldLux-300 text-[10px] font-bold px-2 py-0.5 rounded-md whitespace-nowrap shadow-md">✓ ${d.name}</span>
+          </button>
+        </div>`).join('');
+    }
+
+    function renderDestCards() {
+      document.getElementById('destPhotoGrid').innerHTML = DESTINATIONS.map(d => {
+        const sel = state.selectedDests.includes(d.id);
+        return `
+          <button type="button" onclick="toggleDest('${d.id}')" class="relative rounded-xl overflow-hidden text-left border-2 transition-all cursor-pointer group ${sel ? 'border-goldLux-300 ring-2 ring-goldLux-400/45 shadow-lg' : 'border-goldLux-400/20 hover:border-goldLux-400/60'}">
+            <img src="${d.img}" alt="${d.name}" class="w-full h-24 object-cover group-hover:scale-110 transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-jungle-950 via-jungle-950/40 to-transparent"></div>
+            ${sel ? '<span class="absolute top-2 right-2 w-6 h-6 rounded-full bg-goldLux-300 text-jungle-950 flex items-center justify-center text-xs font-black shadow-md">✓</span>' : ''}
+            <span class="absolute bottom-2 left-2.5 right-2 text-xs font-bold text-ivory leading-tight">${d.name}</span>
+          </button>`;
+      }).join('');
+    }
+
+    function loadResults() {
+      const cfg = getAdminLiveConfig();
+      const adminGal = (cfg.gallery || []).map(g => ({ category: 'Guests', caption: g.desc || 'Tour Photo', img: g.url }));
+      const saved = readJSON('susa_results_v1', []);
+      return [...adminGal, ...saved, ...defaultResults];
+    }
+
+    function setResultFilter(cat) { state.resultFilter = cat; renderResults(); }
+    function openLightbox(src, caption) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxCaption').textContent = caption || 'SusaBookings Gallery';
+      document.getElementById('lightboxModal').classList.remove('hidden');
+    }
+    function closeLightbox() { document.getElementById('lightboxModal').classList.add('hidden'); }
+
+    function uploadResultPhotos(event) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+      files.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const saved = readJSON('susa_results_v1', []);
+          saved.unshift({ category: state.resultFilter === 'All' ? 'Jeep Safaris' : state.resultFilter, caption: file.name.replace(/\.[^/.]+$/, ''), img: ev.target.result });
+          localStorage.setItem('susa_results_v1', JSON.stringify(saved));
+          renderResults();
+        };
+        reader.readAsDataURL(file);
+      });
+      showToast(`${files.length} result photo(s) added!`);
+    }
+
+    function renderResults() {
+      document.getElementById('resultsFilterBar').innerHTML = RESULT_CATEGORIES.map(cat => {
+        const active = state.resultFilter === cat;
+        return `<button type="button" onclick="setResultFilter('${cat}')" class="px-5 py-2 rounded-full text-xs sm:text-sm font-bold cursor-pointer transition-all ${active ? 'bg-goldLux-400 text-jungle-950 shadow-lg' : 'bg-jungle-900/90 text-ivory border border-goldLux-400/35 hover:border-goldLux-300'}">${cat}</button>`;
+      }).join('');
+
+      const items = loadResults().filter(i => state.resultFilter === 'All' || i.category === state.resultFilter);
+      document.getElementById('resultsGalleryGrid').innerHTML = items.map(item => `
+        <div onclick="openLightbox('${item.img.replace(/'/g, "\\'")}', '${(item.caption || '').replace(/'/g, "\\'")}')" class="glass-card rounded-2xl overflow-hidden cursor-pointer group">
+          <div class="relative h-60 overflow-hidden">
+            <img src="${item.img}" alt="${item.caption}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-jungle-950/85 border border-goldLux-400/45 text-goldLux-300 text-[11px] font-bold">${item.category}</span>
+          </div>
+          <div class="p-4 flex items-center justify-between gap-2">
+            <p class="text-sm font-bold text-ivory truncate">${item.caption}</p>
+            <i class="fa-solid fa-expand text-goldLux-400 text-xs shrink-0"></i>
+          </div>
+        </div>`).join('');
+    }
+
+    function renderAll() {
+      applyAdminBranding();
+      const flagTrack = document.getElementById('flagTrack');
+      if (flagTrack) {
+        const flagHtml = [...FLAGS, ...FLAGS].map(f =>
+          `<span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-jungle-900/90 border border-goldLux-400/40 text-xs font-bold text-ivory shrink-0 shadow-md">${f.svg}<span>${f.code}</span></span>`
+        ).join('');
+        flagTrack.innerHTML = flagHtml;
+      }
+      document.getElementById('homePackagesGrid').innerHTML = getActivePackages().map(p => `
+        <div onclick="selectPackage('${p.id}')" class="glass-card relative rounded-2xl overflow-hidden cursor-pointer flex flex-col justify-between group border border-goldLux-400/50 ${p.popular ? 'border-2 border-goldLux-300 shadow-[0_0_28px_-6px_rgba(245,215,127,0.45)]' : ''}">
+          ${p.popular ? '<span class="absolute top-3 right-3 z-10 bg-gradient-to-r from-goldLux-500 to-goldLux-300 text-jungle-950 text-[11px] font-extrabold uppercase px-3 py-1 rounded-full shadow-lg">★ Most Popular</span>' : ''}
+          <div class="relative h-44 overflow-hidden">
+            <img src="${p.img}" alt="${p.title}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+            <div class="absolute inset-0 bg-gradient-to-t from-jungle-950 via-jungle-950/30 to-transparent"></div>
+            <span class="absolute bottom-3 left-3 inline-block px-3 py-0.5 rounded-full text-xs font-bold bg-jungle-950/90 text-goldLux-300 border border-goldLux-400/45">${p.days}</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-serif text-xl font-bold text-ivory">${p.title}</h3>
+              <p class="text-sm text-ivory/75 mt-2">${p.desc}</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-goldLux-400/20 flex items-center justify-between gap-2">
+              <div>
+                <span class="block text-[10px] uppercase tracking-wider text-ivory/60">Starting from</span>
+                <span class="font-display text-xl font-black text-goldLux-300">${p.price || '$590'}</span>
+              </div>
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold text-jungle-950 bg-goldLux-400 hover:bg-goldLux-300 px-3 py-1.5 rounded-full">
+                <span>Select</span>
+                <i class="fa-solid fa-truck-monster"></i>
+              </span>
+            </div>
+          </div>
+        </div>`).join('');
+
+      document.getElementById('homeSafarisStrip').innerHTML = SAFARIS.map(s => `
+        <div onclick="switchView('plan')" class="glass-card rounded-2xl overflow-hidden cursor-pointer group">
+          <div class="h-44 overflow-hidden"><img src="${s.img}" alt="${s.title}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" /></div>
+          <div class="p-5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-goldLux-400">${s.badge}</span>
+            <h3 class="font-serif text-xl font-bold text-ivory mt-1">${s.title}</h3>
+            <p class="text-sm text-ivory/75 mt-1">${s.desc}</p>
+          </div>
+        </div>`).join('');
+
+      const homePlaces = document.getElementById('homePlacesStrip');
+      if (homePlaces) {
+        homePlaces.innerHTML = DESTINATIONS.slice(0, 8).map(d => `
+          <div onclick="if(!state.selectedDests.includes('${d.id}')){state.selectedDests.push('${d.id}');}switchView('plan');showToast('${d.name} added to your route!');" class="glass-card rounded-2xl overflow-hidden cursor-pointer group relative">
+            <div class="h-32 sm:h-40 overflow-hidden">
+              <img src="${d.img}" alt="${d.name}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-jungle-950/90 via-jungle-950/20 to-transparent"></div>
+            <div class="absolute bottom-2.5 left-3 right-3 flex items-center justify-between gap-1">
+              <h3 class="font-serif text-sm sm:text-base font-bold text-ivory leading-tight">${d.name}</h3>
+              <i class="fa-solid fa-location-dot text-goldLux-300 text-xs shrink-0"></i>
+            </div>
+          </div>`).join('');
+      }
+
+      const homeAct = document.getElementById('homeActivitiesPreview');
+      if (homeAct) {
+        homeAct.innerHTML = ACTIVITIES.map(a => `
+          <div onclick="switchView('activities')" class="glass-card rounded-2xl overflow-hidden cursor-pointer group">
+            <div class="h-36 overflow-hidden"><img src="${a.img}" alt="${a.title}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" /></div>
+            <div class="p-4"><h3 class="font-serif text-lg font-bold text-ivory">${a.title}</h3></div>
+          </div>`).join('');
+      }
+      const homeVeh = document.getElementById('homeVehiclesPreview');
+      if (homeVeh) {
+        homeVeh.innerHTML = VEHICLES.map(v => `
+          <div onclick="switchView('vehicles')" class="glass-card rounded-2xl overflow-hidden cursor-pointer group">
+            <div class="h-36 overflow-hidden"><img src="${v.img}" alt="${v.title}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" /></div>
+            <div class="p-4"><span class="text-[11px] font-bold text-goldLux-400">${v.cap}</span><h3 class="font-serif text-base font-bold text-ivory mt-0.5">${v.title}</h3></div>
+          </div>`).join('');
+      }
+      const homeRes = document.getElementById('homeResultsPreview');
+      if (homeRes) {
+        homeRes.innerHTML = loadResults().slice(0, 3).map(item => `
+          <div onclick="openLightbox('${item.img.replace(/'/g, "\\'")}', '${(item.caption || '').replace(/'/g, "\\'")}')" class="glass-card rounded-2xl overflow-hidden cursor-pointer group">
+            <div class="h-48 overflow-hidden"><img src="${item.img}" alt="${item.caption}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" /></div>
+            <div class="p-4"><p class="text-sm font-bold text-ivory truncate">${item.caption}</p></div>
+          </div>`).join('');
+      }
+      const homeRev = document.getElementById('homeReviewsPreview');
+      if (homeRev) {
+        homeRev.innerHTML = loadReviews().slice(0, 3).map(r => `
+          <div onclick="switchView('reviews')" class="glass-card rounded-2xl p-5 cursor-pointer flex flex-col justify-between">
+            <div><span class="text-goldLux-400 text-sm">${'★'.repeat(r.rating || 5)}</span><p class="text-sm text-ivory/90 italic mt-2">“${r.text}”</p></div>
+            <p class="text-xs font-bold text-goldLux-300 mt-4 pt-3 border-t border-goldLux-400/20">${r.name} • ${r.country}</p>
+          </div>`).join('');
+      }
+
+      renderDestCards();
+      renderPlanMap();
+
+      document.getElementById('planSafarisToggles').innerHTML = SAFARIS.map(s => {
+        const sel = state.selectedSafaris.has(s.id);
+        return `<button type="button" onclick="toggleSetItem('selectedSafaris','${s.id}')" class="p-2.5 rounded-xl border text-xs font-bold cursor-pointer ${sel ? 'bg-goldLux-400 text-jungle-950 border-goldLux-300' : 'bg-jungle-950/75 text-ivory border-goldLux-400/25'}">${sel ? '✓ ' : ''}${s.title.replace(' National Park','')}</button>`;
+      }).join('');
+
+      document.getElementById('planActivitiesToggles').innerHTML = ACTIVITIES.map(a => {
+        const sel = state.selectedActivities.has(a.id);
+        return `<button type="button" onclick="toggleSetItem('selectedActivities','${a.id}')" class="p-2.5 rounded-xl border text-xs font-bold cursor-pointer ${sel ? 'bg-goldLux-400 text-jungle-950 border-goldLux-300' : 'bg-jungle-950/75 text-ivory border-goldLux-400/25'}">${sel ? '✓ ' : ''}${a.title}</button>`;
+      }).join('');
+
+      const planVeh = document.getElementById('planVehiclesToggles');
+      if (planVeh) {
+        planVeh.innerHTML = VEHICLES.map(v => {
+          const sel = state.selectedVehicle === v.id;
+          return `<button type="button" onclick="selectVehicle('${v.id}')" class="p-2.5 rounded-xl border text-xs font-bold cursor-pointer ${sel ? 'bg-goldLux-400 text-jungle-950 border-goldLux-300' : 'bg-jungle-950/75 text-ivory border-goldLux-400/25'}">${sel ? '✓ ' : ''}${v.title}</button>`;
+        }).join('');
+      }
+
+      const vehObj = VEHICLES.find(v => v.id === state.selectedVehicle);
+      document.getElementById('selectedVehicleLabel').textContent = vehObj ? `${vehObj.title} (${vehObj.cap})` : 'None';
+
+      document.getElementById('activitiesPageGrid').innerHTML = ACTIVITIES.map(a => {
+        const sel = state.selectedActivities.has(a.id);
+        return `
+          <div class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between group ${sel ? 'selected' : ''}">
+            <div class="h-64 overflow-hidden"><img src="${a.img}" alt="${a.title}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" /></div>
+            <div class="p-6 space-y-4">
+              <div><h3 class="font-serif text-2xl font-bold text-ivory">${a.title}</h3><p class="text-sm text-ivory/80 mt-2">${a.desc}</p></div>
+              <button type="button" onclick="toggleSetItem('selectedActivities','${a.id}')" class="w-full py-3 rounded-full text-sm font-bold cursor-pointer transition-all ${sel ? 'bg-goldLux-400 text-jungle-950' : 'bg-jungle-950 border border-goldLux-400/50 text-goldLux-300 hover:bg-jungle-800'}">
+                <i class="fa-solid ${sel ? 'fa-circle-check' : 'fa-plus'} mr-2"></i>${sel ? 'Added to My Tour Plan' : 'Add to My Tour Plan'}
+              </button>
+            </div>
+          </div>`;
+      }).join('');
+
+      document.getElementById('vehiclesPageGrid').innerHTML = VEHICLES.map(v => {
+        const sel = state.selectedVehicle === v.id;
+        return `
+          <div class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between group ${sel ? 'selected' : ''}">
+            <div class="h-64 overflow-hidden"><img src="${v.img}" alt="${v.title}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" /></div>
+            <div class="p-6 space-y-4">
+              <div><span class="text-xs font-bold uppercase tracking-wider text-goldLux-400">${v.cap}</span><h3 class="font-serif text-2xl font-bold text-ivory mt-1">${v.title}</h3><p class="text-sm text-ivory/80 mt-1">${v.feat}</p></div>
+              <button type="button" onclick="selectVehicle('${v.id}')" class="w-full py-3 rounded-full text-sm font-bold cursor-pointer ${sel ? 'bg-goldLux-400 text-jungle-950' : 'bg-jungle-950 border border-goldLux-400/50 text-goldLux-300 hover:bg-jungle-800'}">
+                <i class="fa-solid ${sel ? 'fa-circle-check' : 'fa-car'} mr-2"></i>${sel ? 'Selected Vehicle' : 'Select Vehicle'}
+              </button>
+            </div>
+          </div>`;
+      }).join('');
+
+      renderResults();
+      renderReviews();
+      updateLiveOrderPreview();
+    }
+
+    function updateLiveOrderPreview() {
+      const totalSelected = state.selectedDests.length + state.selectedSafaris.size + state.selectedActivities.size;
+      const topBadge = document.getElementById('liveToursCounterBadge');
+      const formBadge = document.getElementById('formTourCounterPill');
+      if (topBadge) topBadge.textContent = `Tours Selected: ${totalSelected}`;
+      if (formBadge) formBadge.textContent = `Tours Selected: ${totalSelected}`;
+      const preview = document.getElementById('liveOrderPreview');
+      if (preview) preview.textContent = buildProposalText();
+    }
+
+    function downloadMapPhoto() {
+      const svgEl = document.getElementById('routeSvg');
+      if (!svgEl) return;
+      const serializer = new XMLSerializer();
+      const svgClone = svgEl.cloneNode(true);
+      svgClone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+      svgClone.setAttribute('width', '600');
+      svgClone.setAttribute('height', '800');
+      const blob = new Blob([serializer.serializeToString(svgClone)], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const img = new Image();
+      img.onload = () => {
+        const c = document.createElement('canvas'); c.width = 600; c.height = 800;
+        const cctx = c.getContext('2d'); cctx.fillStyle = '#041a24'; cctx.fillRect(0, 0, c.width, c.height);
+        cctx.drawImage(img, 0, 0, 600, 800);
+        cctx.fillStyle = '#f5d77f'; cctx.font = 'bold 20px sans-serif';
+        cctx.fillText('SusaBookings – Custom Sri Lanka Route', 24, 38);
+        URL.revokeObjectURL(url);
+        const link = document.createElement('a'); link.download = 'SusaBookings-Tour-Map.png'; link.href = c.toDataURL('image/png'); link.click();
+        showToast('Tour Map Photo saved as SusaBookings-Tour-Map.png!');
+      };
+      img.src = url;
+    }
+
+    function buildProposalText() {
+      const name = document.getElementById('bookName')?.value.trim() || 'Guest';
+      const phone1 = document.getElementById('bookPhone')?.value.trim() || 'Not provided';
+      const phone2 = document.getElementById('bookPhone2')?.value.trim();
+      const email = document.getElementById('bookEmail')?.value.trim();
+      const date = document.getElementById('bookDate')?.value || 'Flexible';
+      const guests = document.getElementById('bookGuests')?.value || '2';
+      const pickup = document.getElementById('bookPickup')?.value.trim() || 'To be confirmed';
+      const note = document.getElementById('bookNote')?.value.trim() || '';
+      const veh = VEHICLES.find(v => v.id === state.selectedVehicle);
+      const destNames = state.selectedDests.map(id => DESTINATIONS.find(d => d.id === id)?.name).filter(Boolean);
+      const safNames = SAFARIS.filter(s => state.selectedSafaris.has(s.id)).map(s => s.title);
+      const actNames = ACTIVITIES.filter(a => state.selectedActivities.has(a.id)).map(a => a.title);
+      const totalSelected = destNames.length + safNames.length + actNames.length;
+
+      let msg = 'Ayubowan SusaBookings!\n------------------------\n*NEW TOUR ORDER*\n';
+      msg += `Tours Selected: ${totalSelected}\n------------------------\n`;
+      msg += `Name: ${name}\nPhone 1: ${phone1}\n`;
+      if (phone2) msg += `Phone 2: ${phone2}\n`;
+      if (email) msg += `Email: ${email}\n`;
+      msg += `Arrival Date: ${date}\nGuests: ${guests}\nPickup Location: ${pickup}\n`;
+      if (veh) msg += `Vehicle: ${veh.title} (${veh.cap})\n`;
+      if (destNames.length) msg += `\nSelected Places (${destNames.length}):\n• ${destNames.join('\n• ')}\n`;
+      if (safNames.length) msg += `\nJeep Safaris (${safNames.length}):\n• ${safNames.join('\n• ')}\n`;
+      if (actNames.length) msg += `\nOther Activities (${actNames.length}):\n• ${actNames.join('\n• ')}\n`;
+      if (note) msg += `\nGuest Note:\n${note}\n`;
+      msg += '\nPlease share availability & best quote. Thank you!';
+      return msg;
+    }
+
+    function sendProposalWhatsApp() {
+      const nameVal = document.getElementById('bookName')?.value.trim();
+      const phoneVal = document.getElementById('bookPhone')?.value.trim();
+      if (!nameVal || !phoneVal) { showToast('Please enter your Full Name and Phone Number 1 first.'); return; }
+
+      // Auto-save booking (with full message & note) directly to admin.html's susa_admin_bookings!
+      const destNames = state.selectedDests.map(id => DESTINATIONS.find(d => d.id === id)?.name).filter(Boolean);
+      const safNames = SAFARIS.filter(s => state.selectedSafaris.has(s.id)).map(s => s.title);
+      const noteVal = document.getElementById('bookNote')?.value.trim() || '';
+      const fullMsg = buildProposalText();
+      const list = readJSON('susa_admin_bookings', []);
+      list.unshift({
+        name: nameVal,
+        phone: phoneVal,
+        pkg: safNames[0] || 'Custom Route Tour',
+        places: destNames.join(', '),
+        note: noteVal,
+        message: fullMsg,
+        date: document.getElementById('bookDate')?.value || new Date().toISOString().slice(0, 10),
+        amount: 0,
+        status: 'Pending'
+      });
+      localStorage.setItem('susa_admin_bookings', JSON.stringify(list));
+      if (syncChannel) syncChannel.postMessage({ type: 'SUSA_BOOKING_ADDED' });
+
+      window.open('https://wa.me/' + WA_PHONE + '?text=' + encodeURIComponent(fullMsg), '_blank', 'noopener,noreferrer');
+      showToast('Order submitted to Admin Panel & opening WhatsApp!');
+    }
+
+    function copyProposalText() {
+      const ta = document.createElement('textarea'); ta.value = buildProposalText();
+      document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+      showToast('Proposal text copied!');
+    }
+
+    function openReviewModal() { document.getElementById('reviewModal').classList.remove('hidden'); }
+    function closeReviewModal() { document.getElementById('reviewModal').classList.add('hidden'); }
+
+    function loadReviews() {
+      const saved = readJSON('susa_v2_reviews', []);
+      const other = readJSON('susa_other_reviews', []);
+      return [...saved, ...other, ...defaultReviews];
+    }
+
+    function renderReviews() {
+      document.getElementById('reviewsPageGrid').innerHTML = loadReviews().map(r => {
+        const photos = Array.isArray(r.photos) ? r.photos : (r.photo ? [r.photo] : []);
+        const photoGrid = photos.length
+          ? `<div class="grid ${photos.length === 1 ? 'grid-cols-1' : 'grid-cols-2'} gap-1.5 p-2 bg-jungle-950/60">
+               ${photos.map(src => `<img src="${src}" alt="Guest review photo" class="w-full ${photos.length === 1 ? 'h-48' : 'h-32'} object-cover rounded-xl cursor-pointer" onclick="openLightbox('${src.replace(/'/g, "\\'")}', '${(r.name + ' - ' + (r.tag || '')).replace(/'/g, "\\'")}')" />`).join('')}
+             </div>` : '';
+        return `
+          <div class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between">
+            ${photoGrid}
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="text-goldLux-400 text-sm">${'★'.repeat(r.rating || 5)}</span>
+                  <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-jungle-950 text-goldLux-300 border border-goldLux-400/30">${r.tag || 'Tour Guest'}</span>
+                </div>
+                <p class="text-sm text-ivory/90 italic">“${r.text}”</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-goldLux-400/20 flex items-center justify-between text-xs sm:text-sm">
+                <span class="font-bold text-goldLux-300">${r.name} <span class="text-ivory/65 font-normal">• ${r.country || ''}</span></span>
+                <span class="text-ivory/50 text-xs">${r.date || ''}</span>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    document.getElementById('mRevPhoto').addEventListener('change', function() {
+      const files = Array.from(this.files || []); pendingReviewPhotos = [];
+      const previewGrid = document.getElementById('mRevPreviewGrid');
+      if (!files.length) { previewGrid.classList.add('hidden'); previewGrid.innerHTML = ''; document.getElementById('mRevPhotoLabel').textContent = 'Upload Tour Photos (One or Multiple)'; return; }
+      document.getElementById('mRevPhotoLabel').textContent = `${files.length} photo(s) selected`;
+      previewGrid.classList.remove('hidden'); previewGrid.innerHTML = '';
+      files.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          pendingReviewPhotos.push(ev.target.result);
+          const img = document.createElement('img'); img.src = ev.target.result;
+          img.className = 'w-full h-20 object-cover rounded-lg border border-goldLux-400/40';
+          previewGrid.appendChild(img);
+        };
+        reader.readAsDataURL(file);
+      });
+    });
+
+    document.getElementById('modalReviewForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const entry = {
+        name: document.getElementById('mRevName').value.trim(),
+        country: document.getElementById('mRevCountry').value.trim(),
+        date: new Date().toLocaleString('en-US', { month: 'short', year: 'numeric' }),
+        rating: Number(document.getElementById('mRevRating').value) || 5,
+        tag: document.getElementById('mRevTag').value.trim() || 'Sri Lanka Tour',
+        text: document.getElementById('mRevText').value.trim(),
+        photos: [...pendingReviewPhotos]
+      };
+      const saved = readJSON('susa_v2_reviews', []);
+      saved.unshift(entry);
+      localStorage.setItem('susa_v2_reviews', JSON.stringify(saved));
+      if (syncChannel) syncChannel.postMessage({ type: 'SUSA_REVIEW_ADDED' });
+      this.reset(); pendingReviewPhotos = [];
+      document.getElementById('mRevPreviewGrid').innerHTML = ''; document.getElementById('mRevPreviewGrid').classList.add('hidden');
+      document.getElementById('mRevPhotoLabel').textContent = 'Upload Tour Photos (One or Multiple)';
+      closeReviewModal(); switchView('reviews');
+      showToast('Review & photos published live!');
+    });
+
+    // Live Sync Listeners from admin.html
+    if (syncChannel) syncChannel.onmessage = () => renderAll();
+    window.addEventListener('storage', () => renderAll());
+
+    // Ambient Background Crossfade
+    let slideIdx = 0;
+    const slides = document.querySelectorAll('.ambient-slide');
+    setInterval(() => {
+      slides[slideIdx].classList.remove('active');
+      slideIdx = (slideIdx + 1) % slides.length;
+      slides[slideIdx].classList.add('active');
+    }, 7000);
+
+    // Golden Fireflies Canvas
+    const canvas = document.getElementById('fireflyCanvas');
+    const ctx = canvas.getContext('2d');
+    let fireflies = [];
+    function resizeCanvas() {
+      canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+      fireflies = Array.from({ length: 44 }, () => ({
+        x: Math.random() * canvas.width, y: Math.random() * canvas.height,
+        r: 1.5 + Math.random() * 2.8, vx: (Math.random() - 0.5) * 0.45,
+        vy: -0.15 - Math.random() * 0.4, alpha: 0.25 + Math.random() * 0.65
+      }));
+    }
+    function animateFireflies() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      fireflies.forEach(f => {
+        f.x += f.vx; f.y += f.vy;
+        if (f.y < -10) { f.y = canvas.height + 10; f.x = Math.random() * canvas.width; }
+        if (f.x < -10) f.x = canvas.width + 10;
+        if (f.x > canvas.width + 10) f.x = -10;
+        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(245, 215, 127, ${f.alpha})`;
+        ctx.shadowColor = '#e8c66b'; ctx.shadowBlur = 10; ctx.fill();
+      });
+      requestAnimationFrame(animateFireflies);
+    }
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in-view'); });
+    }, { threshold: 0.1 });
+
+    document.getElementById('enterSiteBtn').addEventListener('click', enterSite);
+    window.addEventListener('resize', resizeCanvas);
+    window.addEventListener('DOMContentLoaded', () => {
+      resizeCanvas();
+      animateFireflies();
+      renderAll();
+      document.querySelectorAll('.reveal-float').forEach(el => observer.observe(el));
+      window._welcomeT = setTimeout(enterSite, 3800);
+    });
+  </script>
+</body>
+</html>
