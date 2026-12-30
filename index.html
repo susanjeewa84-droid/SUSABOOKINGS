@@ -2074,10 +2074,12 @@
       callIfFn("renderAll", payload);
   };
   const syncExtraSections = (payload = {}) => {
-    const parseJsonSafe = (key, fallback) => {
-        const raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : fallback;
-      } catch (_) {
+ const parseJsonSafe = (key, fallback) => {
+      const raw = localStorage.getItem(key);
+      if (!raw) return fallback;
+      try {
+        return JSON.parse(raw);
+      } catch (e) {
         return fallback;
       }
     };
