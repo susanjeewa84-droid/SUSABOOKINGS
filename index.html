@@ -2149,11 +2149,16 @@
     if (livePreview && (cfg || offer)) {
       const bannerText = (offer && (offer.text || offer.title)) || (cfg && (cfg.bannerText || cfg.headline)) || "";
       if (bannerText) livePreview.textContent = bannerText;
-    }
+    };
+};
 
-  const __susaSyncPayload = typeof d !== "undefined" ? d : {};
+  const __susaSyncPayload = (typeof d !== "undefined" && d) ? d : {};
+  syncLiveSections(__susaSyncPayload);
+  syncExtraSections(__susaSyncPayload);
+  setTimeout(() => {
     syncLiveSections(__susaSyncPayload);
-    setTimeout(() => syncLiveSections(__susaSyncPayload), 250);
+    syncExtraSections(__susaSyncPayload);
+  }, 250);
 </script>
 </body>
 </html>
