@@ -2072,8 +2072,9 @@
       callIfFn("loadReviews", payload);
       callIfFn("renderReviews", payload);
       callIfFn("renderAll", payload);
-    };const parseJsonSafe = (key, fallback) => {
-      try {
+  };
+  const syncExtraSections = (payload = {}) => {
+    const parseJsonSafe = (key, fallback) => {
         const raw = localStorage.getItem(key);
         return raw ? JSON.parse(raw) : fallback;
       } catch (_) {
