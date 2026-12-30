@@ -1374,7 +1374,7 @@
     await adminSignOut();
     if (typeof showToast === "function") showToast("Firebase Auth signed out.");
   };
-
+import { collectAdminLocalState } from "./susa-firebase-sync.js";
   const origPublish = window.publishToLiveWebsite;
   window.publishToLiveWebsite = async function () {
     if (typeof origPublish === "function") origPublish();
@@ -1384,7 +1384,19 @@
       await adminSignIn("sudeshikanishanthi6@gmail.com", pw);
     }
     try {
-      const payload = typeof buildLivePayload === "function" ? buildLivePayload() : {};
+     const localState = typeof collectAdminLocalState === "function" ? collectAdminLocalState() : {};
+      const livePayload = typeof buildLivePayload === "function" ? buildLivePayload() : {};
+      const payload = {
+        ...localState,
+        ...livePayload,
+        packages: livePayload?.packages?.length ? livePayload.packages : (localState.packages || []),
+        safaris: livePayload?.safaris?.length ? livePayload.safaris : (localState.safaris || []),
+        vehicles: livePayload?.vehicles?.length ? livePayload.vehicles : (localState.vehicles || []),
+        reviews: livePayload?.reviews?.length ? livePayload.reviews : (localState.reviews || []),
+        flags: livePayload?.flags?.length ? livePayload.flags : (localState.flags || []),
+        settings: Object.keys(livePayload?.settings || {}).length ? livePayload.settings : (localState.settings || {}),
+        social: Object.keys(livePayload?.social || {}).length ? livePayload.social : (localState.social || {})
+      };
       await publishStateToFirestore(payload);
       if (typeof showToast === "function") showToast("Published to Firestore (siteState/main)!");
     } catch (err) {
