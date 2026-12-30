@@ -2011,6 +2011,13 @@
       if (data.bgVideo !== undefined) localStorage.setItem("susa_bg_video_url", data.bgVideo || "");
       if (data.settings) localStorage.setItem("susa_site_settings", JSON.stringify(data.settings));
       if (data.social) localStorage.setItem("susa_social_links", JSON.stringify(data.social));
+      if (data.ayubowan) localStorage.setItem("susa_ayubowan_data", JSON.stringify(data.ayubowan));
+      if (data.mapImage !== undefined) localStorage.setItem("susa_map_image", data.mapImage || "");
+      if (data.packages) localStorage.setItem("susa_custom_packages", JSON.stringify(data.packages));
+      if (data.safaris) localStorage.setItem("susa_custom_safaris", JSON.stringify(data.safaris));
+      if (data.vehicles) localStorage.setItem("susa_custom_vehicles", JSON.stringify(data.vehicles));
+      if (data.reviews) localStorage.setItem("susa_v2_reviews", JSON.stringify(data.reviews));
+      if (data.flags) localStorage.setItem("susa_country_flags", JSON.stringify(data.flags));
     } catch (_) {}
 
     window.dispatchEvent(new CustomEvent("susa:firestore-sync", { detail: data }));
@@ -2025,6 +2032,30 @@
   loadInitialState().then(applyCloudState).catch(() => {});
   subscribeLiveState(applyCloudState, (err) => {
     console.warn("Firestore listener:", err?.message || err);
+  });
+    window.addEventListener("susa:firestore-sync", (e) => {
+    const d = e.detail || {};
+    if (d.theme) document.documentElement.setAttribute("data-susa-theme", d.theme);
+    if (d.bgVideo && !String(d.bgVideo).startsWith("blob:")) {
+      document.querySelectorAll("video[data-susa-bg], #bgVideo, .hero-video video").forEach((vid) => {
+        if (vid.src !== d.bgVideo) {
+          vid.src = d.bgVideo;
+          vid.load?.();
+        }
+      });
+    }
+    const ayu = d.ayubowan || {};
+    const setImg = (sel, src) => {
+      if (!src || String(src).startsWith("blob:")) return;
+      document.querySelectorAll(sel).forEach((el) => {
+        if (el.tagName === "IMG") el.src = src;
+        else el.style.backgroundImage = `url("${src}")`;
+      });
+    };
+    setImg('[data-susa="ayubowan-left"], #ayubowanLeft', ayu.left);
+    setImg('[data-susa="ayubowan-right"], #ayubowanRight', ayu.right);
+    setImg('[data-susa="lotus"], #lotusMotif, .rotating-lotus', ayu.lotus);
+    setImg('[data-susa="map"], #sriLankaMapImg', d.mapImage);
   });
 </script>
 </body>
