@@ -2057,6 +2057,25 @@
     setImg('[data-susa="lotus"], #lotusMotif, .rotating-lotus', ayu.lotus);
     setImg('[data-susa="map"], #sriLankaMapImg', d.mapImage);
   });
+    const callIfFn = (name, arg) => {
+      if (typeof window[name] === "function") {
+        try { window[name](arg); } catch (_) {}
+      }
+    };
+
+    const syncLiveSections = (payload) => {
+      callIfFn("applyThemeFx", payload);
+      callIfFn("applyAdminBranding", payload);
+      callIfFn("renderPlanMap", payload);
+      callIfFn("renderGuestCards", payload);
+      callIfFn("renderResults", payload);
+      callIfFn("loadReviews", payload);
+      callIfFn("renderReviews", payload);
+      callIfFn("renderAll", payload);
+    };
+
+    syncLiveSections(d);
+    setTimeout(() => syncLiveSections(d), 250);
 </script>
 </body>
 </html>
