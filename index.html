@@ -1993,5 +1993,39 @@
       window._welcomeT = setTimeout(enterSite, 3800);
     });
   </script>
+  <script type="module">
+  import {
+    subscribeLiveState,
+    loadInitialState,
+    submitBookingToFirestore
+  } from "./susa-firebase-sync.js";
+
+  function applyCloudState(data) {
+    if (!data || typeof data !== "object") return;
+    try {
+      localStorage.setItem("susa_live_config", JSON.stringify(data));
+      if (data.theme) localStorage.setItem("susa_admin_theme", data.theme);
+      if (data.themeEffects) localStorage.setItem("susa_theme_effects", JSON.stringify(data.themeEffects));
+      if (data.offer) localStorage.setItem("susa_offer_data", JSON.stringify(data.offer));
+      if (data.siteLogo) localStorage.setItem("susa_site_logo", data.siteLogo);
+      if (data.bgVideo !== undefined) localStorage.setItem("susa_bg_video_url", data.bgVideo || "");
+      if (data.settings) localStorage.setItem("susa_site_settings", JSON.stringify(data.settings));
+      if (data.social) localStorage.setItem("susa_social_links", JSON.stringify(data.social));
+    } catch (_) {}
+
+    window.dispatchEvent(new CustomEvent("susa:firestore-sync", { detail: data }));
+    if (typeof window.renderAll === "function") window.renderAll();
+    if (typeof window.applyLiveConfig === "function") window.applyLiveConfig(data);
+  }
+
+  window.susaSubmitBookingCloud = async function (booking) {
+    return submitBookingToFirestore(booking);
+  };
+
+  loadInitialState().then(applyCloudState).catch(() => {});
+  subscribeLiveState(applyCloudState, (err) => {
+    console.warn("Firestore listener:", err?.message || err);
+  });
+</script>
 </body>
 </html>
