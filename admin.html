@@ -1331,5 +1331,70 @@
       document.getElementById('firebaseUrlInput').value = localStorage.getItem('susa_firebase_sync_url') || '';
     }
   </script>
+  <script type="module">
+  import {
+    auth,
+    adminSignIn,
+    adminSignOut,
+    watchAdminAuth,
+    publishStateToFirestore
+  } from "./susa-firebase-sync.js";
+
+  const origWriteJSON = window.writeJSON;
+  window.writeJSON = function (k, v) {
+    try {
+      localStorage.setItem(k, JSON.stringify(v));
+      return true;
+    } catch (e) {
+      if (k === "susa_live_config" && v && typeof v === "object") {
+        const slim = {
+          ...v,
+          media: [],
+          gallery: [],
+          mapImage: (v.mapImage || "").startsWith("data:") ? "" : (v.mapImage || ""),
+          ayubowan: { ...(v.ayubowan || {}), left: "", right: "", lotus: "" }
+        };
+        try {
+          localStorage.setItem(k, JSON.stringify(slim));
+          if (typeof showToast === "function") showToast("Local cache full: slim config saved.");
+          return true;
+        } catch (_) {}
+      }
+      if (typeof showToast === "function") showToast("Storage quota full! Use URLs/Cloudinary.");
+      return false;
+    }
+  };
+
+  window.firebaseAdminSignIn = async function (email, password) {
+    await adminSignIn(email || "sudeshikanishanthi6@gmail.com", password);
+    if (typeof showToast === "function") showToast("Firebase Auth signed in!");
+  };
+
+  window.firebaseAdminSignOut = async function () {
+    await adminSignOut();
+    if (typeof showToast === "function") showToast("Firebase Auth signed out.");
+  };
+
+  const origPublish = window.publishToLiveWebsite;
+  window.publishToLiveWebsite = async function () {
+    if (typeof origPublish === "function") origPublish();
+    if (!auth.currentUser) {
+      const pw = prompt("Firebase Auth password for sudeshikanishanthi6@gmail.com:");
+      if (!pw) return;
+      await adminSignIn("sudeshikanishanthi6@gmail.com", pw);
+    }
+    try {
+      const payload = typeof buildLivePayload === "function" ? buildLivePayload() : {};
+      await publishStateToFirestore(payload);
+      if (typeof showToast === "function") showToast("Published to Firestore (siteState/main)!");
+    } catch (err) {
+      if (typeof showToast === "function") showToast("Firestore error: " + err.message);
+    }
+  };
+
+  watchAdminAuth((user) => {
+    window.__SUSA_AUTH_USER__ = user ? user.email : null;
+  });
+</script>
 </body>
 </html>
