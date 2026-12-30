@@ -2074,7 +2074,7 @@
       callIfFn("renderAll", payload);
     };
 
-   const __susaSyncPayload = d;
+  const __susaSyncPayload = typeof d !== "undefined" ? d : {};
     syncLiveSections(__susaSyncPayload);
     setTimeout(() => syncLiveSections(__susaSyncPayload), 250);
 </script>
