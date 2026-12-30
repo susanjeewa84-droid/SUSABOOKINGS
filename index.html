@@ -2072,7 +2072,81 @@
       callIfFn("loadReviews", payload);
       callIfFn("renderReviews", payload);
       callIfFn("renderAll", payload);
+    };const parseJsonSafe = (key, fallback) => {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (_) {
+        return fallback;
+      }
     };
+
+    const isSafeUrl = (u) => typeof u === "string" && u.trim() !== "" && !u.startsWith("blob:");
+
+    const renderListInto = (selectors, items, mapCard) => {
+      if (!Array.isArray(items) || !items.length) return;
+      const targets = selectors.map((s) => document.getElementById(s)).filter(Boolean);
+      if (!targets.length) return;
+      const html = items.map(mapCard).join("");
+      targets.forEach((el) => { el.innerHTML = html; });
+    };
+
+    const safaris = payload.safaris || parseJsonSafe("susa_custom_safaris", []);
+    renderListInto(["homeActivitiesPreview"], safaris, (item) => {
+      const title = item.title || item.name || "Safari Experience";
+      const sub = item.subtitle || item.duration || item.location || "";
+      const price = item.price ? ` · $${item.price}` : "";
+      const img = isSafeUrl(item.image || item.img) ? `<img src="${item.image || item.img}" alt="${title}" class="w-full h-40 object-cover rounded-xl mb-3">` : "";
+      return `<div class="rounded-2xl border border-amber-400/25 bg-black/40 p-4">${img}<div class="font-semibold text-amber-200">${title}</div><div class="text-xs text-white/75 mt-1">${sub}${price}</div></div>`;
+    });
+
+    const vehicles = payload.vehicles || parseJsonSafe("susa_custom_vehicles", []);
+    renderListInto(["homeVehiclesPreview", "vehiclesPageGrid"], vehicles, (v) => {
+      const name = v.name || v.title || "Safari 4x4 Jeep";
+      const info = v.seats || v.type || v.desc || "";
+      const img = isSafeUrl(v.image || v.img) ? `<img src="${v.image || v.img}" alt="${name}" class="w-full h-40 object-cover rounded-xl mb-3">` : "";
+      return `<div class="rounded-2xl border border-amber-400/25 bg-black/40 p-4">${img}<div class="font-semibold text-amber-200">${name}</div><div class="text-xs text-white/75 mt-1">${info}</div></div>`;
+    });
+
+    const reviews = payload.reviews || parseJsonSafe("susa_v2_reviews", []);
+    renderListInto(["homeReviewsPreview", "reviewsPageGrid", "revPreviewGrid"], reviews, (r) => {
+      const author = r.name || r.author || "Guest";
+      const text = r.comment || r.text || r.review || "";
+      const photo = isSafeUrl(r.photo || r.image) ? `<img src="${r.photo || r.image}" alt="${author}" class="w-full h-36 object-cover rounded-xl mb-3">` : "";
+      return `<div class="rounded-2xl border border-amber-400/25 bg-black/40 p-4">${photo}<div class="font-semibold text-amber-200">${author}</div><div class="text-xs text-white/80 mt-1">${text}</div></div>`;
+    });
+
+    const flags = payload.flags || parseJsonSafe("susa_country_flags", []);
+    if (Array.isArray(flags) && flags.length) {
+      const flagEl = document.getElementById("flagTrack");
+      if (flagEl) {
+        flagEl.innerHTML = flags.map((f) => {
+          const label = typeof f === "string" ? f : (f.name || f.country || "");
+          const code = typeof f === "object" && f.code ? `${f.code} ` : "";
+          return `<span class="px-3 py-1 rounded-full bg-black/50 border border-amber-400/30 text-xs text-amber-100 whitespace-nowrap">${code}${label}</span>`;
+        }).join("");
+      }
+    }
+
+    const social = payload.social || parseJsonSafe("susa_social_links", null);
+    if (social && typeof social === "object") {
+      document.querySelectorAll("a[href]").forEach((a) => {
+        const href = (a.getAttribute("href") || "").toLowerCase();
+        if (href.includes("facebook.com") && social.facebook) a.href = social.facebook;
+        if (href.includes("instagram.com") && social.instagram) a.href = social.instagram;
+        if ((href.includes("youtube.com") || href.includes("youtu.be")) && social.youtube) a.href = social.youtube;
+        if (href.includes("tiktok.com") && social.tiktok) a.href = social.tiktok;
+        if (href.includes("wa.me") && social.whatsapp) a.href = social.whatsapp;
+      });
+    }
+
+    const cfg = payload.liveConfig || parseJsonSafe("susa_live_config", null);
+    const offer = payload.offer || parseJsonSafe("susa_offer_data", null);
+    const livePreview = document.getElementById("liveOrderPreview");
+    if (livePreview && (cfg || offer)) {
+      const bannerText = (offer && (offer.text || offer.title)) || (cfg && (cfg.bannerText || cfg.headline)) || "";
+      if (bannerText) livePreview.textContent = bannerText;
+    }
 
   const __susaSyncPayload = typeof d !== "undefined" ? d : {};
     syncLiveSections(__susaSyncPayload);
