@@ -8,6 +8,10 @@
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
+  <!-- Firebase (database + admin login) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+
   <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -109,7 +113,7 @@
   <div class="sticky top-0 z-[60] bg-[#05130d] text-[#f5d77f] border-b border-[#f5d77f]/25 px-4 py-1.5 text-[11px] sm:text-xs flex flex-wrap items-center justify-between gap-2">
     <div class="flex items-center gap-2 font-semibold">
       <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
-      <span>Standalone Admin Panel (admin.html) — Syncs live via BroadcastChannel &amp; localStorage</span>
+      <span>Standalone Admin Panel (admin.html) — Live sync via Firebase</span>
     </div>
     <button type="button" onclick="openLinkedWebsite()" class="underline hover:text-white font-semibold cursor-pointer">
       Open Live Website →
@@ -117,7 +121,7 @@
   </div>
 
   <!-- =========================================================
-       PIN LOGIN GATE (Default PIN: susa2026)
+       PIN LOGIN GATE
   ========================================================== -->
   <div id="adminLoginGate" class="fixed inset-0 top-8 z-50 bg-slate-100 flex items-center justify-center p-4">
     <div class="w-full max-w-md bg-white border border-slate-200 rounded-2xl p-8 shadow-xl text-center space-y-5">
@@ -128,12 +132,13 @@
         <h1 class="text-xl font-extrabold text-slate-900">SusaBookings Master Admin</h1>
         <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-emerald-600 mt-1">Habarana, Sri Lanka • Standalone</p>
         <p class="text-sm text-slate-500 mt-3">
-          Enter your PIN to access the Admin Console.<br />
-          (Default PIN: <strong class="text-slate-800">susa2026</strong>)
+          Sign in with your admin email and password.
         </p>
       </div>
-      <input type="password" id="adminPinInput" placeholder="Enter PIN..." value="susa2026" onkeydown="if(event.key==='Enter') unlockAdmin()"
-             class="w-full rounded-xl border border-slate-300 bg-slate-50 text-center text-slate-900 tracking-widest px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+      <input type="email" id="adminEmailInput" placeholder="Admin email" autocomplete="username"
+             class="w-full rounded-xl border border-slate-300 bg-slate-50 text-slate-900 px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+      <input type="password" id="adminPassInput" placeholder="Password" autocomplete="current-password" onkeydown="if(event.key==='Enter') unlockAdmin()"
+             class="w-full rounded-xl border border-slate-300 bg-slate-50 text-slate-900 px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-emerald-500" />
       <button type="button" onclick="unlockAdmin()"
               class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 rounded-xl text-sm transition-colors cursor-pointer shadow-sm">
         <i class="fa-solid fa-lock-open mr-2"></i>Unlock Admin Console
@@ -269,7 +274,7 @@
         <section id="tab-bookings" class="tab-panel hidden space-y-5">
           <div class="admin-surface bg-white border border-slate-200 rounded-2xl p-6 card-shadow space-y-5">
             <div class="flex flex-wrap items-center justify-between gap-3">
-              <div><h2 class="text-lg font-bold">Customer Bookings</h2><p class="admin-muted text-xs text-slate-500">Receives bookings saved in <code>susa_admin_bookings</code> from the website. Add manual bookings or toggle status.</p></div>
+              <div><h2 class="text-lg font-bold">Customer Bookings</h2><p class="admin-muted text-xs text-slate-500">Receives bookings from the website through Firebase. Add manual bookings or toggle status.</p></div>
               <button type="button" onclick="toggleForm('bookingFormWrap')" class="bg-emerald-600 text-white px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer"><i class="fa-solid fa-plus mr-1.5"></i>Add Manual Booking</button>
             </div>
             <div id="bookingFormWrap" class="admin-subtle-bg admin-border hidden rounded-xl border border-slate-200 bg-slate-50 p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -678,7 +683,7 @@
               <button type="button" onclick="saveLinkedWebUrl()" class="bg-emerald-600 text-white px-4 py-2.5 rounded-xl text-sm font-semibold cursor-pointer">Save URL</button>
             </div>
             <div class="admin-border grid grid-cols-1 sm:grid-cols-3 gap-3 items-end pt-3 border-t border-slate-100">
-              <div class="sm:col-span-2"><label class="text-xs font-semibold">Firebase Realtime Database URL (Optional Cross-Device Push)</label><input id="firebaseUrlInput" type="url" placeholder="https://your-project-default-rtdb.firebaseio.com/susa" class="mt-1 w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm" /></div>
+              <div class="sm:col-span-2"><label class="text-xs font-semibold">Firebase Realtime Database URL (Optional Cross-Device Push)</label><input id="firebaseUrlInput" type="url" placeholder="https://susabookings-default-rtdb.asia-southeast1.firebasedatabase.app/susa" class="mt-1 w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm" /></div>
               <button type="button" onclick="pushFirebaseSync()" class="bg-amber-500 text-slate-950 px-5 py-2.5 rounded-xl text-sm font-bold cursor-pointer">Push to Firebase Live</button>
             </div>
             <div class="admin-border flex flex-wrap gap-3 pt-3 border-t border-slate-100">
@@ -699,8 +704,55 @@
   </div>
 
   <script>
-    const ADMIN_PIN = 'susa2026';
+    // Firebase web config. Paste the apiKey from:
+    // Firebase console > Project settings > Your apps > Web app > SDK setup and configuration
+    const FIREBASE_WEB_CONFIG = {
+      apiKey: 'AIzaSyAyrdGCbwyp1pdSmEo6oia6Pt2j3OrQhrc',
+      authDomain: 'susabookings.firebaseapp.com',
+      projectId: 'susabookings',
+      databaseURL: 'https://susabookings-default-rtdb.asia-southeast1.firebasedatabase.app'
+    };
+    if (window.firebase && !firebase.apps.length) firebase.initializeApp(FIREBASE_WEB_CONFIG);
+
+    // Adds the signed-in admin's token to a Realtime Database REST URL.
+    async function fbAuthUrl(url) {
+      const user = firebase.auth().currentUser;
+      if (!user) throw new Error('Not logged in');
+      const token = await user.getIdToken();
+      return url + (url.indexOf('?') === -1 ? '?' : '&') + 'auth=' + encodeURIComponent(token);
+    }
     const syncChannel = ('BroadcastChannel' in window) ? new BroadcastChannel('susa_tours_live_sync') : null;
+
+    // ===== Cloudinary Upload Helper (SusaBookings) =====
+    const CLOUDINARY_CONFIG = {
+      cloudName: 'ujbk3kvb',
+      uploadPreset: 'SUSABOOKINGS'
+    };
+
+    async function uploadToCloudinary(file) {
+      const formData = new FormData();
+      formData.append('file', file);
+      formData.append('upload_preset', CLOUDINARY_CONFIG.uploadPreset);
+      const res = await fetch(
+        `https://api.cloudinary.com/v1_1/${CLOUDINARY_CONFIG.cloudName}/auto/upload`,
+        { method: 'POST', body: formData }
+      );
+      if (!res.ok) throw new Error('Cloudinary upload failed: ' + res.statusText);
+      const data = await res.json();
+      return data.secure_url;
+    }
+
+    async function uploadFileSafe(file, fallbackDataUrl) {
+      try {
+        showToast('Uploading to Cloudinary...');
+        const url = await uploadToCloudinary(file);
+        return url;
+      } catch (err) {
+        console.warn('Cloudinary fallback to base64:', err);
+        return fallbackDataUrl || '';
+      }
+    }
+
     const tempImgs = { safPhoto: '', sglPhoto: '', vehPhoto: '', flagPhoto: '', revPhoto: '', siteLogo: '', pkgPhotos: [] };
     let editIdx = { safari: -1, pkg: -1, single: -1, veh: -1 };
 
@@ -714,14 +766,25 @@
     function openLinkedWebsite() { window.open(getLinkedWebUrl(), '_blank', 'noopener,noreferrer'); }
     function saveLinkedWebUrl() { const u = document.getElementById('linkedWebUrlInput').value.trim() || 'index.html'; localStorage.setItem('susa_linked_web_url', u); document.getElementById('loginWebLink').href = u; showToast('Linked URL saved: ' + u); }
 
-    function unlockAdmin() {
-      if (document.getElementById('adminPinInput').value.trim() !== ADMIN_PIN) return showToast('Invalid PIN! Default: susa2026');
+    async function unlockAdmin() {
+      const email = document.getElementById('adminEmailInput').value.trim();
+      const pass = document.getElementById('adminPassInput').value;
+      if (!email || !pass) return showToast('Enter your admin email and password');
+      try {
+        await firebase.auth().signInWithEmailAndPassword(email, pass);
+      } catch (e) { return showToast('Login failed: ' + (e.code || e.message)); }
       document.getElementById('adminLoginGate').classList.add('hidden');
       document.getElementById('adminApp').classList.remove('hidden');
       const t = localStorage.getItem('susa_admin_ui_theme'); if (t) document.body.dataset.uiTheme = t;
       renderAll();
+      fbLoadBookings();
     }
-    function lockAdmin() { document.getElementById('adminApp').classList.add('hidden'); document.getElementById('adminLoginGate').classList.remove('hidden'); document.getElementById('adminPinInput').value = ''; }
+    function lockAdmin() {
+      firebase.auth().signOut();
+      document.getElementById('adminApp').classList.add('hidden');
+      document.getElementById('adminLoginGate').classList.remove('hidden');
+      document.getElementById('adminPassInput').value = '';
+    }
 
     const TITLES = {
       dashboard: 'Dashboard', bookings: 'Customer Bookings', themes: 'Cultural Themes & Offers',
@@ -746,15 +809,35 @@
     function switchPlaceSub(s) { document.querySelectorAll('.place-sub').forEach(e => e.classList.add('hidden')); document.getElementById('psub-' + s).classList.remove('hidden'); document.querySelectorAll('[data-psub]').forEach(b => b.classList.toggle('active', b.dataset.psub === s)); }
     function switchRevSub(s) { document.querySelectorAll('.rev-sub').forEach(e => e.classList.add('hidden')); document.getElementById('rsub-' + s).classList.remove('hidden'); document.querySelectorAll('[data-rsub]').forEach(b => b.classList.toggle('active', b.dataset.rsub === s)); }
 
-    function pickTempImg(e, key, lblId) {
+    async function pickTempImg(e, key, lblId) {
       const f = e.target.files?.[0]; if (!f) return;
-      const r = new FileReader(); r.onload = ev => { tempImgs[key] = ev.target.result; document.getElementById(lblId).textContent = 'Selected: ' + f.name; }; r.readAsDataURL(f);
+      document.getElementById(lblId).textContent = 'Uploading... ' + f.name;
+      try {
+        const url = await uploadToCloudinary(f);
+        tempImgs[key] = url;
+        document.getElementById(lblId).textContent = 'Uploaded: ' + f.name;
+        showToast('Photo uploaded to Cloudinary!');
+      } catch (err) {
+        const r = new FileReader();
+        r.onload = ev => { tempImgs[key] = ev.target.result; document.getElementById(lblId).textContent = 'Selected (local): ' + f.name; };
+        r.readAsDataURL(f);
+      }
     }
-    function pickMultiImgs(e) {
+    async function pickMultiImgs(e) {
       const files = Array.from(e.target.files || []); if (!files.length) return;
       tempImgs.pkgPhotos = [];
-      files.forEach(f => { const r = new FileReader(); r.onload = ev => tempImgs.pkgPhotos.push(ev.target.result); r.readAsDataURL(f); });
-      document.getElementById('pkgPhotoLbl').textContent = files.length + ' photos selected';
+      document.getElementById('pkgPhotoLbl').textContent = 'Uploading ' + files.length + ' photo(s)...';
+      for (const f of files) {
+        try {
+          const url = await uploadToCloudinary(f);
+          tempImgs.pkgPhotos.push(url);
+        } catch (err) {
+          const dataUrl = await new Promise(res => { const r = new FileReader(); r.onload = ev => res(ev.target.result); r.readAsDataURL(f); });
+          tempImgs.pkgPhotos.push(dataUrl);
+        }
+      }
+      document.getElementById('pkgPhotoLbl').textContent = tempImgs.pkgPhotos.length + ' photo(s) uploaded!';
+      showToast(tempImgs.pkgPhotos.length + ' package photo(s) ready!');
     }
 
     function getThemeEffects() {
@@ -787,18 +870,29 @@
       syncThemeEffectLabels(effects);
     }
 
-    function uploadPeraheraPhoto(e) {
+    async function uploadPeraheraPhoto(e) {
       const f = e.target.files?.[0]; if (!f) return;
-      const r = new FileReader();
-      r.onload = ev => {
+      document.getElementById('peraheraPhotoLbl').textContent = 'Uploading...';
+      try {
+        const url = await uploadToCloudinary(f);
         const effects = getThemeEffects();
-        effects.peraheraPhoto = ev.target.result;
+        effects.peraheraPhoto = url;
         writeJSON('susa_theme_effects', effects);
         document.getElementById('peraheraPhotoLbl').textContent = f.name;
         syncThemeEffectLabels(effects);
-        showToast('Perahera photo updated!');
-      };
-      r.readAsDataURL(f);
+        showToast('Perahera photo uploaded to Cloudinary!');
+      } catch (err) {
+        const r = new FileReader();
+        r.onload = ev => {
+          const effects = getThemeEffects();
+          effects.peraheraPhoto = ev.target.result;
+          writeJSON('susa_theme_effects', effects);
+          document.getElementById('peraheraPhotoLbl').textContent = f.name;
+          syncThemeEffectLabels(effects);
+          showToast('Perahera photo updated!');
+        };
+        r.readAsDataURL(f);
+      }
     }
 
     function resetThemeEffects() {
@@ -870,26 +964,82 @@
       };
     }
 
-    function publishToLiveWebsite() {
+    // Publish = save locally AND upload to Firebase, so the live website (any device) updates.
+    async function publishToLiveWebsite() {
       const p = buildLivePayload();
       writeJSON('susa_live_config', p);
       localStorage.setItem('susa_publish_timestamp', p.publishedAt);
       if (syncChannel) syncChannel.postMessage({ type: 'SUSA_LIVE_UPDATE', payload: p });
       document.getElementById('lastPublishLabel').textContent = 'Published: ' + new Date().toLocaleTimeString();
-      showToast('Published to Live Website!');
+      const base = (localStorage.getItem('susa_firebase_sync_url') || FIREBASE_BASE).trim().replace(/\/+$/, '');
+      if (!base) return showToast('Saved on this computer only. Add the Firebase URL in Live Sync & Backup to go live.');
+      try {
+        const res = await fetch(await fbAuthUrl(base + '.json'), { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(p) });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        showToast('Published to Live Website!');
+      } catch (e) { showToast('Firebase error: ' + e.message); }
     }
 
     async function pushFirebaseSync() {
       const base = document.getElementById('firebaseUrlInput').value.trim().replace(/\/+$/, '');
       if (!base) return showToast('Enter Firebase Realtime Database URL first.');
       localStorage.setItem('susa_firebase_sync_url', base);
-      try {
-        const res = await fetch(base + '.json', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(buildLivePayload()) });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        publishToLiveWebsite();
-        showToast('Synced live to Firebase!');
-      } catch (e) { showToast('Firebase error: ' + e.message); }
+      await publishToLiveWebsite();
     }
+
+    // ===== Firebase bookings sync (uses the URL saved in "Live Sync & Backup") =====
+    const FIREBASE_BASE = 'https://susabookings-default-rtdb.asia-southeast1.firebasedatabase.app/susa';
+    function fbBookingsUrl() {
+      const base = (localStorage.getItem('susa_firebase_sync_url') || FIREBASE_BASE).trim().replace(/\/+$/, '');
+      return base ? base.replace(/\/[^\/]+$/, '/bookings') + '.json' : '';
+    }
+    function fbKeyUrl(key) {
+      const u = fbBookingsUrl();
+      return u ? u.replace(/\.json$/, '/' + key + '.json') : '';
+    }
+    async function fbLoadBookings() {
+      const url = fbBookingsUrl();
+      if (!url) return;
+      try {
+        const res = await fetch(await fbAuthUrl(url), { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = (await res.json()) || {};
+        const list = Object.entries(data)
+          .map(([key, b]) => ({ ...b, _fbKey: key }))
+          .sort((a, b) => (b._createdAt || 0) - (a._createdAt || 0));
+        writeJSON('susa_admin_bookings', list);
+        renderAll();
+      } catch (e) { /* offline: keep local list */ }
+    }
+    async function fbPushBooking(b) {
+      const url = fbBookingsUrl();
+      if (!url) return;
+      try {
+        await fetch(await fbAuthUrl(url), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ...b, _createdAt: Date.now() })
+        });
+      } catch (e) { /* ignore */ }
+    }
+    async function fbUpdateBooking(b) {
+      if (!b || !b._fbKey) return;
+      try {
+        await fetch(await fbAuthUrl(fbKeyUrl(b._fbKey)), {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ status: b.status })
+        });
+      } catch (e) { /* ignore */ }
+    }
+    async function fbDeleteBooking(b) {
+      if (!b || !b._fbKey) return;
+      try { await fetch(await fbAuthUrl(fbKeyUrl(b._fbKey)), { method: 'DELETE' }); } catch (e) { /* ignore */ }
+    }
+    window.addEventListener('DOMContentLoaded', () => {
+      fbLoadBookings();
+      setInterval(fbLoadBookings, 30000);
+    });
 
     // Bookings
     function addBooking() {
@@ -897,10 +1047,10 @@
       if (!name || !phone) return showToast('Enter guest name & phone');
       const list = readJSON('susa_admin_bookings', []);
       list.unshift({ name, phone, pkg: document.getElementById('bkPkg').value.trim() || 'Custom Tour', places: document.getElementById('bkPlaces').value.trim(), date: document.getElementById('bkDate').value || '2026-12-29', amount: Number(document.getElementById('bkAmount').value) || 0, status: 'Pending' });
-      writeJSON('susa_admin_bookings', list); toggleForm('bookingFormWrap'); renderAll(); showToast('Booking saved!');
+      writeJSON('susa_admin_bookings', list); fbPushBooking(list[0]).then(fbLoadBookings); toggleForm('bookingFormWrap'); renderAll(); showToast('Booking saved!');
     }
-    function toggleBookingStatus(i) { const l = readJSON('susa_admin_bookings', []); l[i].status = l[i].status === 'Confirmed' ? 'Pending' : 'Confirmed'; writeJSON('susa_admin_bookings', l); renderAll(); }
-    function deleteBooking(i) { const l = readJSON('susa_admin_bookings', []); l.splice(i, 1); writeJSON('susa_admin_bookings', l); renderAll(); }
+    function toggleBookingStatus(i) { const l = readJSON('susa_admin_bookings', []); l[i].status = l[i].status === 'Confirmed' ? 'Pending' : 'Confirmed'; writeJSON('susa_admin_bookings', l); fbUpdateBooking(l[i]); renderAll(); }
+    function deleteBooking(i) { const l = readJSON('susa_admin_bookings', []); const gone = l.splice(i, 1)[0]; writeJSON('susa_admin_bookings', l); fbDeleteBooking(gone); renderAll(); }
 
     // Themes & Offer
     function selectTheme(name) { localStorage.setItem('susa_admin_theme', name); renderAll(); showToast('Theme selected: ' + name); }
@@ -925,16 +1075,36 @@
     }
 
     // Media / Video / Ayubowan
-    function uploadMediaPhoto(e) { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = ev => { const l = readJSON('susa_admin_media', []); l.unshift({ label: f.name, url: ev.target.result }); writeJSON('susa_admin_media', l); renderAll(); showToast('Photo uploaded!'); }; r.readAsDataURL(f); }
-    function deleteMedia(i) { const l = readJSON('susa_admin_media', []); l.splice(i, 1); writeJSON('susa_admin_media', l); renderAll(); }
-    function uploadBgVideo(e) {
+    async function uploadMediaPhoto(e) {
       const f = e.target.files?.[0]; if (!f) return;
-      const objUrl = URL.createObjectURL(f);
-      localStorage.setItem('susa_bg_video_name', f.name);
-      localStorage.setItem('susa_bg_video_url', objUrl);
-      localStorage.removeItem('susa_bg_video_deleted_backup');
-      renderAll();
-      showToast('Background video selected: ' + f.name);
+      try {
+        showToast('Uploading photo to Cloudinary...');
+        const url = await uploadToCloudinary(f);
+        const l = readJSON('susa_admin_media', []); l.unshift({ label: f.name, url }); writeJSON('susa_admin_media', l); renderAll(); showToast('Photo uploaded to Cloudinary!');
+      } catch (err) {
+        const r = new FileReader(); r.onload = ev => { const l = readJSON('susa_admin_media', []); l.unshift({ label: f.name, url: ev.target.result }); writeJSON('susa_admin_media', l); renderAll(); showToast('Photo uploaded (local)!'); }; r.readAsDataURL(f);
+      }
+    }
+    function deleteMedia(i) { const l = readJSON('susa_admin_media', []); l.splice(i, 1); writeJSON('susa_admin_media', l); renderAll(); }
+    async function uploadBgVideo(e) {
+      const f = e.target.files?.[0]; if (!f) return;
+      showToast('Uploading video to Cloudinary... Please wait.');
+      try {
+        const url = await uploadToCloudinary(f);
+        localStorage.setItem('susa_bg_video_name', f.name);
+        localStorage.setItem('susa_bg_video_url', url);
+        document.getElementById('bgVideoUrlInput').value = url;
+        localStorage.removeItem('susa_bg_video_deleted_backup');
+        renderAll();
+        showToast('Background video uploaded to Cloudinary!');
+      } catch (err) {
+        const objUrl = URL.createObjectURL(f);
+        localStorage.setItem('susa_bg_video_name', f.name);
+        localStorage.setItem('susa_bg_video_url', objUrl);
+        localStorage.removeItem('susa_bg_video_deleted_backup');
+        renderAll();
+        showToast('Cloudinary failed; using local preview URL.');
+      }
     }
     function saveBgVideoUrl() {
       const u = document.getElementById('bgVideoUrlInput').value.trim();
@@ -965,19 +1135,37 @@
       renderAll();
       showToast('Background video restored!');
     }
-    function uploadAyubowanAsset(e, slot) { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = ev => { const a = readJSON('susa_ayubowan_data', { left: '', right: '', lotus: '', animate: true }); a[slot] = ev.target.result; writeJSON('susa_ayubowan_data', a); renderAll(); showToast('Updated Ayubowan ' + slot); }; r.readAsDataURL(f); }
+    async function uploadAyubowanAsset(e, slot) {
+      const f = e.target.files?.[0]; if (!f) return;
+      try {
+        showToast('Uploading Ayubowan ' + slot + ' to Cloudinary...');
+        const url = await uploadToCloudinary(f);
+        const a = readJSON('susa_ayubowan_data', { left: '', right: '', lotus: '', animate: true }); a[slot] = url; writeJSON('susa_ayubowan_data', a); renderAll(); showToast('Updated Ayubowan ' + slot + '!');
+      } catch (err) {
+        const r = new FileReader(); r.onload = ev => { const a = readJSON('susa_ayubowan_data', { left: '', right: '', lotus: '', animate: true }); a[slot] = ev.target.result; writeJSON('susa_ayubowan_data', a); renderAll(); showToast('Updated Ayubowan ' + slot); }; r.readAsDataURL(f);
+      }
+    }
     function saveAyubowanToggle() { const a = readJSON('susa_ayubowan_data', { left: '', right: '', lotus: '', animate: true }); a.animate = document.getElementById('ayuAnimateToggle').checked; writeJSON('susa_ayubowan_data', a); }
 
     // Brand Logo
-    function pickSiteLogo(e) {
+    async function pickSiteLogo(e) {
       const f = e.target.files?.[0]; if (!f) return;
-      const r = new FileReader();
-      r.onload = ev => {
-        tempImgs.siteLogo = ev.target.result;
+      document.getElementById('siteLogoLbl').textContent = 'Uploading...';
+      try {
+        const url = await uploadToCloudinary(f);
+        tempImgs.siteLogo = url;
         document.getElementById('siteLogoLbl').textContent = f.name;
-        document.getElementById('siteLogoPrev').innerHTML = `<img src="${ev.target.result}" alt="Selected logo preview" class="max-h-full max-w-full object-contain" />`;
-      };
-      r.readAsDataURL(f);
+        document.getElementById('siteLogoPrev').innerHTML = `<img src="${url}" alt="Selected logo preview" class="max-h-full max-w-full object-contain" />`;
+        showToast('Logo uploaded to Cloudinary!');
+      } catch (err) {
+        const r = new FileReader();
+        r.onload = ev => {
+          tempImgs.siteLogo = ev.target.result;
+          document.getElementById('siteLogoLbl').textContent = f.name;
+          document.getElementById('siteLogoPrev').innerHTML = `<img src="${ev.target.result}" alt="Selected logo preview" class="max-h-full max-w-full object-contain" />`;
+        };
+        r.readAsDataURL(f);
+      }
     }
     function addSiteLogo() {
       const logo = tempImgs.siteLogo || localStorage.getItem('susa_site_logo') || '';
@@ -1113,19 +1301,31 @@
     function deleteSingle(idx) { const l = readJSON('susa_single_tours_v2', []); l.splice(idx, 1); writeJSON('susa_single_tours_v2', l); renderAll(); showToast('Single tour deleted.'); }
 
     // Places Gallery & Map
-    function uploadGalleryPhoto(e) {
+    async function uploadGalleryPhoto(e) {
       const f = e.target.files?.[0]; if (!f) return;
       const desc = document.getElementById('galDesc').value.trim() || f.name;
-      const r = new FileReader();
-      r.onload = ev => { const l = readJSON('susa_gallery_photos', []); l.unshift({ desc, url: ev.target.result }); writeJSON('susa_gallery_photos', l); document.getElementById('galDesc').value = ''; renderAll(); showToast('Gallery photo uploaded!'); };
-      r.readAsDataURL(f);
+      try {
+        showToast('Uploading gallery photo to Cloudinary...');
+        const url = await uploadToCloudinary(f);
+        const l = readJSON('susa_gallery_photos', []); l.unshift({ desc, url }); writeJSON('susa_gallery_photos', l); document.getElementById('galDesc').value = ''; renderAll(); showToast('Gallery photo uploaded to Cloudinary!');
+      } catch (err) {
+        const r = new FileReader();
+        r.onload = ev => { const l = readJSON('susa_gallery_photos', []); l.unshift({ desc, url: ev.target.result }); writeJSON('susa_gallery_photos', l); document.getElementById('galDesc').value = ''; renderAll(); showToast('Gallery photo uploaded (local)!'); };
+        r.readAsDataURL(f);
+      }
     }
     function deleteGalleryPhoto(idx) { const l = readJSON('susa_gallery_photos', []); l.splice(idx, 1); writeJSON('susa_gallery_photos', l); renderAll(); }
-    function uploadMapImage(e) {
+    async function uploadMapImage(e) {
       const f = e.target.files?.[0]; if (!f) return;
-      const r = new FileReader();
-      r.onload = ev => { localStorage.setItem('susa_map_image', ev.target.result); renderAll(); showToast('Sri Lanka map updated!'); };
-      r.readAsDataURL(f);
+      try {
+        showToast('Uploading map to Cloudinary...');
+        const url = await uploadToCloudinary(f);
+        localStorage.setItem('susa_map_image', url); renderAll(); showToast('Sri Lanka map uploaded to Cloudinary!');
+      } catch (err) {
+        const r = new FileReader();
+        r.onload = ev => { localStorage.setItem('susa_map_image', ev.target.result); renderAll(); showToast('Sri Lanka map updated!'); };
+        r.readAsDataURL(f);
+      }
     }
 
     // Reviews & Country Flags
@@ -1328,85 +1528,8 @@
       document.getElementById('edBrand').value = set.brandName || 'SusaBookings'; document.getElementById('edLocation').value = set.location || 'Habarana, Sri Lanka'; document.getElementById('edAddress').value = set.address || ''; document.getElementById('edSub').value = set.heroSub || '';
       document.getElementById('linkedWebUrlInput').value = getLinkedWebUrl();
       document.getElementById('loginWebLink').href = getLinkedWebUrl();
-      document.getElementById('firebaseUrlInput').value = localStorage.getItem('susa_firebase_sync_url') || '';
+      document.getElementById('firebaseUrlInput').value = localStorage.getItem('susa_firebase_sync_url') || FIREBASE_BASE;
     }
   </script>
-  <script type="module">
-  import {
-    auth,
-    adminSignIn,
-    adminSignOut,
-    watchAdminAuth,
-    publishStateToFirestore
-  } from "./susa-firebase-sync.js";
-
-  const origWriteJSON = window.writeJSON;
-  window.writeJSON = function (k, v) {
-    try {
-      localStorage.setItem(k, JSON.stringify(v));
-      return true;
-    } catch (e) {
-      if (k === "susa_live_config" && v && typeof v === "object") {
-        const slim = {
-          ...v,
-          media: [],
-          gallery: [],
-          mapImage: (v.mapImage || "").startsWith("data:") ? "" : (v.mapImage || ""),
-          ayubowan: { ...(v.ayubowan || {}), left: "", right: "", lotus: "" }
-        };
-        try {
-          localStorage.setItem(k, JSON.stringify(slim));
-          if (typeof showToast === "function") showToast("Local cache full: slim config saved.");
-          return true;
-        } catch (_) {}
-      }
-      if (typeof showToast === "function") showToast("Storage quota full! Use URLs/Cloudinary.");
-      return false;
-    }
-  };
-
-  window.firebaseAdminSignIn = async function (email, password) {
-    await adminSignIn(email || "sudeshikanishanthi6@gmail.com", password);
-    if (typeof showToast === "function") showToast("Firebase Auth signed in!");
-  };
-
-  window.firebaseAdminSignOut = async function () {
-    await adminSignOut();
-    if (typeof showToast === "function") showToast("Firebase Auth signed out.");
-  };
-import { collectAdminLocalState } from "./susa-firebase-sync.js";
-  const origPublish = window.publishToLiveWebsite;
-  window.publishToLiveWebsite = async function () {
-    if (typeof origPublish === "function") origPublish();
-    if (!auth.currentUser) {
-      const pw = prompt("Firebase Auth password for sudeshikanishanthi6@gmail.com:");
-      if (!pw) return;
-      await adminSignIn("sudeshikanishanthi6@gmail.com", pw);
-    }
-    try {
-     const localState = typeof collectAdminLocalState === "function" ? collectAdminLocalState() : {};
-      const livePayload = typeof buildLivePayload === "function" ? buildLivePayload() : {};
-      const payload = {
-        ...localState,
-        ...livePayload,
-        packages: livePayload?.packages?.length ? livePayload.packages : (localState.packages || []),
-        safaris: livePayload?.safaris?.length ? livePayload.safaris : (localState.safaris || []),
-        vehicles: livePayload?.vehicles?.length ? livePayload.vehicles : (localState.vehicles || []),
-        reviews: livePayload?.reviews?.length ? livePayload.reviews : (localState.reviews || []),
-        flags: livePayload?.flags?.length ? livePayload.flags : (localState.flags || []),
-        settings: Object.keys(livePayload?.settings || {}).length ? livePayload.settings : (localState.settings || {}),
-        social: Object.keys(livePayload?.social || {}).length ? livePayload.social : (localState.social || {})
-      };
-      await publishStateToFirestore(payload);
-      if (typeof showToast === "function") showToast("Published to Firestore (siteState/main)!");
-    } catch (err) {
-      if (typeof showToast === "function") showToast("Firestore error: " + err.message);
-    }
-  };
-
-  watchAdminAuth((user) => {
-    window.__SUSA_AUTH_USER__ = user ? user.email : null;
-  });
-</script>
 </body>
 </html>

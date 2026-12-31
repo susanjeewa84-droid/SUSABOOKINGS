@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
-  <head>
+<head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SusaBookings | Luxury Sri Lanka Safari &amp; Tours</title>
-<link rel="icon" href="data:,">
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
@@ -77,17 +77,7 @@
       background: linear-gradient(135deg, #d4af37 0%, #f5d77f 100%);
       color: #05130d;
     }
-    @media (min-width: 1024px) {
-      html { font-size: 18px; }
-    }
-    body {
-      background-color: #05130d;
-      color: #f8f4ec;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      overflow-x: hidden;
-      line-height: 1.6;
-      min-height: 100vh;
-    }
+
 
     /* ============================================
        CONTINUOUS FULL-PAGE AMBIENT BACKGROUND
@@ -421,10 +411,10 @@
     <svg class="lotus-spin-rev absolute -bottom-16 -left-16 w-48 h-48 sm:w-64 sm:h-64 opacity-70 pointer-events-none"><use href="#icon-kandyan-lotus" /></svg>
     <svg class="lotus-spin absolute -bottom-16 -right-16 w-48 h-48 sm:w-64 sm:h-64 opacity-70 pointer-events-none"><use href="#icon-kandyan-lotus" /></svg>
 
-    <div class="relative z-10 w-full max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-center gap-6 sm:gap-10">
+    <div class="relative z-10 w-full max-w-6xl mx-auto flex flex-row items-center justify-center gap-3 sm:gap-8 px-2">
       <!-- Left: Traditional Kandyan Gentleman Greeting (or Admin Upload) -->
-      <div id="ayuLeftSlot" class="hidden sm:flex justify-center md:justify-end flex-1 max-w-[200px]">
-        <svg viewBox="0 0 220 420" class="w-40 md:w-48 h-auto drop-shadow-[0_14px_26px_rgba(0,0,0,0.7)]" aria-label="Kandyan Greeting Gentleman">
+      <div id="ayuLeftSlot" class="flex items-center justify-center shrink-0 w-20 sm:w-32 md:w-44">
+        <svg viewBox="0 0 220 420" class="w-full h-auto drop-shadow-[0_14px_26px_rgba(0,0,0,0.7)]" aria-label="Kandyan Greeting Gentleman">
           <path d="M68 78 L110 20 L152 78 Z" fill="url(#goldLeafGrad)" stroke="#05130d" stroke-width="3" />
           <ellipse cx="110" cy="80" rx="46" ry="12" fill="#8b1e24" stroke="#f5d77f" stroke-width="3" />
           <circle cx="110" cy="20" r="7" fill="#f5d77f" stroke="#05130d" stroke-width="2" />
@@ -446,20 +436,20 @@
       </div>
 
       <!-- Center Title -->
-      <div class="text-center flex flex-col items-center max-w-xl">
+      <div class="text-center flex flex-col items-center flex-1 min-w-0 max-w-xl">
         <div id="ayuLotusSlot" class="mb-3">
           <svg class="lotus-spin w-16 h-16"><use href="#icon-kandyan-lotus" /></svg>
         </div>
         <p class="text-xs font-bold uppercase tracking-[0.28em] text-goldLux-300 mb-2">
           Susantha Adventure Jeep Safari • Habarana
         </p>
-        <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl font-black tracking-wide shimmer-gold leading-tight">
+        <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-black tracking-wide shimmer-gold leading-tight">
           Ayubowan
         </h1>
         <p class="mt-2 font-serif italic text-2xl sm:text-3xl text-ivory">
           Welcome to Sri Lanka • <span class="live-brand-name">SusaBookings</span>
         </p>
-        <div class="w-64 sm:w-80 h-1.5 rounded-full bg-jungle-800 border border-goldLux-500/40 overflow-hidden mt-7">
+        <div class="w-40 sm:w-80 h-1.5 rounded-full bg-jungle-800 border border-goldLux-500/40 overflow-hidden mt-7">
           <div id="welcomeProgress" class="h-full bg-gradient-to-r from-goldLux-600 via-goldLux-300 to-goldLux-500 welcome-progress-bar"></div>
         </div>
         <button id="enterSiteBtn" type="button" class="mt-6 btn-gold px-9 py-3.5 rounded-full text-base tracking-wide flex items-center gap-3 cursor-pointer">
@@ -469,8 +459,8 @@
       </div>
 
       <!-- Right: Traditional Kandyan Lady Greeting (or Admin Upload) -->
-      <div id="ayuRightSlot" class="hidden sm:flex justify-center md:justify-start flex-1 max-w-[200px]">
-        <svg viewBox="0 0 220 420" class="w-40 md:w-48 h-auto drop-shadow-[0_14px_26px_rgba(0,0,0,0.7)]" aria-label="Kandyan Greeting Lady">
+      <div id="ayuRightSlot" class="flex items-center justify-center shrink-0 w-20 sm:w-32 md:w-44">
+        <svg viewBox="0 0 220 420" class="w-full h-auto drop-shadow-[0_14px_26px_rgba(0,0,0,0.7)]" aria-label="Kandyan Greeting Lady">
           <circle cx="110" cy="68" r="24" fill="#05130d" stroke="#d4af37" stroke-width="2" />
           <path d="M88 54 L132 54" stroke="#f5d77f" stroke-width="4" stroke-linecap="round" />
           <ellipse cx="110" cy="108" rx="26" ry="30" fill="#e5b869" stroke="#05130d" stroke-width="2.5" />
@@ -1174,7 +1164,35 @@
       } catch (e) { return fb; }
     }
 
+    // ===== FIREBASE (cross-device live sync) =====
+    // Use the SAME project as the admin panel. Bookings live in a sibling path so
+    // "Push to Firebase Live" (which overwrites /susa) never deletes bookings.
+    const FIREBASE_LIVE_URL = 'https://susabookings-default-rtdb.asia-southeast1.firebasedatabase.app/susa.json';
+    const FIREBASE_BOOKINGS_URL = 'https://susabookings-default-rtdb.asia-southeast1.firebasedatabase.app/bookings.json';
+
+    async function loadLiveFromFirebase() {
+      try {
+        const res = await fetch(FIREBASE_LIVE_URL, { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && typeof data === 'object') {
+          window._firebaseLive = data;
+          localStorage.setItem('susa_live_config', JSON.stringify(data));
+          renderAll();
+        }
+      } catch (e) { /* offline: keep local copy */ }
+    }
+
+    function fbSaveBooking(b) {
+      return fetch(FIREBASE_BOOKINGS_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...b, _createdAt: Date.now() })
+      }).catch(() => {});
+    }
+
     function getAdminLiveConfig() {
+      if (window._firebaseLive) return window._firebaseLive;
       const cfg = readJSON('susa_live_config', null);
       if (cfg && typeof cfg === 'object') return cfg;
       return {
@@ -1301,15 +1319,33 @@
       // Cultural Theme
       applyThemeFx(cfg.theme || 'None (Classic)');
 
+      // Custom Sri Lanka Map Image from admin.html
+      const mapImg = cfg.mapImage || localStorage.getItem('susa_map_image') || '';
+      const routeSvgEl = document.getElementById('routeSvg');
+      if (routeSvgEl && routeSvgEl.parentElement) {
+        let customBg = document.getElementById('adminCustomMapBg');
+        if (mapImg) {
+          if (!customBg) {
+            customBg = document.createElement('img');
+            customBg.id = 'adminCustomMapBg';
+            customBg.className = 'absolute inset-0 w-full h-full object-cover z-0 opacity-85';
+            routeSvgEl.parentElement.insertBefore(customBg, routeSvgEl);
+          }
+          customBg.src = mapImg;
+        } else if (customBg) {
+          customBg.remove();
+        }
+      }
+
       // Ayubowan Custom Assets
       const ayu = cfg.ayubowan || {};
       if (ayu.left) {
         const el = document.getElementById('ayuLeftSlot');
-        if (el) el.innerHTML = ayu.left.startsWith('data:video') ? `<video src="${ayu.left}" class="w-40 md:w-48 rounded-2xl" autoplay muted loop playsinline></video>` : `<img src="${ayu.left}" class="w-40 md:w-48 rounded-2xl object-contain" alt="Greeting" />`;
+        if (el) el.innerHTML = ayu.left.startsWith('data:video') ? `<video src="${ayu.left}" class="w-full h-auto rounded-2xl" autoplay muted loop playsinline></video>` : `<img src="${ayu.left}" class="w-full h-auto rounded-2xl object-contain" alt="Greeting" />`;
       }
       if (ayu.right) {
         const el = document.getElementById('ayuRightSlot');
-        if (el) el.innerHTML = ayu.right.startsWith('data:video') ? `<video src="${ayu.right}" class="w-40 md:w-48 rounded-2xl" autoplay muted loop playsinline></video>` : `<img src="${ayu.right}" class="w-40 md:w-48 rounded-2xl object-contain" alt="Greeting" />`;
+        if (el) el.innerHTML = ayu.right.startsWith('data:video') ? `<video src="${ayu.right}" class="w-full h-auto rounded-2xl" autoplay muted loop playsinline></video>` : `<img src="${ayu.right}" class="w-full h-auto rounded-2xl object-contain" alt="Greeting" />`;
       }
       if (ayu.lotus) {
         const el = document.getElementById('ayuLotusSlot');
@@ -1343,7 +1379,7 @@
       { id: 'p14', days: '14 Days', price: '$1,350', title: '14-Day Ultimate Paradise', popular: false, img: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=80', desc: 'Anuradhapura, Trincomalee, Habarana, Sigiriya, Dambulla, Kandy, Ella, Yala, Mirissa, Galle & Colombo.', dests: ['anuradhapura','trincomalee','habarana','sigiriya','dambulla','kandy','ella','yala','mirissa','galle','colombo'], safaris: ['minneriya'] }
     ];
 
-    // Load packages live from admin.html if customized, otherwise use defaults above
+    // Load packages, safaris, vehicles & flags live from admin.html if customized, otherwise use defaults above
     function getActivePackages() {
       const cfg = getAdminLiveConfig();
       const custom = Array.isArray(cfg.packages) && cfg.packages.length ? cfg.packages : readJSON('susa_custom_packages', []);
@@ -1354,13 +1390,71 @@
           price: p.price || '$590',
           title: p.title || 'Custom Sri Lanka Tour',
           popular: Boolean(p.popular),
-          img: p.img || PACKAGES[i % PACKAGES.length].img,
-          desc: p.desc || 'Tailor-made Sri Lanka safari & island tour.',
-          dests: Array.isArray(p.dests) ? p.dests : (typeof p.dests === 'string' && p.dests.trim() ? p.dests.split(',').map(s => s.trim().toLowerCase()) : ['habarana','sigiriya','kandy','ella']),
+          img: (Array.isArray(p.imgs) && p.imgs[0]) || p.img || PACKAGES[i % PACKAGES.length].img,
+          desc: p.desc || (p.places ? p.places : 'Tailor-made Sri Lanka safari & island tour.'),
+          dests: Array.isArray(p.dests) ? p.dests : (typeof p.places === 'string' && p.places.trim() ? p.places.split(',').map(s => s.trim().toLowerCase().replace(/\s+/g, '_')) : ['habarana','sigiriya','kandy','ella']),
           safaris: Array.isArray(p.safaris) ? p.safaris : ['minneriya']
         }));
       }
       return PACKAGES;
+    }
+
+    function getActiveSafaris() {
+      const cfg = getAdminLiveConfig();
+      const custom = Array.isArray(cfg.safaris) && cfg.safaris.length ? cfg.safaris : readJSON('susa_custom_safaris', []);
+      if (Array.isArray(custom) && custom.length) {
+        return custom.map((s, i) => ({
+          id: s.id || ('csaf_' + i),
+          title: s.title || 'Safari Park',
+          badge: s.price || s.place || 'Wildlife Safari',
+          desc: s.desc || '',
+          img: s.img || SAFARIS[i % SAFARIS.length].img
+        }));
+      }
+      return SAFARIS;
+    }
+
+    function getActiveVehicles() {
+      const cfg = getAdminLiveConfig();
+      const custom = Array.isArray(cfg.vehicles) && cfg.vehicles.length ? cfg.vehicles : readJSON('susa_custom_vehicles', []);
+      if (Array.isArray(custom) && custom.length) {
+        return custom.map((v, i) => ({
+          id: v.id || ('cveh_' + i),
+          title: v.title || 'Tour Vehicle',
+          cap: v.cap || 'Up to 6 Guests',
+          feat: v.feat || '',
+          img: v.img || VEHICLES[i % VEHICLES.length].img
+        }));
+      }
+      return VEHICLES;
+    }
+
+    function getActiveFlags() {
+      const cfg = getAdminLiveConfig();
+      const custom = Array.isArray(cfg.flags) && cfg.flags.length ? cfg.flags : readJSON('susa_country_flags', []);
+      if (Array.isArray(custom) && custom.length) {
+        return custom.map(f => ({
+          code: f.country || f.code || 'Guest',
+          svg: f.img ? `<img src="${f.img}" alt="${f.country}" class="w-6 h-4 rounded-sm object-cover shrink-0" />` : (FLAGS.find(x => x.code.toLowerCase() === (f.country || '').toLowerCase())?.svg || '<i class="fa-solid fa-flag text-goldLux-400"></i>')
+        }));
+      }
+      return FLAGS;
+    }
+
+    function getActiveDestinations() {
+      const cfg = getAdminLiveConfig();
+      const single = Array.isArray(cfg.singleTours) && cfg.singleTours.length ? cfg.singleTours : readJSON('susa_single_tours_v2', []);
+      if (Array.isArray(single) && single.length) {
+        const extra = single.map((t, i) => ({
+          id: t.id || ('st_' + i),
+          name: t.title || t.place || 'Tour Place',
+          x: 150 + ((i % 3) - 1) * 28,
+          y: 160 + (i % 5) * 32,
+          img: (Array.isArray(t.imgs) && t.imgs[0]) || t.img || DESTINATIONS[i % DESTINATIONS.length].img
+        }));
+        return [...DESTINATIONS, ...extra];
+      }
+      return DESTINATIONS;
     }
 
     const SAFARIS = [
@@ -1619,7 +1713,8 @@
       applyAdminBranding();
       const flagTrack = document.getElementById('flagTrack');
       if (flagTrack) {
-        const flagHtml = [...FLAGS, ...FLAGS].map(f =>
+        const activeFlags = getActiveFlags();
+        const flagHtml = [...activeFlags, ...activeFlags].map(f =>
           `<span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-jungle-900/90 border border-goldLux-400/40 text-xs font-bold text-ivory shrink-0 shadow-md">${f.svg}<span>${f.code}</span></span>`
         ).join('');
         flagTrack.innerHTML = flagHtml;
@@ -1650,7 +1745,11 @@
           </div>
         </div>`).join('');
 
-      document.getElementById('homeSafarisStrip').innerHTML = SAFARIS.map(s => `
+      const activeSafaris = getActiveSafaris();
+      const activeVehicles = getActiveVehicles();
+      const statSaf = document.getElementById('statSafaris'); if (statSaf) statSaf.textContent = activeSafaris.length;
+      const statVeh = document.getElementById('statVehicles'); if (statVeh) statVeh.textContent = activeVehicles.length;
+      document.getElementById('homeSafarisStrip').innerHTML = activeSafaris.map(s => `
         <div onclick="switchView('plan')" class="glass-card rounded-2xl overflow-hidden cursor-pointer group">
           <div class="h-44 overflow-hidden"><img src="${s.img}" alt="${s.title}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" /></div>
           <div class="p-5">
@@ -1662,7 +1761,8 @@
 
       const homePlaces = document.getElementById('homePlacesStrip');
       if (homePlaces) {
-        homePlaces.innerHTML = DESTINATIONS.slice(0, 8).map(d => `
+        const activeDests = getActiveDestinations();
+        homePlaces.innerHTML = activeDests.slice(0, 8).map(d => `
           <div onclick="if(!state.selectedDests.includes('${d.id}')){state.selectedDests.push('${d.id}');}switchView('plan');showToast('${d.name} added to your route!');" class="glass-card rounded-2xl overflow-hidden cursor-pointer group relative">
             <div class="h-32 sm:h-40 overflow-hidden">
               <img src="${d.img}" alt="${d.name}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
@@ -1685,7 +1785,7 @@
       }
       const homeVeh = document.getElementById('homeVehiclesPreview');
       if (homeVeh) {
-        homeVeh.innerHTML = VEHICLES.map(v => `
+        homeVeh.innerHTML = activeVehicles.map(v => `
           <div onclick="switchView('vehicles')" class="glass-card rounded-2xl overflow-hidden cursor-pointer group">
             <div class="h-36 overflow-hidden"><img src="${v.img}" alt="${v.title}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" /></div>
             <div class="p-4"><span class="text-[11px] font-bold text-goldLux-400">${v.cap}</span><h3 class="font-serif text-base font-bold text-ivory mt-0.5">${v.title}</h3></div>
@@ -1711,7 +1811,7 @@
       renderDestCards();
       renderPlanMap();
 
-      document.getElementById('planSafarisToggles').innerHTML = SAFARIS.map(s => {
+      document.getElementById('planSafarisToggles').innerHTML = activeSafaris.map(s => {
         const sel = state.selectedSafaris.has(s.id);
         return `<button type="button" onclick="toggleSetItem('selectedSafaris','${s.id}')" class="p-2.5 rounded-xl border text-xs font-bold cursor-pointer ${sel ? 'bg-goldLux-400 text-jungle-950 border-goldLux-300' : 'bg-jungle-950/75 text-ivory border-goldLux-400/25'}">${sel ? '✓ ' : ''}${s.title.replace(' National Park','')}</button>`;
       }).join('');
@@ -1723,13 +1823,13 @@
 
       const planVeh = document.getElementById('planVehiclesToggles');
       if (planVeh) {
-        planVeh.innerHTML = VEHICLES.map(v => {
+        planVeh.innerHTML = activeVehicles.map(v => {
           const sel = state.selectedVehicle === v.id;
           return `<button type="button" onclick="selectVehicle('${v.id}')" class="p-2.5 rounded-xl border text-xs font-bold cursor-pointer ${sel ? 'bg-goldLux-400 text-jungle-950 border-goldLux-300' : 'bg-jungle-950/75 text-ivory border-goldLux-400/25'}">${sel ? '✓ ' : ''}${v.title}</button>`;
         }).join('');
       }
 
-      const vehObj = VEHICLES.find(v => v.id === state.selectedVehicle);
+      const vehObj = activeVehicles.find(v => v.id === state.selectedVehicle);
       document.getElementById('selectedVehicleLabel').textContent = vehObj ? `${vehObj.title} (${vehObj.cap})` : 'None';
 
       document.getElementById('activitiesPageGrid').innerHTML = ACTIVITIES.map(a => {
@@ -1746,7 +1846,7 @@
           </div>`;
       }).join('');
 
-      document.getElementById('vehiclesPageGrid').innerHTML = VEHICLES.map(v => {
+      document.getElementById('vehiclesPageGrid').innerHTML = activeVehicles.map(v => {
         const sel = state.selectedVehicle === v.id;
         return `
           <div class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between group ${sel ? 'selected' : ''}">
@@ -1808,9 +1908,9 @@
       const guests = document.getElementById('bookGuests')?.value || '2';
       const pickup = document.getElementById('bookPickup')?.value.trim() || 'To be confirmed';
       const note = document.getElementById('bookNote')?.value.trim() || '';
-      const veh = VEHICLES.find(v => v.id === state.selectedVehicle);
+      const veh = getActiveVehicles().find(v => v.id === state.selectedVehicle);
       const destNames = state.selectedDests.map(id => DESTINATIONS.find(d => d.id === id)?.name).filter(Boolean);
-      const safNames = SAFARIS.filter(s => state.selectedSafaris.has(s.id)).map(s => s.title);
+      const safNames = getActiveSafaris().filter(s => state.selectedSafaris.has(s.id)).map(s => s.title);
       const actNames = ACTIVITIES.filter(a => state.selectedActivities.has(a.id)).map(a => a.title);
       const totalSelected = destNames.length + safNames.length + actNames.length;
 
@@ -1836,7 +1936,7 @@
 
       // Auto-save booking (with full message & note) directly to admin.html's susa_admin_bookings!
       const destNames = state.selectedDests.map(id => DESTINATIONS.find(d => d.id === id)?.name).filter(Boolean);
-      const safNames = SAFARIS.filter(s => state.selectedSafaris.has(s.id)).map(s => s.title);
+      const safNames = getActiveSafaris().filter(s => state.selectedSafaris.has(s.id)).map(s => s.title);
       const noteVal = document.getElementById('bookNote')?.value.trim() || '';
       const fullMsg = buildProposalText();
       const list = readJSON('susa_admin_bookings', []);
@@ -1852,6 +1952,7 @@
         status: 'Pending'
       });
       localStorage.setItem('susa_admin_bookings', JSON.stringify(list));
+      fbSaveBooking(list[0]);
       if (syncChannel) syncChannel.postMessage({ type: 'SUSA_BOOKING_ADDED' });
 
       window.open('https://wa.me/' + WA_PHONE + '?text=' + encodeURIComponent(fullMsg), '_blank', 'noopener,noreferrer');
@@ -1868,9 +1969,11 @@
     function closeReviewModal() { document.getElementById('reviewModal').classList.add('hidden'); }
 
     function loadReviews() {
-      const saved = readJSON('susa_v2_reviews', []);
-      const other = readJSON('susa_other_reviews', []);
-      return [...saved, ...other, ...defaultReviews];
+      const cfg = getAdminLiveConfig();
+      const adminOur = Array.isArray(cfg.ourReviews) ? cfg.ourReviews : readJSON('susa_v2_reviews', []);
+      const adminOther = Array.isArray(cfg.otherReviews) ? cfg.otherReviews : readJSON('susa_other_reviews', []);
+      const combined = [...adminOur, ...adminOther];
+      return combined.length ? combined : defaultReviews;
     }
 
     function renderReviews() {
@@ -1943,6 +2046,10 @@
     // Live Sync Listeners from admin.html
     if (syncChannel) syncChannel.onmessage = () => renderAll();
     window.addEventListener('storage', () => renderAll());
+    window.addEventListener('DOMContentLoaded', () => {
+      loadLiveFromFirebase();
+      setInterval(loadLiveFromFirebase, 30000);
+    });
 
     // Ambient Background Crossfade
     let slideIdx = 0;
@@ -1993,172 +2100,5 @@
       window._welcomeT = setTimeout(enterSite, 3800);
     });
   </script>
-  <script type="module">
-  import {
-    subscribeLiveState,
-    loadInitialState,
-    submitBookingToFirestore
-  } from "./susa-firebase-sync.js";
-
-  function applyCloudState(data) {
-    if (!data || typeof data !== "object") return;
-    try {
-      localStorage.setItem("susa_live_config", JSON.stringify(data));
-      if (data.theme) localStorage.setItem("susa_admin_theme", data.theme);
-      if (data.themeEffects) localStorage.setItem("susa_theme_effects", JSON.stringify(data.themeEffects));
-      if (data.offer) localStorage.setItem("susa_offer_data", JSON.stringify(data.offer));
-      if (data.siteLogo) localStorage.setItem("susa_site_logo", data.siteLogo);
-      if (data.bgVideo !== undefined) localStorage.setItem("susa_bg_video_url", data.bgVideo || "");
-      if (data.settings) localStorage.setItem("susa_site_settings", JSON.stringify(data.settings));
-      if (data.social) localStorage.setItem("susa_social_links", JSON.stringify(data.social));
-      if (data.ayubowan) localStorage.setItem("susa_ayubowan_data", JSON.stringify(data.ayubowan));
-      if (data.mapImage !== undefined) localStorage.setItem("susa_map_image", data.mapImage || "");
-      if (data.packages) localStorage.setItem("susa_custom_packages", JSON.stringify(data.packages));
-      if (data.safaris) localStorage.setItem("susa_custom_safaris", JSON.stringify(data.safaris));
-      if (data.vehicles) localStorage.setItem("susa_custom_vehicles", JSON.stringify(data.vehicles));
-      if (data.reviews) localStorage.setItem("susa_v2_reviews", JSON.stringify(data.reviews));
-      if (data.flags) localStorage.setItem("susa_country_flags", JSON.stringify(data.flags));
-    } catch (_) {}
-
-    window.dispatchEvent(new CustomEvent("susa:firestore-sync", { detail: data }));
-    if (typeof window.renderAll === "function") window.renderAll();
-    if (typeof window.applyLiveConfig === "function") window.applyLiveConfig(data);
-  }
-
-  window.susaSubmitBookingCloud = async function (booking) {
-    return submitBookingToFirestore(booking);
-  };
-
-  loadInitialState().then(applyCloudState).catch(() => {});
-  subscribeLiveState(applyCloudState, (err) => {
-    console.warn("Firestore listener:", err?.message || err);
-  });
-    window.addEventListener("susa:firestore-sync", (e) => {
-    const d = e.detail || {};
-    if (d.theme) document.documentElement.setAttribute("data-susa-theme", d.theme);
-    if (d.bgVideo && !String(d.bgVideo).startsWith("blob:")) {
-      document.querySelectorAll("video[data-susa-bg], #bgVideo, .hero-video video").forEach((vid) => {
-        if (vid.src !== d.bgVideo) {
-          vid.src = d.bgVideo;
-          vid.load?.();
-        }
-      });
-    }
-    const ayu = d.ayubowan || {};
-    const setImg = (sel, src) => {
-      if (!src || String(src).startsWith("blob:")) return;
-      document.querySelectorAll(sel).forEach((el) => {
-        if (el.tagName === "IMG") el.src = src;
-        else el.style.backgroundImage = `url("${src}")`;
-      });
-    };
-    setImg('[data-susa="ayubowan-left"], #ayubowanLeft', ayu.left);
-    setImg('[data-susa="ayubowan-right"], #ayubowanRight', ayu.right);
-    setImg('[data-susa="lotus"], #lotusMotif, .rotating-lotus', ayu.lotus);
-    setImg('[data-susa="map"], #sriLankaMapImg', d.mapImage);
-  });
-    const callIfFn = (name, arg) => {
-      if (typeof window[name] === "function") {
-        try { window[name](arg); } catch (_) {}
-      }
-    };
-
-    const syncLiveSections = (payload) => {
-      callIfFn("applyThemeFx", payload);
-      callIfFn("applyAdminBranding", payload);
-      callIfFn("renderPlanMap", payload);
-      callIfFn("renderGuestCards", payload);
-      callIfFn("renderResults", payload);
-      callIfFn("loadReviews", payload);
-      callIfFn("renderReviews", payload);
-      callIfFn("renderAll", payload);
-  };
-  const syncExtraSections = (payload = {}) => {
- const parseJsonSafe = (key, fallback) => {
-      const raw = localStorage.getItem(key);
-      if (!raw) return fallback;
-      try {
-        return JSON.parse(raw);
-      } catch (e) {
-        return fallback;
-      }
-    };
-
-    const isSafeUrl = (u) => typeof u === "string" && u.trim() !== "" && !u.startsWith("blob:");
-
-    const renderListInto = (selectors, items, mapCard) => {
-      if (!Array.isArray(items) || !items.length) return;
-      const targets = selectors.map((s) => document.getElementById(s)).filter(Boolean);
-      if (!targets.length) return;
-      const html = items.map(mapCard).join("");
-      targets.forEach((el) => { el.innerHTML = html; });
-    };
-
-    const safaris = payload.safaris || parseJsonSafe("susa_custom_safaris", []);
-    renderListInto(["homeActivitiesPreview"], safaris, (item) => {
-      const title = item.title || item.name || "Safari Experience";
-      const sub = item.subtitle || item.duration || item.location || "";
-      const price = item.price ? ` · $${item.price}` : "";
-      const img = isSafeUrl(item.image || item.img) ? `<img src="${item.image || item.img}" alt="${title}" class="w-full h-40 object-cover rounded-xl mb-3">` : "";
-      return `<div class="rounded-2xl border border-amber-400/25 bg-black/40 p-4">${img}<div class="font-semibold text-amber-200">${title}</div><div class="text-xs text-white/75 mt-1">${sub}${price}</div></div>`;
-    });
-
-    const vehicles = payload.vehicles || parseJsonSafe("susa_custom_vehicles", []);
-    renderListInto(["homeVehiclesPreview", "vehiclesPageGrid"], vehicles, (v) => {
-      const name = v.name || v.title || "Safari 4x4 Jeep";
-      const info = v.seats || v.type || v.desc || "";
-      const img = isSafeUrl(v.image || v.img) ? `<img src="${v.image || v.img}" alt="${name}" class="w-full h-40 object-cover rounded-xl mb-3">` : "";
-      return `<div class="rounded-2xl border border-amber-400/25 bg-black/40 p-4">${img}<div class="font-semibold text-amber-200">${name}</div><div class="text-xs text-white/75 mt-1">${info}</div></div>`;
-    });
-
-    const reviews = payload.reviews || parseJsonSafe("susa_v2_reviews", []);
-    renderListInto(["homeReviewsPreview", "reviewsPageGrid", "revPreviewGrid"], reviews, (r) => {
-      const author = r.name || r.author || "Guest";
-      const text = r.comment || r.text || r.review || "";
-      const photo = isSafeUrl(r.photo || r.image) ? `<img src="${r.photo || r.image}" alt="${author}" class="w-full h-36 object-cover rounded-xl mb-3">` : "";
-      return `<div class="rounded-2xl border border-amber-400/25 bg-black/40 p-4">${photo}<div class="font-semibold text-amber-200">${author}</div><div class="text-xs text-white/80 mt-1">${text}</div></div>`;
-    });
-
-    const flags = payload.flags || parseJsonSafe("susa_country_flags", []);
-    if (Array.isArray(flags) && flags.length) {
-      const flagEl = document.getElementById("flagTrack");
-      if (flagEl) {
-        flagEl.innerHTML = flags.map((f) => {
-          const label = typeof f === "string" ? f : (f.name || f.country || "");
-          const code = typeof f === "object" && f.code ? `${f.code} ` : "";
-          return `<span class="px-3 py-1 rounded-full bg-black/50 border border-amber-400/30 text-xs text-amber-100 whitespace-nowrap">${code}${label}</span>`;
-        }).join("");
-      }
-    }
-
-    const social = payload.social || parseJsonSafe("susa_social_links", null);
-    if (social && typeof social === "object") {
-      document.querySelectorAll("a[href]").forEach((a) => {
-        const href = (a.getAttribute("href") || "").toLowerCase();
-        if (href.includes("facebook.com") && social.facebook) a.href = social.facebook;
-        if (href.includes("instagram.com") && social.instagram) a.href = social.instagram;
-        if ((href.includes("youtube.com") || href.includes("youtu.be")) && social.youtube) a.href = social.youtube;
-        if (href.includes("tiktok.com") && social.tiktok) a.href = social.tiktok;
-        if (href.includes("wa.me") && social.whatsapp) a.href = social.whatsapp;
-      });
-    }
-
-    const cfg = payload.liveConfig || parseJsonSafe("susa_live_config", null);
-    const offer = payload.offer || parseJsonSafe("susa_offer_data", null);
-    const livePreview = document.getElementById("liveOrderPreview");
-    if (livePreview && (cfg || offer)) {
-      const bannerText = (offer && (offer.text || offer.title)) || (cfg && (cfg.bannerText || cfg.headline)) || "";
-      if (bannerText) livePreview.textContent = bannerText;
-    };
-};
-
-  const __susaSyncPayload = (typeof d !== "undefined" && d) ? d : {};
-  syncLiveSections(__susaSyncPayload);
-  syncExtraSections(__susaSyncPayload);
-  setTimeout(() => {
-    syncLiveSections(__susaSyncPayload);
-    syncExtraSections(__susaSyncPayload);
-  }, 250);
-</script>
 </body>
 </html>
